@@ -1,7 +1,6 @@
 # K3Atoms: Lean 4 formalization for arXiv:2608.12191
 
-<!-- ZENODO DOI: add the DOI badge here once the Zenodo archive of this repository exists, e.g.
-[![DOI](https://zenodo.org/badge/DOI/<DOI>.svg)](https://doi.org/<DOI>) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25664022.svg)](https://doi.org/10.5281/zenodo.25664022)
 
 This repository accompanies
 
@@ -141,8 +140,9 @@ listed in `vendor/quantum-topology/VENDORED.md`. The axiom check covers `K3Atoms
 
 ## Citation
 
-<!-- ZENODO DOI: once the archive exists, add a second entry citing this repository by its DOI
-(no DOI is assigned yet). -->
+Cite the paper, and for the code this repository: version `arxiv-v3` is
+[doi:10.5281/zenodo.25664022](https://doi.org/10.5281/zenodo.25664022); all versions are
+[doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25664021).
 
     @article{Raugas:2608.12191,
       author        = {Mark Raugas},
@@ -151,6 +151,16 @@ listed in `vendor/quantum-topology/VENDORED.md`. The axiom check covers `K3Atoms
       eprint        = {2608.12191},
       archivePrefix = {arXiv},
       year          = {2026}
+    }
+
+    @software{K3AtomsLean,
+      author    = {Mark Raugas},
+      title     = {K3Atoms: Lean 4 formalization of arXiv:2608.12191},
+      version   = {arxiv-v3},
+      year      = {2026},
+      publisher = {Zenodo},
+      doi       = {10.5281/zenodo.25664022},
+      url       = {https://github.com/mark-raugas/k3-atoms-lean}
     }
 
 ## License

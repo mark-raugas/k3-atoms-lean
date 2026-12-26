@@ -8,8 +8,9 @@ This repository holds the Lean 4 formalization for the paper
 > Mark Raugas, *K3 atoms of the cubic fourfold and the BPS structure of the Painlevé I
 > determinant line*, [arXiv:2608.12191](https://arxiv.org/abs/2608.12191) (v3).
 
-<!-- ZENODO: after the archive exists, add the citation line here, e.g.
-Archived on Zenodo: [doi:10.5281/zenodo.NNNNNNN](https://doi.org/10.5281/zenodo.NNNNNNN). -->
+Archived on Zenodo: version `arxiv-v3`,
+[doi:10.5281/zenodo.25664022](https://doi.org/10.5281/zenodo.25664022)
+(all versions: [doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25664021)).
 
 The source code is on [GitHub](https://github.com/mark-raugas/k3-atoms-lean).
 
