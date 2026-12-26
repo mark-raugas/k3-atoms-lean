@@ -35,8 +35,8 @@ convergence (`N_r(x) → c` pointwise and `N_r` is bounded, `RegularDensity.exis
 not depend on `θ`: this gives the uniformity.
 
 What this does not give is the behaviour on the zero ray `θ = ψ` and the uniform convergence
-near it outside an exceptional `C₀`-set (layers L1, L5); these remain hypotheses
-(`K3Atoms.DetTwoRay.LevinInputs`). A Tau Ceti module.
+near it outside an exceptional `C₀`-set (layers L1, L5); these are `K3Atoms.LevinIndicator` and
+`K3Atoms.LevinNear`. A Tau Ceti module.
 
 ## References
 

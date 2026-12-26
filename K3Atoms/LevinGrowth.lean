@@ -70,6 +70,10 @@ def IsC0Set (E : Set ℂ) : Prop :=
 indicator of `f`, and `log |f(z)| / |z|^ρ → h(arg z)` as `|z| → ∞` outside a `C₀`-set, uniformly
 in `arg z` (with `f(z) ≠ 0` there).
 
+This asks slightly more than Levin's definition, which requires only the convergence outside a
+`C₀`-set: here the identity "indicator = `h`" on every ray is part of the definition. It is the
+stronger statement, so proving `IsCRG` proves Levin's notion.
+
 v3: lem:det-tworay, l. 5203 -/
 def IsCRG (f : ℂ → ℂ) (ρ : ℝ) (h : ℝ → ℝ) : Prop :=
   (∀ θ, indicator f ρ θ = h θ) ∧
@@ -88,7 +92,7 @@ theorem isC0Set_empty : IsC0Set ∅ :=
   ⟨fun _ ↦ 0, fun _ ↦ 0, empty_subset _, by simp⟩
 
 /-- **Consistency**: a nonzero constant has completely regular growth with indicator `0` (for any
-`ρ > 0`), so the input `LevinInputs.mul` is consistent on constants.
+`ρ > 0`), consistent with the product theorem `K3Atoms.LevinProduct.isCRG_mul` on constants.
 
 v3: beyond (cf. lem:det-tworay, l. 5203) -/
 theorem isCRG_const {w : ℂ} (hw : ‖w‖ = 1) {ρ : ℝ} : IsCRG (fun _ ↦ w) ρ 0 := by

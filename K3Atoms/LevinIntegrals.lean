@@ -7,7 +7,7 @@ import TauCeti.Analysis.Complex.SlitPlane
 /-!
 # The Mellin integral behind Levin's single-ray indicator
 
-A first proved piece of Levin's single-ray theorem `K3Atoms.DetTwoRay.LevinInputs.single_ray`
+A first proved piece of Levin's single-ray theorem `K3Atoms.DetTwoRay.single_ray`
 (Levin, *Distribution of zeros of entire functions*, Ch. II §1) of Lemma `lem:det-tworay`
 (v3: lem:det-tworay, l. 5203). For zeros of exact density `n(t) = c t^ρ` on the ray `arg a = ψ`,
 `1 < ρ < 2`, the genus-one canonical product formally satisfies
@@ -23,7 +23,7 @@ So `c ρ` times the integral is exactly `h_ψ(θ) = (πc / sin πρ) cos ρ(θ �
 the zero ray (Abel summation for a counting function `c t^ρ (1 + o(1))`, the error term,
 uniformity) is proved in `K3Atoms.LevinAbel` and `K3Atoms.LevinSingleRay`, which use the
 derivative form `K3Atoms.LevinSingleRay.integral_dLogNorm_mul_rpow` of this integral; completely
-regular growth on and near the zero ray remains an input (`K3Atoms.DetTwoRay.LevinInputs`).
+regular growth on and near the zero ray is `K3Atoms.LevinIndicator` and `K3Atoms.LevinNear`.
 
 Uses Tau Ceti's genus-one factor `Complex.weierstrassFactor 1`, its complex Stieltjes integral
 `Complex.integral_cpow_neg_mul_inv_add` and integrability `TauCeti.integrableOn_rpow_div_add`,

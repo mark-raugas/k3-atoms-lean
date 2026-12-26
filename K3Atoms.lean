@@ -59,6 +59,11 @@ import K3Atoms.LevinIntegrals
 import K3Atoms.LevinGrowth
 import K3Atoms.LevinAbel
 import K3Atoms.LevinSingleRay
+import K3Atoms.LevinSector
+import K3Atoms.LevinIndicator
+import K3Atoms.LevinCartan
+import K3Atoms.LevinProduct
+import K3Atoms.LevinNear
 import K3Atoms.DetTwoRay
 import K3Atoms.QuasiConvergence
 import K3Atoms.QcPerturb
@@ -165,14 +170,21 @@ BPS structure, WKB and the Painlevé I determinant line:
   module; not in the Mathlib-only public export).
 * `K3Atoms.DetTwoRay`: Lemma `lem:det-tworay` and Remark `rem:det-oneray` (the three-arc
   indicator of the two-ray canonical product). Off the two zero rays the indicator is proved
-  unconditionally (so `h(0) = −β/√2`); completely regular growth and `h(π) = β` are conditional on
-  `LevinInputs` (the single-ray theorem on and near the zero ray, and the product theorem). A Tau
+  unconditionally (so `h(0) = −β/√2`), and the whole lemma, completely regular growth and
+  `h(π) = β` included, is proved with no cited inputs left (`det_tworay`): Levin's single-ray
+  theorem and the product theorem for completely regular growth are proved in the Levin files. A Tau
   Ceti module, like the Levin files it uses: `K3Atoms.LevinGrowth` (growth indicators, `C₀`-sets,
   completely regular growth, regular density, single-ray products, after Levin),
   `K3Atoms.LevinIntegrals` (the Mellin integral
   `∫₀^∞ log |E₁(x e^{iφ})| x^{−ρ−1} dx = π / (ρ sin πρ) · cos ρ(φ − π)`), `K3Atoms.LevinAbel`
-  (Abel summation for `log |P|`) and `K3Atoms.LevinSingleRay` (Levin's single-ray theorem off
-  the zero ray, locally uniformly).
+  (Abel summation for `log |P|`), `K3Atoms.LevinSingleRay` (Levin's single-ray theorem off
+  the zero ray, locally uniformly), `K3Atoms.LevinSector` (Phragmén–Lindelöf in a sector with a
+  ρ-trigonometric majorant), `K3Atoms.LevinIndicator` (ρ-trigonometric convexity and continuity
+  of indicators; the indicator of the single-ray product on its zero ray) and
+  `K3Atoms.LevinCartan` (the Boutroux–Cartan lemma, `C₀`-sets, and the reduction of the
+  near-ray statement to one estimate per accuracy), `K3Atoms.LevinProduct` (the product theorem
+  for completely regular growth) and `K3Atoms.LevinNear` (the single-ray theorem near the zero
+  ray, outside a `C₀`-set).
 * `K3Atoms.StripContour`: the contour computations of Lemma `lem:det-strip` (the branch of
   `√Q₀`, the relative periods along edge walks between the turning points, the path from `i√a` to
   the negative axis), feeding the non-vanishing results of `K3Atoms.StripLemma`.

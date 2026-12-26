@@ -1,5 +1,8 @@
 import Mathlib
 import K3Atoms.LevinSingleRay
+import K3Atoms.LevinIndicator
+import K3Atoms.LevinProduct
+import K3Atoms.LevinNear
 
 /-!
 # The two-ray indicator of the determinant's canonical product
@@ -21,21 +24,23 @@ density `RegularDensity` (`n(r) = c r^ρ (1 + o(1))`), the genus-one single-ray 
 the canonical product over both families (indexed by `ℕ ⊕ ℕ`), on the rays `arg a = π` and
 `arg a = 3π/5`.
 
-## What is assumed (cited inputs, as hypotheses; no axioms)
+## Nothing is assumed
 
 The printed proof cites two facts from [Lev, Ch. II–III]: Levin's single-ray theorem (the ray
 product has completely regular growth with indicator `h_ψ`) and the product theorem for
-completely regular growth. The single-ray theorem *off the zero ray* is proved
+completely regular growth. Both are proved here, so the lemma holds with no hypotheses beyond
+its own. The single-ray theorem *off the zero ray* is proved
 (`K3Atoms.LevinSingleRay`: Abel summation, the Mellin integral of `K3Atoms.LevinIntegrals`, and
-the `o(1)` error by dominated convergence). `LevinInputs` keeps what remains:
-
-* `single_ray_on`: the indicator of the single-ray product on its own zero ray is `h_ψ(ψ)`;
-* `single_ray_near`: near the zero ray, `log |P(z)| / |z|^ρ − h_ψ(arg z) → 0` outside a `C₀`-set;
-* `mul`: the product of two entire functions of completely regular growth has completely regular
-  growth, and the indicators add (Levin, Ch. III §3). The paper's "indicators of products with
-  zeros on distinct rays add" is this fact applied to the two single-ray products.
-
-From these and the proved part, `LevinInputs.single_ray` is Levin's single-ray theorem.
+the `o(1)` error by dominated convergence), and so is its value on the zero ray
+(`K3Atoms.LevinIndicator.indicator_rayProduct_self`, from ρ-trigonometric convexity and the
+continuity of indicators). The product theorem for completely regular growth (Levin, Ch. III §3:
+the product of two functions of completely regular growth has completely regular growth, and the
+indicators add) is proved too (`K3Atoms.LevinProduct.isCRG_mul`); the paper's "indicators of
+products with zeros on distinct rays add" is this fact applied to the two single-ray products.
+Near the zero ray, `log |P(z)| / |z|^ρ − h_ψ(arg z) → 0` outside a `C₀`-set is
+`K3Atoms.LevinNear.single_ray_near` (Boutroux–Cartan discs over windows of the zeros,
+`K3Atoms.LevinCartan`, merged diagonally into one `C₀`-set). Together these give `single_ray`,
+Levin's single-ray theorem.
 
 ## What is proved
 
@@ -47,14 +52,15 @@ From these and the proved part, `LevinInputs.single_ray` is Levin's single-ray t
 * `indicator_twoRayProduct_of_off_rays` (**unconditional**): off the two zero rays the indicator
   of the two-ray product is the three-arc formula; in particular `indicator_twoRayProduct_zero`:
   `h(0) = −β/√2` (the positive axis is off both rays).
-* `LevinInputs.det_tworay`: **Lemma `lem:det-tworay`** (completely regular growth, all `θ`),
-  conditional; `threeArc_zero`, `threeArc_pi`: `h(0) = −β/√2`, `h(π) = β` for the formula.
+* `det_tworay`: **Lemma `lem:det-tworay`** (completely regular growth, all `θ`), with no
+  hypotheses beyond its own; `det_tworay_values`: `h(0) = −β/√2` and `h(π) = β`;
+  `threeArc_zero`, `threeArc_pi`: `h(0) = −β/√2`, `h(π) = β` for the formula.
 * Remark `rem:det-oneray`: `oneray_pi_zero`, `oneray_pi_pi`, `oneray_reflected_zero`,
   `oneray_reflected_pi`, `oneray_comparison`; unconditionally, `indicator_oneray_zero`: the one-ray
   product has the same indicator `−β/√2` at `θ = 0` as the two-ray product.
-* Consistency: `isCRG_one` (constants have completely regular growth with `h = 0`, as `mul`
-  requires of `1 * 1`), and `threeArc_continuous_at_seams`: the three-arc formula is continuous on
-  the circle, as every indicator must be.
+* Consistency: `isCRG_one` (constants have completely regular growth with `h = 0`), and
+  `threeArc_continuous_at_seams`: the three-arc formula is continuous on the circle, as every
+  indicator must be.
 
 Every printed constant checks out.
 -/
@@ -285,8 +291,8 @@ theorem threeArc_continuous_at_seams (β : ℝ) :
 logarithms add without any product theorem).
 
 v3: lem:det-tworay, l. 5203; l. 5234–5249
-v3-note: Proved only off the two zero rays; completely regular growth and the values on the rays
-(`h(π) = β`) are conditional on `LevinInputs` (`LevinInputs.det_tworay`). -/
+v3-note: The formula off the two zero rays, by the off-ray single-ray theorem alone; the full
+lemma (completely regular growth, all `θ`, including `h(π) = β`) is `det_tworay`. -/
 theorem indicator_twoRayProduct_of_off_rays {c : ℝ} {t₁ t₂ : ℕ → ℝ}
     (h₁ : RegularDensity (5 / 4) c t₁) (h₂ : RegularDensity (5 / 4) c t₂) {θ : ℝ}
     (hθ₁ : Real.sin ((θ - Real.pi) / 2) ≠ 0)
@@ -322,43 +328,14 @@ theorem indicator_twoRayProduct_zero {c : ℝ} {t₁ t₂ : ℕ → ℝ}
 
 /-! ### The cited inputs and the lemma -/
 
-/-- **The cited inputs that remain** (Levin, *Distribution of zeros of entire functions*,
-Ch. I–III), as hypotheses. The single-ray theorem off the zero ray is proved
-(`K3Atoms.LevinSingleRay.tendstoUniformlyOn_log_norm_rayProduct`); what remains is:
-
-* `single_ray_on`: for `1 < ρ < 2` and zeros of regular density `c r^ρ` on the ray `arg a = ψ`,
-  the indicator of the genus-one product on the zero ray itself is `h_ψ(ψ)` (Levin derives it
-  from the continuity of indicators, Ch. I);
-* `single_ray_near`: near the zero ray, `log |P(z)| / |z|^ρ − h_ψ(arg z) → 0` as `|z| → ∞`
-  outside a `C₀`-set (Levin's lower bound for canonical products outside `C₀`-sets, from the
-  Boutroux–Cartan estimate);
-* `mul`: products of entire functions of completely regular growth have completely regular
-  growth, with the sum of the indicators (Ch. III §3).
-
-The first two are what the full single-ray theorem adds to the proved part (`single_ray`).
-
-v3: lem:det-tworay, l. 5203; l. 5226–5234
-v3-note: The single-ray theorem on and near the zero ray (outside a `C₀`-set) and the product
-theorem for completely regular growth are hypotheses (`LevinInputs`), not proved; off the zero
-ray the single-ray theorem is proved (`K3Atoms.LevinSingleRay`). -/
-structure LevinInputs : Prop where
-  single_ray_on : ∀ {ρ c : ℝ} {t : ℕ → ℝ}, 1 < ρ → ρ < 2 → RegularDensity ρ c t → ∀ ψ : ℝ,
-    indicator (rayProduct t ψ) ρ ψ = rayIndicator ρ c ψ ψ
-  single_ray_near : ∀ {ρ c : ℝ} {t : ℕ → ℝ}, 1 < ρ → ρ < 2 → RegularDensity ρ c t → ∀ ψ : ℝ,
-    ∃ E, IsC0Set E ∧ ∀ ε > 0, ∃ δ > 0, ∃ R₀, ∀ z : ℂ, R₀ ≤ ‖z‖ → z ∉ E →
-      |Real.sin ((arg z - ψ) / 2)| < δ → rayProduct t ψ z ≠ 0 ∧
-        |Real.log ‖rayProduct t ψ z‖ / ‖z‖ ^ ρ - rayIndicator ρ c ψ (arg z)| < ε
-  mul : ∀ {f g : ℂ → ℂ} {ρ : ℝ} {h₁ h₂ : ℝ → ℝ}, 0 < ρ → Differentiable ℂ f →
-    Differentiable ℂ g → IsCRG f ρ h₁ → IsCRG g ρ h₂ → IsCRG (f * g) ρ (h₁ + h₂)
-
 /-- **Levin's single-ray theorem**: for `1 < ρ < 2` and zeros on the ray `arg a = ψ` of regular
 density `c r^ρ`, the genus-one product has completely regular growth with indicator `h_ψ`. Off
-the zero ray this is `K3Atoms.LevinSingleRay.tendstoUniformlyOn_log_norm_rayProduct`; on and
-near the ray it uses `LevinInputs.single_ray_on`, `LevinInputs.single_ray_near`.
+the zero ray this is `K3Atoms.LevinSingleRay.tendstoUniformlyOn_log_norm_rayProduct`; on the ray
+it is `K3Atoms.LevinIndicator.indicator_rayProduct_self`; near the ray it is
+`K3Atoms.LevinNear.single_ray_near`.
 
-v3: lem:det-tworay, l. 5203; l. 5226–5232
-v3-note: Conditional on `LevinInputs` (on and near the zero ray only). -/
-theorem LevinInputs.single_ray (L : LevinInputs) {ρ c : ℝ} {t : ℕ → ℝ} (hρ1 : 1 < ρ)
+v3: lem:det-tworay, l. 5203; l. 5226–5234 -/
+theorem single_ray {ρ c : ℝ} {t : ℕ → ℝ} (hρ1 : 1 < ρ)
     (hρ2 : ρ < 2) (h : RegularDensity ρ c t) (ψ : ℝ) :
     IsCRG (rayProduct t ψ) ρ (rayIndicator ρ c ψ) := by
   have hρ0 : 0 < ρ := by linarith
@@ -373,9 +350,9 @@ theorem LevinInputs.single_ray (L : LevinInputs) {ρ c : ℝ} {t : ℕ → ℝ} 
       have h2 : rayIndicator ρ c ψ θ = rayIndicator ρ c ψ ψ := by
         rw [hθ', ← zsmul_eq_mul]
         simp only [rayIndicator, toIcoMod_add_zsmul]
-      rw [h1, h2, L.single_ray_on hρ1 hρ2 h ψ]
+      rw [h1, h2, LevinIndicator.indicator_rayProduct_self hρ1 hρ2 h ψ]
     · exact LevinSingleRay.indicator_rayProduct h hρ1 hρ2 hθ
-  · obtain ⟨E, hE, hnear⟩ := L.single_ray_near hρ1 hρ2 h ψ
+  · obtain ⟨E, hE, hnear⟩ := LevinNear.single_ray_near hρ1 hρ2 h ψ
     refine ⟨E, hE, fun ε hε ↦ ?_⟩
     obtain ⟨δ, hδ, R₀, hR₀⟩ := hnear ε hε
     obtain ⟨R₁, hR₁⟩ := eventually_atTop.1 (Metric.tendstoUniformlyOn_iff.1
@@ -395,44 +372,36 @@ theorem LevinInputs.single_ray (L : LevinInputs) {ρ c : ℝ} {t : ℕ → ℝ} 
 `arg a = π` and `arg a = 3π/5`, of counting function `c r^{5/4} (1 + o(1))` on each, has
 completely regular growth with the three-arc indicator eq. `eq:det-threearc`, `β = 2πc`.
 
-v3: lem:det-tworay, l. 5203; l. 5234–5249
-v3-note: Conditional on `LevinInputs` (Levin's single-ray theorem and the product theorem for
-completely regular growth). -/
-theorem LevinInputs.det_tworay (L : LevinInputs) {c : ℝ} {t₁ t₂ : ℕ → ℝ}
+v3: lem:det-tworay, l. 5203; l. 5234–5249 -/
+theorem det_tworay {c : ℝ} {t₁ t₂ : ℕ → ℝ}
     (h₁ : RegularDensity (5 / 4) c t₁) (h₂ : RegularDensity (5 / 4) c t₂) :
     IsCRG (twoRayProduct t₁ t₂) (5 / 4) (threeArc (2 * Real.pi * c)) := by
   have hρ0 : (0 : ℝ) < 5 / 4 := by norm_num
   have hρ1 : (1 : ℝ) < 5 / 4 := by norm_num
   have hρ2 : (5 / 4 : ℝ) < 2 := by norm_num
   rw [twoRayProduct_eq_mul h₁ h₂ hρ0 hρ2, ← rayIndicator_add_eq_threeArc]
-  exact L.mul hρ0 (differentiable_rayProduct h₁ hρ0 hρ2 _)
-    (differentiable_rayProduct h₂ hρ0 hρ2 _) (L.single_ray hρ1 hρ2 h₁ _)
-    (L.single_ray hρ1 hρ2 h₂ _)
+  exact LevinProduct.isCRG_mul (single_ray hρ1 hρ2 h₁ _) (single_ray hρ1 hρ2 h₂ _)
 
 /-- **`h(0) = −β/√2` and `h(π) = β`** for the indicator of the two-ray product.
 
-v3: lem:det-tworay, l. 5203; l. 5222
-v3-note: `h(π) = β` is conditional on `LevinInputs`; `h(0) = −β/√2` holds unconditionally
-(`indicator_twoRayProduct_zero`). -/
-theorem LevinInputs.det_tworay_values (L : LevinInputs) {c : ℝ} {t₁ t₂ : ℕ → ℝ}
+v3: lem:det-tworay, l. 5203; l. 5222 -/
+theorem det_tworay_values {c : ℝ} {t₁ t₂ : ℕ → ℝ}
     (h₁ : RegularDensity (5 / 4) c t₁) (h₂ : RegularDensity (5 / 4) c t₂) :
     indicator (twoRayProduct t₁ t₂) (5 / 4) 0 = ((-(2 * Real.pi * c / √2) : ℝ) : EReal) ∧
       indicator (twoRayProduct t₁ t₂) (5 / 4) Real.pi = ((2 * Real.pi * c : ℝ) : EReal) := by
-  have H := (L.det_tworay h₁ h₂).1
+  have H := (det_tworay h₁ h₂).1
   exact ⟨indicator_twoRayProduct_zero h₁ h₂, by rw [H, threeArc_pi]⟩
 
 /-! ### Remark `rem:det-oneray` -/
 
 /-- The resonance family alone (zeros on `arg a = π`) has completely regular growth with indicator
-`h_π` (Levin's single-ray theorem, `LevinInputs.single_ray`).
+`h_π` (Levin's single-ray theorem, `single_ray`).
 
-v3: rem:det-oneray, l. 5252
-v3-note: Conditional on `LevinInputs`; off the zero ray the indicator is `h_π` unconditionally
-(`K3Atoms.LevinSingleRay.indicator_rayProduct`). -/
-theorem LevinInputs.oneray (L : LevinInputs) {c : ℝ} {t : ℕ → ℝ}
+v3: rem:det-oneray, l. 5252 -/
+theorem oneray {c : ℝ} {t : ℕ → ℝ}
     (h : RegularDensity (5 / 4) c t) :
     IsCRG (rayProduct t Real.pi) (5 / 4) (rayIndicator (5 / 4) c Real.pi) :=
-  L.single_ray (by norm_num) (by norm_num) h _
+  single_ray (by norm_num) (by norm_num) h _
 
 /-- `h_π(0) = −β/√2`.
 

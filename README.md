@@ -38,9 +38,10 @@ The checks are therefore of three kinds, as described in the paper
   Serre-rotation step, and further lemmas (Calabi–Yau indecomposability, the dual stability
   condition, the glued-geometric lemma, uniform splitting). Each such module also builds a toy
   instance, so the hypotheses are consistent.
-* **Conditional** on cited classical facts taken as hypotheses: facts about `K₀` and `I₀` for the
-  monotonicity of the gap, the exact entry time and the single wall at resonance; and the
-  hypothesis `(H_WKB)` with the cited classical inputs for the determinant-line results.
+* **Conditional** on cited classical facts taken as hypotheses: the hypothesis `(H_WKB)` with the
+  cited classical inputs for the determinant-line results. (The monotonicity of the gap, the exact
+  entry time and the single wall at resonance are proved for the actual `K₀` and `I₀`
+  (`BesselK0*`); `GapMonotone` also keeps the version on abstract inputs.)
 
 The module docstrings say which kind each result is, what is taken as input, and what is not
 formalized. `K3Atoms/ConjJumps.lean` **states** the conjecture of the Outlook (it is not proved),
@@ -57,22 +58,22 @@ section and line, with a caveat column where the Lean statement differs from the
 | Section of the paper | Main modules (`K3Atoms.*`) |
 |---|---|
 | §3 Conventions and preliminaries | `Sectoriality`, `PhaseAlignment`, `SectorialityLemma`, `Gluing`, `ExtExceptional`, `P1Classes`, `LiftUniqueness`, `QuasiConvergence` |
-| §4 The projective line | `MirrorModels`, `GapMonotone`, `EntryTime`, `P1Classes`, `UniformSplitting` |
+| §4 The projective line | `MirrorModels`, `GapMonotone`, `BesselK0*`, `EntryTime`, `P1Classes`, `UniformSplitting` |
 | §5 The product at resonance | `KunnethTables`, `EntryTime`, `ExtExceptional`, `UniformSplitting` |
 | §6 The perturbed resonance | `WallSplitting`, `SplittingTaylor`, `MirrorModels` |
 | §7 The cubic fourfold | `Centroid`, `KrzSelection`, `CubicKTheory`, `NaturalSOD`, `G3Inequalities`, `CYIndec`, `DualSlicing`, `GluedGeometric`, `Gluing`, `QuasiConvergence`, `QcPerturb`, `Reduction`, `NaturalTail` |
 | §8 The coupled case: `A₂`, the cubic oscillator, Painlevé I | `Pentagon`, `WKBAlgebra`, `QuantumPeriods` |
-| §9 The determinant line at `A₂` | `QuantumPeriods`, `Periods`, `RealPeriods`, `PeriodLink`, `HWKB`, `HWKBConsequences`, `SpecialValues`, `StripLemma`, `ZetaSign`, `WronskianConjugation`, `PainleveLaurent`, `GammaValues`, `DetAmbiguity`, `DetTwoRay`, `LevinGrowth` |
+| §9 The determinant line at `A₂` | `QuantumPeriods`, `Periods`, `RealPeriods`, `PeriodLink`, `HWKB`, `HWKBConsequences`, `SpecialValues`, `StripLemma`, `ZetaSign`, `WronskianConjugation`, `PainleveLaurent`, `GammaValues`, `DetAmbiguity`, `DetTwoRay` and the `Levin*` modules |
 | §10 Outlook | `ConjJumps` (a statement) |
 | App. A The resonant product in detail | `KunnethTables`, `WallSplitting`, `SplittingTaylor`, `MirrorModels` |
 | App. B The determinant–period check | `GammaValues`, `LegendrePeriods`, `LemniscaticPeriods`, `PeriodLink`, `Mathlib.BetaMellin` |
 
-Eleven modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which provides
+Fifteen modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which provides
 stability conditions on triangulated categories with their topology and the action of the
 universal cover of `GL⁺(2, ℝ)`, and results on entire functions and canonical products:
 `QuasiConvergence`, `QcPerturb`, `Reduction`, `NaturalTail` and `TauCeti.GL2PlusAction` (§§3, 7),
-and `DetAmbiguity`, `DetTwoRay` and the `Levin*` modules (§9). The rest of the library uses
-Mathlib only.
+and `DetAmbiguity`, `DetTwoRay` and the `Levin*` modules other than `LevinSector` (§9). The rest
+of the library uses Mathlib only.
 
 `K3Atoms/Mathlib/` holds general results (Beta and Mellin integrals, complete elliptic integrals
 and Legendre's relation) written as candidates for Mathlib. The results map also lists the
@@ -137,6 +138,22 @@ licensed there under the BSD 3-Clause License. Nothing in `K3Atoms/` relies on t
 Stokes constants), under the Apache License 2.0. They are in `vendor/quantum-topology/QTVendor/`
 (library `QTVendor`), with that project's `LICENSE` and `NOTICE`; the changes made to them are
 listed in `vendor/quantum-topology/VENDORED.md`. The axiom check covers `K3Atoms.*`.
+
+## Changes on `main` since `arxiv-v3`
+
+Not yet released; the next release comes with the published version of the paper.
+
+* Lemma `lem:det-tworay` and Remark `rem:det-oneray` are proved with no cited inputs. Levin's
+  single-ray theorem on the zero ray (`LevinSector`, `LevinIndicator`: Phragmén–Lindelöf in a
+  sector, ρ-trigonometric convexity and continuity of indicators) and near it (`LevinCartan`,
+  `LevinNear`: the Boutroux–Cartan lemma, `C₀`-sets), and the product theorem for completely
+  regular growth (`LevinProduct`), are proved, so the hypothesis structure
+  `K3Atoms.DetTwoRay.LevinInputs` is removed.
+* Renamed, without the `LevinInputs` argument: `LevinInputs.single_ray` → `single_ray`,
+  `LevinInputs.det_tworay` → `det_tworay`, `LevinInputs.det_tworay_values` →
+  `det_tworay_values`, `LevinInputs.oneray` → `oneray` (all in `K3Atoms.DetTwoRay`).
+
+The line tags still refer to the arXiv v3 source; no anchor moved.
 
 ## Citation
 
