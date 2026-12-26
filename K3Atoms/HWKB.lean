@@ -1,0 +1,775 @@
+import Mathlib
+import K3Atoms.SpecialValues
+
+/-!
+# Results conditional on the hypothesis `(H_WKB)`
+
+Supports, in arXiv:2608.12191 (v3), §`subsec:det-zeta` and the results tagged "under (H_WKB)":
+eq. `eq:det-zeta0`, Prop. `prop:det-log2` and Cor. `cor:det-golden`, together with
+eq. `eq:det-zeta-real`.
+
+`(H_WKB)` is the uniform all-orders WKB hypothesis of Prop. `prop:det-log2`: on the symmetric
+slice `b = 0`, `ħ = 1`, the WKB expansion of the Sibuya-normalised subdominant solutions
+`y₀`, `y₂` holds to all orders at the points of the strip `Σ` of Lemma `lem:det-strip`, with
+actions regularised at infinity in `S₀` and `S₂`. The paper uses it through three
+consequences for the canonical large-`a` expansion of `log D` along the positive axis, which
+are the fields of `HWKB.Hyp` (proof of Prop. `prop:det-log2`, steps (i)–(iii)):
+
+* `no_log`: no `log a` term (every term of the quantum period is `a`-homogeneous of exponent
+  `5/4 − 5k/2`; `κ_log = 0`);
+* `no_linear`: no `a¹` term (same reason: `5/4 − 5k/2 ∉ ℤ`);
+* `const_re`: the constant term has real part `log 2` (it is `log W[ψ₋, ψ₊]`, and the Wronskian
+  of the Borel-summed odd WKB pair has modulus `2`).
+
+## Main definitions
+
+* `DetData`: the determinant data on the symmetric slice with the cited facts about them.
+* `Hyp`: `(H_WKB)` through its three consequences.
+* `zetaScaled`: the zeta function at `ħ > 0`.
+* `DetAsymp`, `HypWKB`: the data with asymptotic statements, and `(H_WKB)` closer to the paper.
+
+## Main results
+
+Under these, with all algebra proved here:
+
+* `det_zeta0`: `ζ_D(0) = 0` (eq. `eq:det-zeta0`);
+* `det_log2`: `κ₁ = 0`, `Re κ₀ = log 2`, and `|D(a)| = 2|Δ_ζ(a)|` (Prop. `prop:det-log2`);
+* `zeta_deriv_real`: `ζ_D′(0) ∈ ℝ` (eq. `eq:det-zeta-real`);
+* `det_golden`: `ζ_D′(0) = −log φ`, `e^{κ₀} = 2e^{iπ/10}`, `κ₀ ≡ log 2 + iπ/10 (mod 2πi)`
+  (Cor. `cor:det-golden`);
+* `det_anomaly`, `det_anomaly_vanishes`: the scaling anomaly `(4/5) ζ_D(0) log ħ` of
+  eq. `eq:det-anomaly`, and its vanishing under `(H_WKB)`.
+
+## Implementation notes
+
+Everything else the argument uses is classical and cited in the paper; it enters as the fields
+of `DetData`:
+
+* `sibuya`: `D(0) = C₀(0,0)·W[y₁,y₂] = (1 + ω)·2e^{−iπ/10}` (Sibuya; eq. `eq:det-D0`);
+* `hadamard`: `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)` (eq. `eq:det-kappa`; Hadamard, order `5/4 < 2`);
+* `zeta_hasDerivAt`, `zetanorm_zero`: `ζ_D` is regular at `0` and `Δ_ζ(0) = e^{−ζ_D′(0)}`
+  (eq. `eq:det-zetanorm` at `a = 0`; Voros);
+* `zeta_refl`, `zeta_refl_one`: `ζ_D(s) = ω^s conj ζ_D(s̄)` near `0` and at `1`
+  (eq. `eq:det-zeta-refl`, from Lemma `lem:det-reflection`);
+* `expansion_kappa`: the canonical expansions of `log D` and `log Δ_ζ` differ by `κ₀ + κ₁a`
+  (eq. `eq:det-kappa` and uniqueness of asymptotic expansions);
+* `voros_log`: `ζ_D(0)` is the coefficient of `log a` in the expansion of `log Δ_ζ` (Voros);
+* `voros_canonical`: if `ζ_D(0) = 0` (and `ζ_D` is regular at `0, 1`), the expansion of
+  `log Δ_ζ` has no `a⁰` and no `a¹` term (Voros).
+
+The structure `HypWKB` states `(H_WKB)` closer to the paper (the decomposition
+`D = e^{F₀ + F₂} W[ψ₋, ψ₊]` with `|W[ψ₋, ψ₊]| = 2`, and the all-orders expansion of `F₀ + F₂` in
+the powers `a^{5/4 − 5k/2}`), over `DetAsymp`, in which the expansion of `log Δ_ζ` is an actual
+asymptotic statement. `HypWKB.toHyp` derives the three consequences above (uniqueness of
+asymptotic expansions, `canonTerms_unique`, and a branch argument, `eq_of_exp_eq_one`), so
+`det_zeta0_wkb`, `det_log2_wkb`, `zeta_deriv_real_wkb`, `det_golden_wkb` and
+`det_anomaly_vanishes_wkb` hold under `HypWKB`. `toyDetAsymp`, `toyHypWKB`: jointly satisfiable.
+
+`toyDetData` and `toyDetData_hyp` show that the fields are jointly satisfiable (they are not a
+model of the actual determinant).
+
+## References
+
+* arXiv:2608.12191 (v3), §`subsec:det-zeta`; eqs. `eq:det-zeta0`, `eq:det-zeta-real`,
+  `eq:det-anomaly`; Prop. `prop:det-log2`; Cor. `cor:det-golden`; Lemmas `lem:det-strip`,
+  `lem:det-reflection`
+* [Nik, Thms. 5.2, 5.12]
+* Sibuya, Hadamard, Voros (the classical facts that enter as fields)
+-/
+
+namespace K3Atoms.HWKB
+
+open Complex ComplexConjugate Filter Topology SpecialValues
+
+open scoped goldenRatio
+
+/-- The determinant data on the symmetric slice and the classical (cited) facts about them.
+
+v3: eq:det-kappa, l. 4862; eq:det-D0, l. 5379; eq:det-zeta-refl, l. 5408 -/
+structure DetData where
+  /-- `D(a) = W[y₀, y₂](a, 0)`. -/
+  D : ℂ → ℂ
+  /-- The zeta-normalised determinant `Δ_ζ`. -/
+  Δζ : ℂ → ℂ
+  /-- `ζ_D`, continued to a neighbourhood of `0` and `1`. -/
+  ζ : ℂ → ℂ
+  /-- `ζ_D′(0)`. -/
+  ζ'₀ : ℂ
+  /-- The constant `κ₀` of `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)`. -/
+  κ₀ : ℂ
+  /-- The linear coefficient `κ₁` of `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)`. -/
+  κ₁ : ℂ
+  /-- Coefficient of `log a` in the canonical large-`a` expansion of `log D`. -/
+  cLogD : ℂ
+  /-- Coefficient of `a⁰` in the canonical expansion of `log D`. -/
+  c0D : ℂ
+  /-- Coefficient of `a¹` in the canonical expansion of `log D`. -/
+  c1D : ℂ
+  /-- Coefficient of `log a` in the canonical expansion of `log Δ_ζ`. -/
+  cLogΔ : ℂ
+  /-- Coefficient of `a⁰` in the canonical expansion of `log Δ_ζ`. -/
+  c0Δ : ℂ
+  /-- Coefficient of `a¹` in the canonical expansion of `log Δ_ζ`. -/
+  c1Δ : ℂ
+  /-- Sibuya's value `D(0) = (1 + ω)·2e^{−iπ/10}` (eq. `eq:det-D0`). -/
+  sibuya : D 0 = (1 + ω) * (2 * exp (-(Real.pi * I / 10)))
+  /-- Hadamard factorisation `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)` (eq. `eq:det-kappa`). -/
+  hadamard : ∀ a, D a = exp (κ₀ + κ₁ * a) * Δζ a
+  /-- `ζ_D` is differentiable at `0`, with derivative `ζ_D′(0)`. -/
+  zeta_hasDerivAt : HasDerivAt ζ ζ'₀ 0
+  /-- The normalisation `Δ_ζ(0) = e^{−ζ_D′(0)}` (eq. `eq:det-zetanorm`). -/
+  zetanorm_zero : Δζ 0 = exp (-ζ'₀)
+  /-- The reflection `ζ_D(s) = ω^s conj ζ_D(s̄)` near `0` (eq. `eq:det-zeta-refl`). -/
+  zeta_refl : ∀ᶠ s in 𝓝 0, ζ s = omegaPow s * conj (ζ (conj s))
+  /-- The reflection at `s = 1` (eq. `eq:det-zeta-refl`). -/
+  zeta_refl_one : ζ 1 = omegaPow 1 * conj (ζ 1)
+  /-- The canonical expansions of `log D` and `log Δ_ζ` differ by `κ₀ + κ₁a`. -/
+  expansion_kappa : cLogD = cLogΔ ∧ c0D = κ₀ + c0Δ ∧ c1D = κ₁ + c1Δ
+  /-- Voros: the coefficient of `log a` in `log Δ_ζ` is `ζ_D(0)`. -/
+  voros_log : cLogΔ = ζ 0
+  /-- Voros: if `ζ_D(0) = 0`, the expansion of `log Δ_ζ` has no `a⁰` and no `a¹` term. -/
+  voros_canonical : ζ 0 = 0 → c0Δ = 0 ∧ c1Δ = 0
+
+/-- **`(H_WKB)`**, through the three consequences the paper uses (see the module docstring).
+
+v3: l. 5530–5540 -/
+structure Hyp (X : DetData) : Prop where
+  /-- No `log a` term in the expansion of `log D`. -/
+  no_log : X.cLogD = 0
+  /-- No `a¹` term in the expansion of `log D`. -/
+  no_linear : X.c1D = 0
+  /-- The constant term has real part `log 2`. -/
+  const_re : X.c0D.re = Real.log 2
+
+variable {X : DetData}
+
+/-- **eq. `eq:det-zeta0` under `(H_WKB)`**: `ζ_D(0) = 0`.
+
+v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
+`HypWKB.det_zeta0_wkb`.
+
+v3: eq:det-zeta0, l. 4835 -/
+theorem det_zeta0 (H : Hyp X) : X.ζ 0 = 0 := by
+  rw [← X.voros_log, ← X.expansion_kappa.1, H.no_log]
+
+/-- **Prop. `prop:det-log2` under `(H_WKB)`**: `κ₁ = 0`, `Re κ₀ = log 2`, and
+`|D(a)| = 2|Δ_ζ(a)|` for all `a`.
+
+v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
+`HypWKB.det_log2_wkb`.
+
+v3: prop:det-log2, l. 5496 -/
+theorem det_log2 (H : Hyp X) :
+    X.κ₁ = 0 ∧ X.κ₀.re = Real.log 2 ∧ ∀ a, ‖X.D a‖ = 2 * ‖X.Δζ a‖ := by
+  obtain ⟨h0, h1⟩ := X.voros_canonical (det_zeta0 H)
+  obtain ⟨-, hc0, hc1⟩ := X.expansion_kappa
+  have hk1 : X.κ₁ = 0 := by linear_combination H.no_linear - hc1 - h1
+  have hk0 : X.κ₀.re = Real.log 2 := by
+    rw [← H.const_re, hc0, h0, add_zero]
+  refine ⟨hk1, hk0, fun a ↦ ?_⟩
+  rw [X.hadamard, hk1, zero_mul, add_zero, norm_mul, norm_exp, hk0, Real.exp_log (by norm_num)]
+
+/-- **eq. `eq:det-zeta-real` under `(H_WKB)`**: `ζ_D′(0) ∈ ℝ`; unconditionally,
+`ζ_D(1) ∈ e^{iπ/5} ℝ`.
+
+v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
+`HypWKB.zeta_deriv_real_wkb`.
+
+v3: eq:det-zeta-real, l. 5417 -/
+theorem zeta_deriv_real (H : Hyp X) :
+    X.ζ'₀.im = 0 ∧ ∃ r : ℝ, X.ζ 1 = r * e10 ^ 2 := by
+  obtain ⟨-, -, h3, h4⟩ :=
+    zeta_refl_consequences X.ζ X.zeta_hasDerivAt X.zeta_refl X.zeta_refl_one
+  exact ⟨h3 (det_zeta0 H), h4⟩
+
+/-- **Cor. `cor:det-golden` under `(H_WKB)`**: `ζ_D′(0) = −log φ`, `e^{κ₀} = 2e^{iπ/10}`, and
+`κ₀ = log 2 + iπ/10 + 2πik` for some `k ∈ ℤ`.
+
+v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
+`HypWKB.det_golden_wkb`.
+
+v3: cor:det-golden, l. 5543; eq:det-golden, l. 5545 -/
+theorem det_golden (H : Hyp X) :
+    X.ζ'₀ = -(Real.log φ : ℂ) ∧ exp X.κ₀ = 2 * e10 ∧
+      ∃ k : ℤ, X.κ₀ = Real.log 2 + Real.pi * I / 10 + k * (2 * Real.pi * I) := by
+  obtain ⟨hk1, hk0, -⟩ := det_log2 H
+  have him := (zeta_deriv_real H).1
+  set z : ℝ := X.ζ'₀.re
+  have hz : X.ζ'₀ = (z : ℂ) := Complex.ext (by simp [z]) (by simp [him])
+  have hnorm : ‖exp X.κ₀‖ = 2 := by rw [norm_exp, hk0, Real.exp_log (by norm_num)]
+  have hD : D00 = exp X.κ₀ * (Real.exp (-z) : ℂ) := by
+    rw [← one_add_omega_mul_wronskian, ← X.sibuya, X.hadamard, hk1, zero_mul, add_zero,
+      X.zetanorm_zero, hz, ofReal_exp]
+    push_cast; ring_nf
+  obtain ⟨hz', hexp, hκ⟩ := golden_algebra hnorm hD
+  exact ⟨by rw [hz, hz']; push_cast; ring, hexp, hκ⟩
+
+/-! ### eq. `eq:det-anomaly`: the scaling anomaly -/
+
+/-- `ζ_{D,ħ}(s) = ħ^{−4s/5} ζ_{D,1}(s)` for `ħ > 0` (principal branch, `ħ^{w} = e^{w log ħ}`).
+
+v3: l. 4871–4873 -/
+noncomputable def zetaScaled (ħ : ℝ) (ζ₁ : ℂ → ℂ) (s : ℂ) : ℂ :=
+  exp (-(4 * s / 5) * (Real.log ħ : ℂ)) * ζ₁ s
+
+/-- **eq. `eq:det-anomaly`.** `ζ_{D,ħ}′(0) = ζ_{D,1}′(0) − (4/5) ζ_{D,1}(0) log ħ` and
+`ζ_{D,ħ}(1) = ħ^{−4/5} ζ_{D,1}(1)`; so the anomaly vanishes iff `ζ_{D,1}(0) = 0`.
+
+v3: eq:det-anomaly, l. 4875 -/
+theorem det_anomaly {ħ : ℝ} (hħ : 0 < ħ) (ζ₁ : ℂ → ℂ) {d : ℂ} (hd : HasDerivAt ζ₁ d 0) :
+    HasDerivAt (zetaScaled ħ ζ₁) (d - 4 / 5 * ζ₁ 0 * (Real.log ħ : ℂ)) 0 ∧
+      zetaScaled ħ ζ₁ 1 = ((ħ ^ (-(4 / 5 : ℝ)) : ℝ) : ℂ) * ζ₁ 1 := by
+  constructor
+  · have he : HasDerivAt (fun s : ℂ ↦ exp (-(4 * s / 5) * (Real.log ħ : ℂ)))
+        (exp (-(4 * 0 / 5) * (Real.log ħ : ℂ)) * (-(4 / 5) * (Real.log ħ : ℂ))) 0 := by
+      have := ((hasDerivAt_id (0 : ℂ)).const_mul (-(4 / 5) * (Real.log ħ : ℂ))).cexp
+      convert this using 1
+      · funext s; simp; ring_nf
+      · simp
+    change HasDerivAt (fun s ↦ exp (-(4 * s / 5) * (Real.log ħ : ℂ)) * ζ₁ s) _ 0
+    convert he.mul hd using 1
+    simp; ring
+  · simp only [zetaScaled]
+    rw [Real.rpow_def_of_pos hħ, ofReal_exp]
+    push_cast; ring_nf
+
+/-- Under `(H_WKB)` the anomaly vanishes: `ζ_{D,ħ}′(0) = ζ_{D,1}′(0)`.
+
+v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
+`HypWKB.det_anomaly_vanishes_wkb`.
+
+v3: eq:det-anomaly, l. 4875 -/
+theorem det_anomaly_vanishes (H : Hyp X) {ħ : ℝ} (hħ : 0 < ħ) :
+    HasDerivAt (zetaScaled ħ X.ζ) X.ζ'₀ 0 := by
+  have := (det_anomaly hħ X.ζ X.zeta_hasDerivAt).1
+  rwa [det_zeta0 H, mul_zero, zero_mul, sub_zero] at this
+
+/-! ### Joint satisfiability of the fields -/
+
+/-- `ζ(s) = −(log φ) s e^{iπs/5}` satisfies the reflection `ζ(s) = ω^s conj ζ(s̄)`. -/
+noncomputable def toyZeta (s : ℂ) : ℂ := -(Real.log φ : ℂ) * s * exp (Real.pi * I * s / 5)
+
+theorem toyZeta_refl (s : ℂ) : toyZeta s = omegaPow s * conj (toyZeta (conj s)) := by
+  simp only [toyZeta, omegaPow, map_mul, map_neg, conj_ofReal, conj_conj, ← exp_conj, map_div₀,
+    conj_I, map_ofNat]
+  rw [show -(Real.log φ : ℂ) * s * exp (Real.pi * I * s / 5) =
+      -(Real.log φ : ℂ) * s * (exp (2 * Real.pi * I * s / 5) * exp (Real.pi * -I * s / 5)) by
+    rw [← Complex.exp_add]; ring_nf]
+  ring
+
+theorem toyZeta_hasDerivAt : HasDerivAt toyZeta (-(Real.log φ : ℂ)) 0 := by
+  have h1 : HasDerivAt (fun s : ℂ ↦ -(Real.log φ : ℂ) * s) (-(Real.log φ : ℂ)) 0 := by
+    simpa using (hasDerivAt_id (0 : ℂ)).const_mul (-(Real.log φ : ℂ))
+  have h2 : HasDerivAt (fun s : ℂ ↦ exp (Real.pi * I * s / 5))
+      (exp (Real.pi * I * 0 / 5) * (Real.pi * I / 5)) 0 := by
+    have := ((hasDerivAt_id (0 : ℂ)).const_mul (Real.pi * I / 5)).cexp
+    convert this using 1
+    · funext s; simp; ring_nf
+    · simp
+  have : toyZeta = fun s ↦ (-(Real.log φ : ℂ) * s) * exp (Real.pi * I * s / 5) := by
+    funext s; simp only [toyZeta]
+  rw [this]
+  convert h1.mul h2 using 1
+  simp
+
+/-- A data set satisfying every field of `DetData` (constant `Δ_ζ = φ`, `D = 2e^{iπ/10}φ`). -/
+noncomputable def toyDetData : DetData where
+  D _ := 2 * e10 * φ
+  Δζ _ := φ
+  ζ := toyZeta
+  ζ'₀ := -(Real.log φ : ℂ)
+  κ₀ := Real.log 2 + Real.pi * I / 10
+  κ₁ := 0
+  cLogD := 0
+  c0D := Real.log 2 + Real.pi * I / 10
+  c1D := 0
+  cLogΔ := 0
+  c0Δ := 0
+  c1Δ := 0
+  sibuya := by
+    rw [one_add_omega_mul_wronskian, D00, goldenRatio_eq_two_cos]; push_cast; ring
+  hadamard _ := by
+    rw [zero_mul, add_zero, Complex.exp_add, ← ofReal_exp, Real.exp_log (by norm_num), e10]
+    push_cast; ring_nf
+  zeta_hasDerivAt := toyZeta_hasDerivAt
+  zetanorm_zero := by
+    rw [neg_neg, ← ofReal_exp, Real.exp_log Real.goldenRatio_pos]
+  zeta_refl := Eventually.of_forall toyZeta_refl
+  zeta_refl_one := toyZeta_refl 1
+  expansion_kappa := ⟨rfl, by ring, by ring⟩
+  voros_log := by simp [toyZeta]
+  voros_canonical _ := ⟨rfl, rfl⟩
+
+/-- The toy data satisfy `Hyp`, so `DetData` and `Hyp` are jointly satisfiable. -/
+theorem toyDetData_hyp : Hyp toyDetData where
+  no_log := rfl
+  no_linear := rfl
+  const_re := by
+    change ((Real.log 2 : ℂ) + Real.pi * I / 10).re = Real.log 2
+    rw [add_re, ofReal_re]; simp
+
+/-! ### `(H_WKB)` itself, and the passage to the three consequences
+
+`Hyp` above assumes the three consequences of `(H_WKB)` that the proof of Prop. `prop:det-log2`
+derives in prose. Here the passage is formalized. `DetAsymp` makes the classical inputs explicit
+at the level of functions (a continuous logarithm `LΔ` of `Δ_ζ` on the positive axis and Voros's
+canonical expansion of it), and `HypWKB` states `(H_WKB)` in the form the proof uses:
+
+* (i) `D = W[y₀, y₂] = e^{F₀ + F₂} W[ψ₋, ψ₊]` on the positive axis, with `|W[ψ₋, ψ₊]| = 2`
+  (Wronskian of the Borel-summed odd WKB pair);
+* (ii)–(iii) `F₀ + F₂` has, along the positive axis, the all-orders asymptotic expansion
+  `∑_k Z_k a^{5/4 − 5k/2}` (the quantum period `Z(γ₋, 1)`, every term `a`-homogeneous).
+
+From these, by uniqueness of asymptotic expansions in the scale `a^{5/4}, a log a, a, log a, 1`
+(`canonTerms_unique`) and a branch argument (`eq_of_exp_eq_one`), `HypWKB.toHyp` derives the three
+consequences, so `det_zeta0`, `det_log2`, `zeta_deriv_real`, `det_golden` and
+`det_anomaly_vanishes` follow from `HypWKB` (`*_wkb`). Not formalized: that the WKB solutions,
+their Borel sums and the quantum period exist with these properties (the analytic content of
+`(H_WKB)` and of [Nik, Thms. 5.2, 5.12]), and the closed-sector uniformity of `(H_WKB)`, which
+the paper uses for the Mellin dictionary and which enters here only through the Voros fields. -/
+
+open Asymptotics
+
+/-- The terms of a canonical large-`a` expansion that do not tend to `0`:
+`b a^{5/4} + d a log a + c₁ a + c_log log a + c₀`. -/
+noncomputable def canonTerms (b d c₁ cl c₀ : ℂ) (a : ℝ) : ℂ :=
+  b * ((a ^ (5 / 4 : ℝ) : ℝ) : ℂ) + d * ((a * Real.log a : ℝ) : ℂ) + c₁ * (a : ℂ) +
+    cl * (Real.log a : ℂ) + c₀
+
+theorem isLittleO_ofReal_left {f g : ℝ → ℝ} (h : f =o[atTop] g) :
+    (fun a ↦ (f a : ℂ)) =o[atTop] g := by
+  rw [← isLittleO_norm_left]; simpa [Complex.norm_real] using h.norm_left
+
+/-- A coefficient `c` with `c·g + r = o(g)` and `r = o(g)` vanishes (`g` eventually nonzero). -/
+theorem coef_eq_zero_of_isLittleO {g : ℝ → ℝ} {r : ℝ → ℂ} {c : ℂ}
+    (hg : ∀ᶠ a in atTop, g a ≠ 0) (hr : r =o[atTop] g)
+    (h : (fun a ↦ c * (g a : ℂ) + r a) =o[atTop] g) : c = 0 := by
+  by_contra hc
+  have h1 : (fun a ↦ c * (g a : ℂ)) =o[atTop] g := by simpa using h.sub hr
+  have h2 : (fun a ↦ (g a : ℂ)) =o[atTop] g := by
+    simpa [← mul_assoc, inv_mul_cancel₀ hc] using h1.const_mul_left c⁻¹
+  have h3 : g =o[atTop] g := by
+    rw [← isLittleO_norm_left] at h2 ⊢; simpa [Complex.norm_real] using h2
+  exact isLittleO_irrefl hg.frequently h3
+
+theorem one_isLittleO_log : (fun _ : ℝ ↦ (1 : ℝ)) =o[atTop] Real.log :=
+  (isLittleO_one_left_iff (F := ℝ)).mpr (tendsto_norm_atTop_atTop.comp Real.tendsto_log_atTop)
+
+theorem log_isLittleO_id : Real.log =o[atTop] fun a : ℝ ↦ a := Real.isLittleO_log_id_atTop
+
+theorem id_isLittleO_mul_log : (fun a : ℝ ↦ a) =o[atTop] fun a ↦ a * Real.log a := by
+  simpa using (isBigO_refl (fun a : ℝ ↦ a) atTop).mul_isLittleO one_isLittleO_log
+
+theorem mul_log_isLittleO_rpow : (fun a : ℝ ↦ a * Real.log a) =o[atTop]
+    fun a ↦ a ^ (5 / 4 : ℝ) := by
+  have h := (isBigO_refl (fun a : ℝ ↦ a) atTop).mul_isLittleO
+    (isLittleO_log_rpow_atTop (show (0 : ℝ) < 1 / 4 by norm_num))
+  refine h.congr' EventuallyEq.rfl ?_
+  filter_upwards [eventually_gt_atTop 0] with a ha
+  rw [show (5 / 4 : ℝ) = 1 + 1 / 4 by norm_num, Real.rpow_add ha, Real.rpow_one]
+
+/-- **Uniqueness of the canonical expansion**: if `b a^{5/4} + d a log a + c₁ a + c_log log a + c₀`
+tends to `0` as `a → +∞`, all five coefficients vanish. -/
+theorem canonTerms_unique {b d c₁ cl c₀ : ℂ} (h : Tendsto (canonTerms b d c₁ cl c₀) atTop (𝓝 0)) :
+    b = 0 ∧ d = 0 ∧ c₁ = 0 ∧ cl = 0 ∧ c₀ = 0 := by
+  have hf : canonTerms b d c₁ cl c₀ =o[atTop] (fun _ : ℝ ↦ (1 : ℝ)) :=
+    (isLittleO_one_iff (F := ℝ)).mpr h
+  have o54 := one_isLittleO_log
+  have o43 := log_isLittleO_id
+  have o32 := id_isLittleO_mul_log
+  have o21 := mul_log_isLittleO_rpow
+  have o53 := o54.trans o43
+  have o52 := o53.trans o32
+  have o51 := o52.trans o21
+  have o42 := o43.trans o32
+  have o41 := o42.trans o21
+  have o31 := o32.trans o21
+  have hc : ∀ {g : ℝ → ℝ}, (fun _ : ℝ ↦ (1 : ℝ)) =o[atTop] g →
+      (fun _ : ℝ ↦ c₀) =o[atTop] g := fun hg ↦ by
+    simpa using (isLittleO_ofReal_left hg).const_mul_left c₀
+  have ev1 : ∀ᶠ a : ℝ in atTop, 1 < a := eventually_gt_atTop 1
+  -- `b`
+  have hb : b = 0 := by
+    refine coef_eq_zero_of_isLittleO (g := fun a ↦ a ^ (5 / 4 : ℝ))
+      (r := fun a ↦ d * ((a * Real.log a : ℝ) : ℂ) + c₁ * (a : ℂ) + cl * (Real.log a : ℂ) + c₀)
+      ?_ ?_ ?_
+    · filter_upwards [ev1] with a ha using (Real.rpow_pos_of_pos (by linarith) _).ne'
+    · exact (((isLittleO_ofReal_left o21).const_mul_left d).add
+        ((isLittleO_ofReal_left o31).const_mul_left c₁)).add
+        ((isLittleO_ofReal_left o41).const_mul_left cl) |>.add (hc o51)
+    · refine (hf.trans o51).congr' ?_ EventuallyEq.rfl
+      exact Eventually.of_forall fun a ↦ by simp only [canonTerms]; ring
+  subst hb
+  have hd : d = 0 := by
+    refine coef_eq_zero_of_isLittleO (g := fun a ↦ a * Real.log a)
+      (r := fun a ↦ c₁ * (a : ℂ) + cl * (Real.log a : ℂ) + c₀) ?_ ?_ ?_
+    · filter_upwards [ev1] with a ha using
+        (mul_pos (by linarith) (Real.log_pos ha)).ne'
+    · exact (((isLittleO_ofReal_left o32).const_mul_left c₁).add
+        ((isLittleO_ofReal_left o42).const_mul_left cl)).add (hc o52)
+    · refine (hf.trans o52).congr' ?_ EventuallyEq.rfl
+      exact Eventually.of_forall fun a ↦ by simp only [canonTerms]; ring
+  subst hd
+  have hc₁ : c₁ = 0 := by
+    refine coef_eq_zero_of_isLittleO (g := fun a ↦ a)
+      (r := fun a ↦ cl * (Real.log a : ℂ) + c₀) ?_ ?_ ?_
+    · filter_upwards [ev1] with a ha using (by linarith : (0 : ℝ) < a).ne'
+    · exact ((isLittleO_ofReal_left o43).const_mul_left cl).add (hc o53)
+    · refine (hf.trans o53).congr' ?_ EventuallyEq.rfl
+      exact Eventually.of_forall fun a ↦ by simp only [canonTerms]; ring
+  subst hc₁
+  have hcl : cl = 0 := by
+    refine coef_eq_zero_of_isLittleO (g := Real.log) (r := fun _ ↦ c₀) ?_ (hc o54) ?_
+    · filter_upwards [ev1] with a ha using (Real.log_pos ha).ne'
+    · refine (hf.trans o54).congr' ?_ EventuallyEq.rfl
+      exact Eventually.of_forall fun a ↦ by simp only [canonTerms]; ring
+  subst hcl
+  refine ⟨rfl, rfl, rfl, rfl, ?_⟩
+  have : canonTerms 0 0 0 0 c₀ = fun _ ↦ c₀ := by funext a; simp [canonTerms]
+  rw [this] at h
+  exact tendsto_nhds_unique tendsto_const_nhds h
+
+/-- **Branch argument.** A continuous `h` on `(0, ∞)` with `exp ∘ h = 1` is constant. -/
+theorem eq_of_exp_eq_one {h : ℝ → ℂ} (hc : ContinuousOn h (Set.Ioi 0))
+    (he : ∀ a : ℝ, 0 < a → exp (h a) = 1) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : h a = h b := by
+  have hn : ∀ x : ℝ, 0 < x → ∃ n : ℤ, h x = n * (2 * Real.pi * I) := fun x hx ↦
+    Complex.exp_eq_one_iff.mp (he x hx)
+  set g : ℝ → ℝ := fun x ↦ (h x).im / (2 * Real.pi) with hg
+  have hgn : ∀ x : ℝ, 0 < x → ∃ n : ℤ, g x = n ∧ h x = n * (2 * Real.pi * I) := by
+    intro x hx
+    obtain ⟨n, hn⟩ := hn x hx
+    refine ⟨n, ?_, hn⟩
+    simp only [hg, hn, mul_im, intCast_re, intCast_im, mul_re, ofReal_re, ofReal_im, I_re, I_im,
+      re_ofNat, im_ofNat]
+    field_simp
+    ring
+  have hsub : Set.uIcc a b ⊆ Set.Ioi 0 := fun x hx ↦
+    lt_of_lt_of_le (lt_min ha hb) (Set.mem_uIcc.mp hx |>.elim (fun h ↦ min_le_left a b |>.trans h.1)
+      (fun h ↦ min_le_right a b |>.trans h.1))
+  have hgc : ContinuousOn g (Set.uIcc a b) :=
+    ((continuous_im.comp_continuousOn (hc.mono hsub)).div_const _)
+  obtain ⟨na, hga, hha⟩ := hgn a ha
+  obtain ⟨nb, hgb, hhb⟩ := hgn b hb
+  suffices hnab : na = nb by rw [hha, hhb, hnab]
+  by_contra hne
+  have hmem : ((min na nb : ℤ) : ℝ) + 1 / 2 ∈ Set.uIcc (g a) (g b) := by
+    rw [hga, hgb, Set.mem_uIcc]
+    rcases lt_or_gt_of_ne hne with hlt | hlt
+    · left; rw [min_eq_left hlt.le]
+      have : (na : ℝ) + 1 ≤ nb := by exact_mod_cast hlt
+      constructor <;> linarith
+    · right; rw [min_eq_right hlt.le]
+      have : (nb : ℝ) + 1 ≤ na := by exact_mod_cast hlt
+      constructor <;> linarith
+  obtain ⟨x, hx, hgx⟩ := intermediate_value_uIcc hgc hmem
+  obtain ⟨m, hm, -⟩ := hgn x (hsub hx)
+  rw [hm] at hgx
+  have : (2 * m : ℝ) = 2 * (min na nb : ℤ) + 1 := by linarith
+  have : (2 * m : ℤ) = 2 * min na nb + 1 := by exact_mod_cast this
+  omega
+
+/-- The determinant data, with the classical inputs at the level of functions. As `DetData`, but
+the coefficients of `log D` are no longer fields, and the expansion of `log Δ_ζ` is an actual
+asymptotic statement about a continuous logarithm `LΔ` of `Δ_ζ`.
+
+v3: eq:det-kappa, l. 4862; eq:det-D0, l. 5379; eq:det-zeta-refl, l. 5408 -/
+structure DetAsymp where
+  /-- The determinant `D(a) = W[y₀, y₂](a, 0)`. -/
+  D : ℂ → ℂ
+  /-- The zeta-normalised determinant `Δ_ζ`. -/
+  Δζ : ℂ → ℂ
+  /-- The zeta function `ζ_D`, continued to a neighbourhood of `0` and `1`. -/
+  ζ : ℂ → ℂ
+  /-- The derivative `ζ_D′(0)`. -/
+  ζ'₀ : ℂ
+  /-- The constant `κ₀` of `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)`. -/
+  κ₀ : ℂ
+  /-- The linear coefficient `κ₁` of `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)`. -/
+  κ₁ : ℂ
+  /-- Sibuya's value `D(0) = (1 + ω)·2e^{−iπ/10}` (eq. `eq:det-D0`). -/
+  sibuya : D 0 = (1 + ω) * (2 * exp (-(Real.pi * I / 10)))
+  /-- Hadamard factorisation `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)` (eq. `eq:det-kappa`). -/
+  hadamard : ∀ a, D a = exp (κ₀ + κ₁ * a) * Δζ a
+  /-- `ζ_D` is differentiable at `0`, with derivative `ζ_D′(0)`. -/
+  zeta_hasDerivAt : HasDerivAt ζ ζ'₀ 0
+  /-- The normalisation `Δ_ζ(0) = e^{−ζ_D′(0)}` (eq. `eq:det-zetanorm`). -/
+  zetanorm_zero : Δζ 0 = exp (-ζ'₀)
+  /-- The reflection `ζ_D(s) = ω^s conj ζ_D(s̄)` near `0` (eq. `eq:det-zeta-refl`). -/
+  zeta_refl : ∀ᶠ s in 𝓝 0, ζ s = omegaPow s * conj (ζ (conj s))
+  /-- The reflection at `s = 1` (eq. `eq:det-zeta-refl`). -/
+  zeta_refl_one : ζ 1 = omegaPow 1 * conj (ζ 1)
+  /-- A continuous logarithm of `Δ_ζ` on the positive axis (`Δ_ζ` has no zeros there). -/
+  LΔ : ℝ → ℂ
+  /-- `LΔ` is continuous on `(0, ∞)`. -/
+  LΔ_cont : ContinuousOn LΔ (Set.Ioi 0)
+  /-- `LΔ` is a logarithm of `Δ_ζ` on `(0, ∞)`. -/
+  exp_LΔ : ∀ a : ℝ, 0 < a → exp (LΔ a) = Δζ a
+  /-- Coefficient of `a^{5/4}` in the canonical expansion of `log Δ_ζ`. -/
+  bΔ : ℂ
+  /-- Coefficient of `a log a` in the canonical expansion of `log Δ_ζ`. -/
+  dΔ : ℂ
+  /-- Coefficient of `a` in the canonical expansion of `log Δ_ζ`. -/
+  c1Δ : ℂ
+  /-- Coefficient of `log a` in the canonical expansion of `log Δ_ζ`. -/
+  cLogΔ : ℂ
+  /-- The constant term of the canonical expansion of `log Δ_ζ`. -/
+  c0Δ : ℂ
+  /-- Voros: `log Δ_ζ(a) = bΔ a^{5/4} + dΔ a log a + c1Δ a + cLogΔ log a + c0Δ + o(1)`
+  as `a → +∞`. -/
+  voros_expansion : Tendsto (fun a ↦ LΔ a - canonTerms bΔ dΔ c1Δ cLogΔ c0Δ a) atTop (𝓝 0)
+  /-- Voros: the coefficient of `log a` is `ζ_D(0)`. -/
+  voros_log : cLogΔ = ζ 0
+  /-- Voros: if `ζ_D(0) = 0` and there is no `a log a` term (`ζ_D` regular at `1`), the
+  zeta-normalised expansion has no `a⁰` and no `a¹` term. -/
+  voros_canonical : ζ 0 = 0 → dΔ = 0 → c0Δ = 0 ∧ c1Δ = 0
+
+/-- **`(H_WKB)`**, in the form the proof of Prop. `prop:det-log2` uses (see the section docstring).
+This goes beyond v3's wording of (H_WKB): `wronskian_norm` (`|W[ψ₋, ψ₊]| = 2`) and
+`wronskian_split` are [Nik]-level inputs of step (i) of the proof (derived there from [Nik] and the
+formal Wronskian identity), and `expansion` builds in the step-(ii) identification of `F₀ + F₂`
+with the quantum period.
+
+v3-note: Builds in `|W[ψ₋, ψ₊]| = 2` and the step-(ii) identification (beyond v3's (H_WKB) wording;
+v3's description of the checks does list them).
+
+v3: l. 4534–4544; l. 5512–5523 -/
+structure HypWKB (X : DetAsymp) where
+  /-- A logarithm of `W[ψ₋, ψ₊]`. -/
+  w : ℂ
+  /-- (i) `|W[ψ₋, ψ₊]| = 2`. -/
+  wronskian_norm : ‖exp w‖ = 2
+  /-- `F₀ + F₂` (`y₀ = e^{F₀}ψ₋`, `y₂ = e^{F₂}ψ₊`), a continuous choice on the positive axis. -/
+  F : ℝ → ℂ
+  F_cont : ContinuousOn F (Set.Ioi 0)
+  /-- (i) `D = W[y₀, y₂] = e^{F₀ + F₂} W[ψ₋, ψ₊]` on the positive axis. -/
+  wronskian_split : ∀ a : ℝ, 0 < a → X.D a = exp (F a + w)
+  /-- The coefficients of the quantum period `Z(γ₋, 1) = ∑ Z_k a^{5/4 − 5k/2}`. -/
+  Z : ℕ → ℂ
+  /-- (ii)–(iii) The all-orders WKB expansion of `F₀ + F₂` along the positive axis. -/
+  expansion : ∀ N : ℕ, (fun a : ℝ ↦ F a - ∑ k ∈ Finset.range N,
+      Z k * ((a ^ (5 / 4 - 5 * k / 2 : ℝ) : ℝ) : ℂ)) =O[atTop] fun a ↦ a ^ (5 / 4 - 5 * N / 2 : ℝ)
+
+namespace HypWKB
+
+variable {X : DetAsymp} (H : HypWKB X)
+include H
+
+/-- The leading order of the expansion: `F₀ + F₂ − Z₀ a^{5/4} → 0`. -/
+theorem tendsto_F :
+    Tendsto (fun a : ℝ ↦ H.F a - H.Z 0 * ((a ^ (5 / 4 : ℝ) : ℝ) : ℂ)) atTop (𝓝 0) := by
+  have h := H.expansion 1
+  simp only [Finset.range_one, Finset.sum_singleton, Nat.cast_zero, mul_zero, zero_div, sub_zero,
+    Nat.cast_one, mul_one] at h
+  refine h.trans_tendsto ?_
+  have : (5 / 4 - 5 / 2 : ℝ) = -(5 / 4) := by norm_num
+  rw [this]
+  exact tendsto_rpow_neg_atTop (by norm_num)
+
+/-- **The coefficients of the canonical expansion under `(H_WKB)`**: no `log a` and no `a log a`
+term, `κ₁ + c1Δ = 0`, and `κ₀ + c0Δ = w − c` with `e^c = 1`.
+
+v3: l. 5530–5540 -/
+theorem coeffs : X.cLogΔ = 0 ∧ X.dΔ = 0 ∧ X.κ₁ + X.c1Δ = 0 ∧
+    ∃ c : ℂ, exp c = 1 ∧ X.κ₀ + X.c0Δ = H.w - c := by
+  set h : ℝ → ℂ := fun a ↦ H.F a + H.w - (X.κ₀ + X.κ₁ * a + X.LΔ a) with hh
+  have hcont : ContinuousOn h (Set.Ioi 0) :=
+    ((H.F_cont.add continuousOn_const).sub ((continuousOn_const.add
+      (continuousOn_const.mul (continuous_ofReal.continuousOn))).add X.LΔ_cont))
+  have hexp : ∀ a : ℝ, 0 < a → exp (h a) = 1 := by
+    intro a ha
+    have h1 := H.wronskian_split a ha
+    rw [X.hadamard, ← X.exp_LΔ a ha, ← Complex.exp_add] at h1
+    simp only [hh, Complex.exp_sub, ← h1, div_self (Complex.exp_ne_zero _)]
+  set c := h 1
+  have hconst : ∀ a : ℝ, 0 < a → h a = c := fun a ha ↦ eq_of_exp_eq_one hcont hexp ha one_pos
+  have key : Tendsto (canonTerms (H.Z 0 - X.bΔ) (-X.dΔ) (-(X.κ₁ + X.c1Δ)) (-X.cLogΔ)
+      (H.w - X.κ₀ - c - X.c0Δ)) atTop (𝓝 0) := by
+    have := X.voros_expansion.sub H.tendsto_F
+    rw [sub_zero] at this
+    refine this.congr' ?_
+    filter_upwards [eventually_gt_atTop 0] with a ha
+    have hca := hconst a ha
+    simp only [hh] at hca
+    simp only [canonTerms]
+    linear_combination -hca
+  obtain ⟨-, hd, h1, hl, h0⟩ := canonTerms_unique key
+  refine ⟨neg_eq_zero.mp hl, neg_eq_zero.mp hd, neg_eq_zero.mp h1, c, hexp 1 one_pos, ?_⟩
+  linear_combination -h0
+
+theorem dΔ_eq_zero : X.dΔ = 0 := H.coeffs.2.1
+
+/-- The determinant data of `DetData` obtained from `DetAsymp` under `(H_WKB)`: the coefficients
+of `log D = κ₀ + κ₁ a + log Δ_ζ` are `cLogΔ`, `κ₀ + c0Δ`, `κ₁ + c1Δ`; the regularity of `ζ_D` at
+`1` needed by `DetData.voros_canonical` is `dΔ = 0`, derived from `(H_WKB)`. -/
+def toDetData : DetData where
+  D := X.D
+  Δζ := X.Δζ
+  ζ := X.ζ
+  ζ'₀ := X.ζ'₀
+  κ₀ := X.κ₀
+  κ₁ := X.κ₁
+  cLogD := X.cLogΔ
+  c0D := X.κ₀ + X.c0Δ
+  c1D := X.κ₁ + X.c1Δ
+  cLogΔ := X.cLogΔ
+  c0Δ := X.c0Δ
+  c1Δ := X.c1Δ
+  sibuya := X.sibuya
+  hadamard := X.hadamard
+  zeta_hasDerivAt := X.zeta_hasDerivAt
+  zetanorm_zero := X.zetanorm_zero
+  zeta_refl := X.zeta_refl
+  zeta_refl_one := X.zeta_refl_one
+  expansion_kappa := ⟨rfl, rfl, rfl⟩
+  voros_log := X.voros_log
+  voros_canonical h := X.voros_canonical h H.dΔ_eq_zero
+
+/-- **`(H_WKB)` implies its three consequences** `Hyp`: no `log a` term, no `a¹` term, and
+constant term of real part `log 2`.
+
+v3: l. 5519–5529; l. 5530–5540 -/
+theorem toHyp : Hyp H.toDetData where
+  no_log := H.coeffs.1
+  no_linear := H.coeffs.2.2.1
+  const_re := by
+    obtain ⟨c, hc, h⟩ := H.coeffs.2.2.2
+    change (X.κ₀ + X.c0Δ).re = Real.log 2
+    have hw : H.w.re = Real.log 2 := by
+      have := H.wronskian_norm
+      rw [Complex.norm_exp] at this
+      rw [← this, Real.log_exp]
+    have hcr : c.re = 0 := by
+      have := congrArg (‖·‖) hc
+      simp only [Complex.norm_exp, norm_one, Real.exp_eq_one_iff] at this
+      exact this
+    rw [h, sub_re, hw, hcr, sub_zero]
+
+/-- **eq. `eq:det-zeta0` from `(H_WKB)`**.
+
+v3: eq:det-zeta0, l. 4835 -/
+theorem det_zeta0_wkb : X.ζ 0 = 0 := det_zeta0 H.toHyp
+
+/-- **Prop. `prop:det-log2` from `(H_WKB)`**: `κ₁ = 0`, `Re κ₀ = log 2`, `|D(a)| = 2|Δ_ζ(a)|`.
+
+v3: prop:det-log2, l. 5496 -/
+theorem det_log2_wkb : X.κ₁ = 0 ∧ X.κ₀.re = Real.log 2 ∧ ∀ a, ‖X.D a‖ = 2 * ‖X.Δζ a‖ :=
+  det_log2 H.toHyp
+
+/-- **eq. `eq:det-zeta-real` from `(H_WKB)`**.
+
+v3: eq:det-zeta-real, l. 5417 -/
+theorem zeta_deriv_real_wkb : X.ζ'₀.im = 0 ∧ ∃ r : ℝ, X.ζ 1 = r * e10 ^ 2 :=
+  zeta_deriv_real H.toHyp
+
+/-- **Cor. `cor:det-golden` from `(H_WKB)`**.
+
+v3: cor:det-golden, l. 5543 -/
+theorem det_golden_wkb : X.ζ'₀ = -(Real.log φ : ℂ) ∧ exp X.κ₀ = 2 * e10 ∧
+    ∃ k : ℤ, X.κ₀ = Real.log 2 + Real.pi * I / 10 + k * (2 * Real.pi * I) :=
+  det_golden H.toHyp
+
+/-- **eq. `eq:det-anomaly`: the anomaly vanishes under `(H_WKB)`**.
+
+v3: eq:det-anomaly, l. 4875 -/
+theorem det_anomaly_vanishes_wkb {ħ : ℝ} (hħ : 0 < ħ) : HasDerivAt (zetaScaled ħ X.ζ) X.ζ'₀ 0 :=
+  det_anomaly_vanishes H.toHyp hħ
+
+end HypWKB
+
+/-! ### Joint satisfiability of `DetAsymp` and `HypWKB`
+
+`Δ_ζ(a) = 1 + (φ − 1)e^{−a}` (so `Δ_ζ(0) = φ` and `log Δ_ζ → 0` along the positive axis, with all
+canonical coefficients `0`), `D = 2e^{iπ/10} Δ_ζ`, `ζ = toyZeta`, `W = 2e^{iπ/10}`,
+`F₀ + F₂ = log Δ_ζ = O(e^{−a})` and quantum period `0`. Not a model of the actual determinant. -/
+
+/-- The toy `Δ_ζ`. -/
+noncomputable def toyΔ (a : ℂ) : ℂ := 1 + ((φ : ℝ) - 1 : ℂ) * exp (-a)
+
+/-- `1 + (φ − 1)e^{−a} > 0`. -/
+theorem toyΔ_arg_pos (a : ℝ) : 0 < 1 + (φ - 1) * Real.exp (-a) := by
+  have := Real.one_lt_goldenRatio
+  positivity
+
+/-- The toy continuous logarithm of `Δ_ζ` on the positive axis. -/
+noncomputable def toyLΔ (a : ℝ) : ℂ := (Real.log (1 + (φ - 1) * Real.exp (-a)) : ℝ)
+
+theorem exp_toyκ₀ : exp ((Real.log 2 : ℂ) + Real.pi * I / 10) = 2 * e10 := by
+  rw [Complex.exp_add, ← ofReal_exp, Real.exp_log (by norm_num), e10]; push_cast; ring_nf
+
+theorem exp_toyLΔ (a : ℝ) : exp (toyLΔ a) = toyΔ a := by
+  rw [toyLΔ, ← ofReal_exp, Real.exp_log (toyΔ_arg_pos a), toyΔ]; push_cast; ring_nf
+
+theorem toyLΔ_continuous : Continuous toyLΔ :=
+  continuous_ofReal.comp (Continuous.log (by fun_prop) fun a ↦ (toyΔ_arg_pos a).ne')
+
+theorem toyLΔ_tendsto : Tendsto toyLΔ atTop (𝓝 0) := by
+  have h := ((Real.tendsto_exp_neg_atTop_nhds_zero.const_mul (φ - 1)).const_add 1).log
+    (by norm_num)
+  simp only [mul_zero, add_zero, Real.log_one] at h
+  have h' := (continuous_ofReal.tendsto 0).comp h
+  rw [ofReal_zero] at h'
+  exact h'
+
+theorem toyLΔ_isBigO (r : ℝ) : toyLΔ =O[atTop] fun a : ℝ ↦ a ^ r := by
+  refine IsBigO.trans ?_ (isLittleO_exp_neg_mul_rpow_atTop one_pos r).isBigO
+  refine IsBigO.of_bound (φ - 1) (Eventually.of_forall fun a ↦ ?_)
+  have hx := toyΔ_arg_pos a
+  have h0 : 0 ≤ Real.log (1 + (φ - 1) * Real.exp (-a)) := by
+    apply Real.log_nonneg
+    have := Real.one_lt_goldenRatio
+    have := Real.exp_pos (-a)
+    nlinarith
+  have h1 := Real.log_le_sub_one_of_pos hx
+  rw [toyLΔ, Complex.norm_real, Real.norm_of_nonneg h0, neg_one_mul,
+    Real.norm_of_nonneg (Real.exp_pos _).le]
+  linarith
+
+/-- The toy determinant data. -/
+noncomputable def toyDetAsymp : DetAsymp where
+  D a := 2 * e10 * toyΔ a
+  Δζ := toyΔ
+  ζ := toyZeta
+  ζ'₀ := -(Real.log φ : ℂ)
+  κ₀ := Real.log 2 + Real.pi * I / 10
+  κ₁ := 0
+  sibuya := by
+    have h0 : toyΔ 0 = φ := by simp [toyΔ]
+    rw [h0]; exact toyDetData.sibuya
+  hadamard a := by rw [zero_mul, add_zero, exp_toyκ₀]
+  zeta_hasDerivAt := toyZeta_hasDerivAt
+  zetanorm_zero := by
+    rw [neg_neg, ← ofReal_exp, Real.exp_log Real.goldenRatio_pos]; simp [toyΔ]
+  zeta_refl := Eventually.of_forall toyZeta_refl
+  zeta_refl_one := toyZeta_refl 1
+  LΔ := toyLΔ
+  LΔ_cont := toyLΔ_continuous.continuousOn
+  exp_LΔ a _ := exp_toyLΔ a
+  bΔ := 0
+  dΔ := 0
+  c1Δ := 0
+  cLogΔ := 0
+  c0Δ := 0
+  voros_expansion := by
+    have : (fun a ↦ toyLΔ a - canonTerms 0 0 0 0 0 a) = toyLΔ := by
+      funext a; simp [canonTerms]
+    rw [this]; exact toyLΔ_tendsto
+  voros_log := by simp [toyZeta]
+  voros_canonical _ _ := ⟨rfl, rfl⟩
+
+/-- `(H_WKB)` holds for the toy data: `DetAsymp` and `HypWKB` are jointly satisfiable. -/
+noncomputable def toyHypWKB : HypWKB toyDetAsymp where
+  w := Real.log 2 + Real.pi * I / 10
+  wronskian_norm := by
+    have : ((Real.log 2 : ℂ) + Real.pi * I / 10).re = Real.log 2 := by
+      rw [add_re, ofReal_re]; simp
+    rw [Complex.norm_exp, this, Real.exp_log (by norm_num)]
+  F := toyLΔ
+  F_cont := toyLΔ_continuous.continuousOn
+  wronskian_split a _ := by
+    change 2 * e10 * toyΔ a = _
+    rw [Complex.exp_add, exp_toyLΔ, exp_toyκ₀]; ring
+  Z := 0
+  expansion N := by
+    simpa using toyLΔ_isBigO (5 / 4 - 5 * N / 2)
+
+end K3Atoms.HWKB

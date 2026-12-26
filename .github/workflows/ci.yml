@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Mathlib (~8 GB) plus the Tau Ceti clone and its prebuilt files (~5.5 GB) need more disk
+      # than a fresh runner leaves free; remove preinstalled toolchains this job does not use.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo ~/.elan/bin >> "$GITHUB_PATH"
+
+      # Clones the pinned dependencies and downloads the prebuilt Mathlib.
+      - name: Mathlib cache
+        run: lake exe cache get
+
+      # Downloads the prebuilt Tau Ceti from its trusted cache; one retry, since a first run has
+      # been seen to exit with an error after completing its downloads.
+      - name: Tau Ceti cache
+        run: lake cache get --package=TauCeti || lake cache get --package=TauCeti
+
+      - name: Build
+        run: lake build K3Atoms
+
+      - name: Axiom check
+        run: scripts/check_axioms.sh

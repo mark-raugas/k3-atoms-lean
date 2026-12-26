@@ -1,0 +1,163 @@
+# K3Atoms: Lean 4 formalization for arXiv:2608.12191
+
+<!-- ZENODO DOI: add the DOI badge here once the Zenodo archive of this repository exists, e.g.
+[![DOI](https://zenodo.org/badge/DOI/<DOI>.svg)](https://doi.org/<DOI>) -->
+
+This repository accompanies
+
+> M. Raugas, *K3 atoms of the cubic fourfold and the BPS structure of the Painlevé I determinant
+> line*, [arXiv:2608.12191](https://arxiv.org/abs/2608.12191) (v3).
+
+It holds the Lean 4 checks of exact statements of the paper (built on Mathlib and Tau Ceti), in
+`K3Atoms/`. The paper's Python numerics (numerical and symbolic checks, with reference outputs)
+are not here: they are in the paper's arXiv ancillary files (the "Ancillary files" list on
+<https://arxiv.org/abs/2608.12191>), licensed there under the BSD 3-Clause License.
+
+Every theorem is checked by Lean's kernel. There is no `sorry`, and no axiom beyond Lean's
+standard three (`propext`, `Classical.choice`, `Quot.sound`).
+
+## What is formalized
+
+Mathlib has no stability conditions, no derived categories of coherent sheaves, no Bessel
+function `K₀` and no zeta regularisation. Tau Ceti adds stability conditions on triangulated
+categories, Hadamard factorization and canonical products, but no concrete stability condition.
+The checks are therefore of three kinds, as described in the paper
+(§1, "Formalization"):
+
+* **Proved outright.** Algebraic identities and elementary arguments: the integer-alignment
+  criterion, the `ℙ¹` class identities and binding criterion, the critical data, heart shifts,
+  phase gaps and degenerate set of the solvable models, the centroid lemma, computations in the
+  quantum rings of the cubics (their presentations are taken from the literature) and the
+  Chern-character computations, the pentagon identity, the apparent-singularity
+  lemma and the Painlevé I flow, the period and determinant identities of the determinant-line
+  sections, the Künneth tables (given the cohomology of `O(n)` on `ℙ¹` and the Künneth formula),
+  and the orders of the wall splitting (given smoothness of `τ₀`).
+* **Proved in an abstract model** whose fields are the cited categorical inputs, taken as
+  hypotheses: the relations between the sectoriality notions, orthogonal gluing, the entry
+  criterion, the entry theorem (linear-rate form, and given the entry dictionary), the
+  selection proposition with gluedness modelled as a glued heart with exact projections, the
+  Serre-rotation step, and further lemmas (Calabi–Yau indecomposability, the dual stability
+  condition, the glued-geometric lemma, uniform splitting). Each such module also builds a toy
+  instance, so the hypotheses are consistent.
+* **Conditional** on cited classical facts taken as hypotheses: facts about `K₀` and `I₀` for the
+  monotonicity of the gap, the exact entry time and the single wall at resonance; and the
+  hypothesis `(H_WKB)` with the cited classical inputs for the determinant-line results.
+
+The module docstrings say which kind each result is, what is taken as input, and what is not
+formalized. `K3Atoms/ConjJumps.lean` **states** the conjecture of the Outlook (it is not proved),
+with sanity lemmas.
+
+## Results by paper section
+
+Each paper-facing declaration ends its docstring with a tag such as
+`v3: prop:krz-selection, l. 3366`: the `\label` and the line of `main.tex` in the arXiv v3
+source. [`docs/V3-RESULTS-MAP.md`](docs/V3-RESULTS-MAP.md) lists every tagged declaration by
+section and line, with a caveat column where the Lean statement differs from the printed one
+(an input taken as a hypothesis, a weaker form).
+
+| Section of the paper | Main modules (`K3Atoms.*`) |
+|---|---|
+| §3 Conventions and preliminaries | `Sectoriality`, `PhaseAlignment`, `SectorialityLemma`, `Gluing`, `ExtExceptional`, `P1Classes`, `LiftUniqueness`, `QuasiConvergence` |
+| §4 The projective line | `MirrorModels`, `GapMonotone`, `EntryTime`, `P1Classes`, `UniformSplitting` |
+| §5 The product at resonance | `KunnethTables`, `EntryTime`, `ExtExceptional`, `UniformSplitting` |
+| §6 The perturbed resonance | `WallSplitting`, `SplittingTaylor`, `MirrorModels` |
+| §7 The cubic fourfold | `Centroid`, `KrzSelection`, `CubicKTheory`, `NaturalSOD`, `G3Inequalities`, `CYIndec`, `DualSlicing`, `GluedGeometric`, `Gluing`, `QuasiConvergence`, `QcPerturb`, `Reduction`, `NaturalTail` |
+| §8 The coupled case: `A₂`, the cubic oscillator, Painlevé I | `Pentagon`, `WKBAlgebra`, `QuantumPeriods` |
+| §9 The determinant line at `A₂` | `QuantumPeriods`, `Periods`, `RealPeriods`, `PeriodLink`, `HWKB`, `HWKBConsequences`, `SpecialValues`, `StripLemma`, `ZetaSign`, `WronskianConjugation`, `PainleveLaurent`, `GammaValues`, `DetAmbiguity`, `DetTwoRay`, `LevinGrowth` |
+| §10 Outlook | `ConjJumps` (a statement) |
+| App. A The resonant product in detail | `KunnethTables`, `WallSplitting`, `SplittingTaylor`, `MirrorModels` |
+| App. B The determinant–period check | `GammaValues`, `LegendrePeriods`, `LemniscaticPeriods`, `PeriodLink`, `Mathlib.BetaMellin` |
+
+Eleven modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which provides
+stability conditions on triangulated categories with their topology and the action of the
+universal cover of `GL⁺(2, ℝ)`, and results on entire functions and canonical products:
+`QuasiConvergence`, `QcPerturb`, `Reduction`, `NaturalTail` and `TauCeti.GL2PlusAction` (§§3, 7),
+and `DetAmbiguity`, `DetTwoRay` and the `Levin*` modules (§9). The rest of the library uses
+Mathlib only.
+
+`K3Atoms/Mathlib/` holds general results (Beta and Mellin integrals, complete elliptic integrals
+and Legendre's relation) written as candidates for Mathlib. The results map also lists the
+declarations that go beyond the printed text.
+
+## Building
+
+Install Lean with [elan](https://github.com/leanprover/elan). The toolchain (`lean-toolchain`),
+[Mathlib](https://github.com/leanprover-community/mathlib4) and
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti) (`lake-manifest.json`) are pinned; the
+Mathlib commit and toolchain are those of the pinned Tau Ceti snapshot, so both projects'
+prebuilt caches apply. Then
+
+    lake exe cache get                  # clone the dependencies, download prebuilt Mathlib
+    lake cache get --package=TauCeti    # download prebuilt Tau Ceti (rerun if it exits with an error)
+    lake build K3Atoms
+
+**Download size.** This is large. Mathlib with its prebuilt files takes about 8 GB in
+`.lake/packages`; the Tau Ceti clone about 1.8 GB, and its prebuilt files (all of Tau Ceti,
+although K3Atoms imports only a few of its modules) about 3.7 GB more in Lake's cache under
+`~/.elan`. Plan for some 15 GB of disk. Without the two cache steps, `lake build` compiles
+Mathlib and the imported part of Tau Ceti from source, which takes hours.
+
+## Checking
+
+**Axioms.**
+
+    scripts/check_axioms.sh
+
+builds the library, prints the axioms used by every declaration of `K3Atoms.*`, and ends with
+`checked N declarations in K3Atoms.*: OK` (exit status 0), or lists the declarations that use
+`sorryAx` or any other axiom (exit status 1).
+
+**Paper references.** The paper is at <https://arxiv.org/abs/2608.12191v3>. Download its TeX
+source from <https://arxiv.org/e-print/2608.12191v3> (a gzipped tar archive), extract `main.tex`,
+optionally check that its SHA-256 is
+`da58b9c991db8c4729c288461cce01daf019b1bf1703c45a5cf855ae88a9582a`, and run
+
+    python3 scripts/check_v3_refs.py path/to/main.tex
+
+It checks that every `v3:` tag names a label on the stated line (or a nonblank span of lines),
+and with `--map docs/V3-RESULTS-MAP.md` regenerates the results map.
+
+The continuous-integration workflow (`.github/workflows/ci.yml`) fetches both caches, builds the
+library and runs the axiom check.
+
+**Generated data.** The polynomial data of `K3Atoms/QuantumPeriods.lean` were produced by
+`scripts/gen_qp_data.py` (sympy) and filled into `scripts/QuantumPeriods.lean.in` by
+`scripts/fill_qp_template.py`; the instructions are at the top of `gen_qp_data.py`. Nothing
+computed by sympy is trusted: Lean proves every identity.
+
+## Numerics
+
+The paper's Python scripts for its numerical and symbolic checks, with reference outputs, are in
+its arXiv ancillary files (the "Ancillary files" list on <https://arxiv.org/abs/2608.12191>),
+licensed there under the BSD 3-Clause License. Nothing in `K3Atoms/` relies on them.
+
+## Vendored files
+
+`K3Atoms/ConjJumps.lean` imports two files from
+[quantum-topology](https://github.com/formal-math-library/quantum-topology) (Borel summation and
+Stokes constants), under the Apache License 2.0. They are in `vendor/quantum-topology/QTVendor/`
+(library `QTVendor`), with that project's `LICENSE` and `NOTICE`; the changes made to them are
+listed in `vendor/quantum-topology/VENDORED.md`. The axiom check covers `K3Atoms.*`.
+
+## Citation
+
+<!-- ZENODO DOI: once the archive exists, add a second entry citing this repository by its DOI
+(no DOI is assigned yet). -->
+
+    @article{Raugas:2608.12191,
+      author        = {Mark Raugas},
+      title         = {K3 atoms of the cubic fourfold and the BPS structure of the
+                       Painlev\'e I determinant line},
+      eprint        = {2608.12191},
+      archivePrefix = {arXiv},
+      year          = {2026}
+    }
+
+## License
+
+Copyright 2026 Mark Raugas.
+
+This repository is licensed under the Apache License, Version 2.0 (`LICENSE`), the licence of
+Mathlib and Tau Ceti, so that results can move into those libraries.
+
+See `NOTICE`. The vendored files keep their own copyright and licence notices.

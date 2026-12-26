@@ -1,0 +1,34 @@
+name = "K3Atoms"
+version = "3.0.0"
+keywords = ["math"]
+defaultTargets = ["K3Atoms"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.mathlibStandardSet = false
+maxSynthPendingDepth = 3
+
+# Mathlib and the toolchain are those of the TauCeti snapshot below, so that both prebuilt
+# caches apply: `lake exe cache get` (Mathlib) and `lake cache get --package=TauCeti`.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+
+# Tau Ceti (Apache-2.0), a snapshot tag with a published prebuilt cache.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "main-2026-12-25"
+
+[[lean_lib]]
+name = "K3Atoms"
+
+# Vendored from github.com/formal-math-library/quantum-topology (Apache-2.0); modified, see
+# vendor/quantum-topology/VENDORED.md. Built as a dependency of K3Atoms.
+[[lean_lib]]
+name = "QTVendor"
+srcDir = "vendor/quantum-topology"
+roots = ["QTVendor.Analysis.BorelSummation", "QTVendor.KnotResurgence.Stokes"]
