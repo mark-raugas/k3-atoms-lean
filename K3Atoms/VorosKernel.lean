@@ -108,7 +108,7 @@ theorem one_add_ofReal_div_mem_slitPlane {l : ℂ} (hl : l ∈ slitPlane) {a : �
 logarithm of the genus-one factor `(1 + a/λ) e^{−a/λ}` of the zeta-normalised determinant that
 is continuous in `a ∈ [0, ∞)` and vanishes at `a = 0` (for `λ` off `(−∞, 0]`).
 
-v3: beyond (cf. eq:det-zetanorm, l. 4850) -/
+v3: beyond (cf. eq:det-zetanorm, l. 5022) -/
 noncomputable def voroKernel (w : ℂ) : ℂ := Complex.log (1 + w) - w
 
 /-- `g(0) = Log 1 − 0 = 0`. -/
@@ -118,7 +118,7 @@ theorem voroKernel_zero : voroKernel 0 = 0 := by simp [voroKernel]
 /-- `exp (Log (1 + w) − w) = E₁(−w) = (1 + w) e^{−w}`: the kernel is a logarithm of the
 genus-one primary factor at `−w`.
 
-v3: beyond (cf. eq:det-zetanorm, l. 4850) -/
+v3: beyond (cf. eq:det-zetanorm, l. 5022) -/
 theorem exp_voroKernel {w : ℂ} (hw : 1 + w ≠ 0) :
     exp (voroKernel w) = weierstrassFactor 1 (-w) := by
   rw [voroKernel, Complex.exp_sub, Complex.exp_log hw, Complex.weierstrassFactor_one_left,
@@ -313,7 +313,7 @@ Tau Ceti's `Complex.integral_cpow_neg_mul_inv_add` at `α = s − 1`, `z = λ`; 
 Mellin multiplier `π / (s sin πs)` of the dictionary between the expansion of `log Δ_ζ` and
 `ζ_D`.
 
-v3: beyond (cf. eq:det-zetanorm, l. 4850; l. 4829–4835) -/
+v3: beyond (cf. eq:det-zetanorm, l. 5022; l. 4988–4994) -/
 theorem integral_voroKernel_div_mul_cpow {s : ℝ} (hs1 : 1 < s) (hs2 : s < 2) {l : ℂ}
     (hl : l ∈ slitPlane) :
     ∫ a in Ioi (0 : ℝ), voroKernel (a / l) * (a : ℂ) ^ (-(s : ℂ) - 1) =

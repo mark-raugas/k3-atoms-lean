@@ -8,7 +8,7 @@ import K3Atoms.LevinIndicator
 Part of the Levin growth theory (Levin, Ch. II–III): Levin's lower bound for the
 genus-one canonical product with zeros on one ray outside a `C₀`-set, and with it the part of
 Levin's single-ray theorem near the zero ray, used by `K3Atoms.DetTwoRay.single_ray`
-(v3: lem:det-tworay, l. 5203).
+(v3: lem:det-tworay, l. 5470).
 
 Let `P = rayProduct t ψ` have zeros `t_k e^{iψ}` of regular density `c r^ρ`, `1 < ρ < 2`, and
 `h_ψ = rayIndicator ρ c ψ`.
@@ -1130,7 +1130,7 @@ canonical products outside a `C₀`-set, from the Boutroux–Cartan lemma): for 
 `log |P(z)| / |z|^ρ − h_ψ(arg z) → 0` as `|z| → ∞` outside `E` (with `P(z) ≠ 0` there). It was
 the last cited input of `K3Atoms.DetTwoRay.single_ray`.
 
-v3: lem:det-tworay, l. 5203; l. 5226–5232 -/
+v3: lem:det-tworay, l. 5470; l. 5493–5499 -/
 theorem single_ray_near : ∀ {ρ c : ℝ} {t : ℕ → ℝ}, 1 < ρ → ρ < 2 → RegularDensity ρ c t →
     ∀ ψ : ℝ, ∃ E, IsC0Set E ∧ ∀ ε > 0, ∃ δ > 0, ∃ R₀, ∀ z : ℂ, R₀ ≤ ‖z‖ → z ∉ E →
       |Real.sin ((Complex.arg z - ψ) / 2)| < δ → rayProduct t ψ z ≠ 0 ∧

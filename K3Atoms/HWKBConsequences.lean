@@ -19,18 +19,18 @@ leading-order form `WKBLead X.D` and is proved for it (`WKBLead.zetanorm_canonic
 ## Main results
 
 * `HypWKB.zetanorm_canonical`: `Δ_ζ` has no `log a`, `a log a`, `a⁰` or `a¹` term in its canonical
-  expansion (v3: l. 5421–5424);
+  expansion (v3: l. 5712–5715);
 * `HypWKB.exp_w_eq`, `HypWKB.wronskian_eq`: `W[ψ₋, ψ₊] = e^{κ₀} = 2e^{iπ/10}` exactly. `(H_WKB)`
   assumes only `|W| = 2`; the phase `e^{iπ/10}` follows from Sibuya's `D(0)` and the reflection;
 * `HypWKB.dict2`, `HypWKB.logD_expansion`: eq. `eq:det-dict2` at `ħ = 1`, `b = 0`: on the
   positive axis `D = exp(F₀ + F₂ + κ₀)`, so `log D ∼ Z(γ₋) + κ₀` to all orders, with a continuous
-  logarithm (v3: eq:det-dict2, l. 4626; l. 4548–4551);
+  logarithm (v3: eq:det-dict2, l. 4770; l. 4668–4674);
 * `assembly_hadamard` (unconditional): in the `μ₅`-assembly `∏_{k ∈ ℤ₅} D(ω^{−2k} a)` the linear
   ambiguities cancel, `∏ D(ω^{−2k}a) = e^{5κ₀} ∏ Δ_ζ(ω^{−2k}a)` (`∑ ω^{−2k} = 0`)
-  (v3: l. 5581–5588);
+  (v3: l. 5933–5941);
 * `HypWKB.assembly_const`, `HypWKB.assembly_wkb`: under `(H_WKB)` the assembly is canonically
   normalised with constant `5κ₀ ≡ log 32 + iπ/2 (mod 2πi)`, `e^{5κ₀} = 32i`
-  (v3: l. 5587–5589; l. 296–298; l. 5709–5710).
+  (v3: l. 5939–5942; l. 321–322; l. 6091–6092).
 
 ## Implementation notes
 
@@ -56,7 +56,7 @@ open scoped goldenRatio
 /-- **The `μ₅`-assembly cancels the linear ambiguities** (unconditional): with
 `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)`, `∏_{k<5} D(ω^{−2k} a) = e^{5κ₀} ∏_{k<5} Δ_ζ(ω^{−2k} a)`.
 
-v3: l. 5581–5588 -/
+v3: l. 5933–5941 -/
 theorem assembly_hadamard (X : DetAsymp) (a : ℂ) :
     ∏ k ∈ Finset.range 5, X.D ((ω ^ (-2 : ℤ)) ^ k * a)
       = exp (5 * X.κ₀) * ∏ k ∈ Finset.range 5, X.Δζ ((ω ^ (-2 : ℤ)) ^ k * a) := by
@@ -78,14 +78,14 @@ include H
 /-- **`Δ_ζ` is canonical under `(H_WKB)` at leading order**: no `log a`, `a log a`, `a⁰` or `a¹`
 term in the canonical expansion of `log Δ_ζ`.
 
-v3: l. 5421–5424 -/
+v3: l. 5712–5715 -/
 theorem zetanorm_canonical : X.cLogΔ = 0 ∧ X.dΔ = 0 ∧ X.c0Δ = 0 ∧ X.c1Δ = 0 := by
   obtain ⟨h0, h1⟩ := X.voros_canonical H.det_zeta0_wkb H.dΔ_eq_zero
   exact ⟨H.coeffs.1, H.dΔ_eq_zero, h0, h1⟩
 
 /-- `e^w = e^{κ₀}`.
 
-v3: beyond (cf. l. 5519–5522) -/
+v3: beyond (cf. l. 7130–7132) -/
 theorem exp_w_eq : exp H.w = exp X.κ₀ := by
   obtain ⟨c, hc, h⟩ := H.coeffs.2.2.2
   rw [H.zetanorm_canonical.2.2.1, add_zero] at h
@@ -94,13 +94,13 @@ theorem exp_w_eq : exp H.w = exp X.κ₀ := by
 /-- **The constant is `2e^{iπ/10}`**, not only of modulus `2`: `WKBLead` assumes `|e^w| = 2`,
 and the phase follows from Sibuya's `D(0)` and the reflection.
 
-v3: beyond (cf. l. 5519–5522) -/
+v3: beyond (cf. l. 7130–7132) -/
 theorem wronskian_eq : exp H.w = 2 * e10 := by
   rw [H.exp_w_eq]; exact H.det_golden_wkb.2.1
 
 /-- **eq. `eq:det-dict2` at `ħ = 1`**: `D = exp(F + κ₀)` on the positive axis.
 
-v3: eq:det-dict2, l. 4626 -/
+v3: eq:det-dict2, l. 4770 -/
 theorem dict2 (a : ℝ) (ha : 0 < a) : X.D a = exp (H.F a + X.κ₀) := by
   rw [H.wronskian_split a ha, Complex.exp_add, Complex.exp_add, H.exp_w_eq]
 
@@ -108,7 +108,7 @@ theorem dict2 (a : ℝ) (ha : 0 < a) : X.D a = exp (H.F a + X.κ₀) := by
 continuous logarithm of `D` on the positive axis with this leading-order expansion (the
 statement `log D = Z₀(γ₋) + log 2 + iπ/10 + O(a^{−5/4})` up to `2πiℤ`).
 
-v3: eq:det-dict2, l. 4626; l. 4548–4551 -/
+v3: eq:det-dict2, l. 4770; l. 4668–4674 -/
 theorem logD_lead :
     ∃ L : ℝ → ℂ, ContinuousOn L (Set.Ioi 0) ∧ (∀ a : ℝ, 0 < a → exp (L a) = X.D a) ∧
       exp X.κ₀ = 2 * e10 ∧
@@ -121,7 +121,7 @@ theorem logD_lead :
 /-- **The `μ₅`-assembly under `(H_WKB)` at leading order**: `e^{5κ₀} = 32i` and
 `∏_{k<5} D(ω^{−2k}a) = 32i ∏_{k<5} Δ_ζ(ω^{−2k}a)`.
 
-v3: l. 5582–5590 -/
+v3: l. 5934–5943 -/
 theorem assembly_wkb (a : ℂ) :
     exp (5 * X.κ₀) = 32 * I ∧
       ∏ k ∈ Finset.range 5, X.D ((ω ^ (-2 : ℤ)) ^ k * a)
@@ -134,7 +134,7 @@ theorem assembly_wkb (a : ℂ) :
 
 /-- **The assembly constant under `(H_WKB)` at leading order**: `5κ₀ ≡ log 32 + iπ/2 (mod 2πi)`.
 
-v3: l. 5587–5589 -/
+v3: l. 5939–5942 -/
 theorem assembly_const :
     ∃ k : ℤ, 5 * X.κ₀ = Real.log 32 + Real.pi * I / 2 + k * (2 * Real.pi * I) := by
   obtain ⟨k, hk⟩ := H.det_golden_wkb.2.2
@@ -152,23 +152,23 @@ include H
 /-- **`Δ_ζ` is canonical under `(H_WKB)`**: no `log a`, `a log a`, `a⁰` or `a¹`
 term in the canonical expansion of `log Δ_ζ` (`WKBLead.zetanorm_canonical`).
 
-v3: l. 5421–5424 -/
+v3: l. 5712–5715 -/
 theorem zetanorm_canonical : X.cLogΔ = 0 ∧ X.dΔ = 0 ∧ X.c0Δ = 0 ∧ X.c1Δ = 0 :=
   H.toWKBLead.zetanorm_canonical
 
 /-- `W[ψ₋, ψ₊] = e^{κ₀}`.
 
-v3: beyond (cf. l. 5519–5522) -/
+v3: beyond (cf. l. 7130–7132) -/
 theorem exp_w_eq : exp H.w = exp X.κ₀ := H.toWKBLead.exp_w_eq
 
 /-- **The Wronskian of the Borel-summed WKB pair is `2e^{iπ/10}`** (not only of modulus `2`).
 
-v3: beyond (cf. l. 5519–5522) -/
+v3: beyond (cf. l. 7130–7132) -/
 theorem wronskian_eq : exp H.w = 2 * e10 := H.toWKBLead.wronskian_eq
 
 /-- **eq. `eq:det-dict2` at `ħ = 1`**: `D = exp(F₀ + F₂ + κ₀)` on the positive axis.
 
-v3: eq:det-dict2, l. 4626 -/
+v3: eq:det-dict2, l. 4770 -/
 theorem dict2 (a : ℝ) (ha : 0 < a) : X.D a = exp (H.F a + X.κ₀) := H.toWKBLead.dict2 a ha
 
 /-- **`log D ∼ Z(γ₋) + κ₀` to all orders**: `L = F₀ + F₂ + κ₀` is a continuous logarithm of `D` on
@@ -176,7 +176,7 @@ the positive axis, and `L − κ₀ − ∑_{k<N} Z_k a^{5/4−5k/2} = O(a^{5/4�
 `e^{κ₀} = 2e^{iπ/10}`. (The one result here that uses the all-orders expansion; its leading
 order is `WKBLead.logD_lead`.)
 
-v3: eq:det-dict2, l. 4626; l. 4548–4551 -/
+v3: eq:det-dict2, l. 4770; l. 4668–4674 -/
 theorem logD_expansion :
     ∃ L : ℝ → ℂ, ContinuousOn L (Set.Ioi 0) ∧ (∀ a : ℝ, 0 < a → exp (L a) = X.D a) ∧
       exp X.κ₀ = 2 * e10 ∧
@@ -190,7 +190,7 @@ theorem logD_expansion :
 /-- **The `μ₅`-assembly under `(H_WKB)`**: `e^{5κ₀} = 32i` and
 `∏_{k<5} D(ω^{−2k}a) = 32i ∏_{k<5} Δ_ζ(ω^{−2k}a)`.
 
-v3: l. 5582–5590 -/
+v3: l. 5934–5943 -/
 theorem assembly_wkb (a : ℂ) :
     exp (5 * X.κ₀) = 32 * I ∧
       ∏ k ∈ Finset.range 5, X.D ((ω ^ (-2 : ℤ)) ^ k * a)
@@ -199,7 +199,7 @@ theorem assembly_wkb (a : ℂ) :
 
 /-- **The assembly constant**: `5κ₀ ≡ log 32 + iπ/2 (mod 2πi)`.
 
-v3: l. 5587–5589 -/
+v3: l. 5939–5942 -/
 theorem assembly_const :
     ∃ k : ℤ, 5 * X.κ₀ = Real.log 32 + Real.pi * I / 2 + k * (2 * Real.pi * I) :=
   H.toWKBLead.assembly_const

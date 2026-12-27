@@ -44,7 +44,7 @@ open Set Filter Topology
 
 /-- The analytic input for a lifted gap `g(τ)` on `τ > 0` (see the module docstring).
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 structure GapHyp (g : ℝ → ℝ) where
   /-- `Re F(w)` along the ray, as a function of `τ = |w|`. -/
   ReF : ℝ → ℝ
@@ -67,7 +67,7 @@ theorem continuousOn : ContinuousOn g (Ioi 0) := fun τ hτ ↦
 
 /-- **`g` is strictly increasing** on `(0, ∞)`.
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 theorem strictMonoOn : StrictMonoOn g (Ioi 0) := by
   apply strictMonoOn_of_deriv_pos (convex_Ioi 0) H.continuousOn
   intro τ hτ
@@ -78,7 +78,7 @@ theorem strictMonoOn : StrictMonoOn g (Ioi 0) := by
 /-- **Unique transversal crossing.** There is exactly one `τ₀ > 0` with `g(τ₀) = 1`; `g < 1` on
 `(0, τ₀)`, `g > 1` on `(τ₀, ∞)`, and `g′(τ₀) > 0`.
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 theorem exists_unique_crossing :
     ∃! τ₀, 0 < τ₀ ∧ g τ₀ = 1 ∧ (∀ τ, 0 < τ → τ < τ₀ → g τ < 1) ∧ (∀ τ, τ₀ < τ → 1 < g τ) ∧
       0 < deriv g τ₀ := by
@@ -104,7 +104,7 @@ theorem exists_unique_crossing :
 
 /-- The crossing time `τ₀`.
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 noncomputable def τ₀ : ℝ := H.exists_unique_crossing.exists.choose
 
 theorem τ₀_spec : 0 < H.τ₀ ∧ g H.τ₀ = 1 ∧ (∀ τ, 0 < τ → τ < H.τ₀ → g τ < 1) ∧
@@ -157,7 +157,7 @@ theorem gapHypId_τ₀ : gapHypId.τ₀ = 1 :=
 `t ↦ g(2mt)` equals `1` at the unique time `t₀ = τ₀/(2m)`, is below `1` before and above `1`
 after.
 
-v3: lem:gap-monotone, l. 1378; prop:P1-entry, l. 1485 -/
+v3: lem:gap-monotone, l. 1512; prop:P1-entry, l. 1619 -/
 theorem entry_time_t {g : ℝ → ℝ} (H : GapHyp g) {m : ℝ} (hm : 0 < m) :
     ∀ t, 0 < t → ((g (2 * m * t) = 1 ↔ t = H.τ₀ / (2 * m)) ∧
       (1 < g (2 * m * t) ↔ H.τ₀ / (2 * m) < t)) := by
@@ -181,7 +181,7 @@ normalised at `0⁺`) in `ProdResonance.ProdPhaseData.γ_eq_gap`, and the derive
 `ProdResonance.ProdPhaseData.resonance_single_wall`. Only the wall-time and selection-region
 bookkeeping of parts (2)-(3) is formalised; part (1) and the degenerate heart at `t₀` are not.
 
-v3: prop:prod-entry, l. 1913; lem:prod-path, l. 1690; l. 1944–1946 -/
+v3: prop:prod-entry, l. 2047; lem:prod-path, l. 1824; l. 2078–2080 -/
 theorem resonance_single_wall {g γ₁ γ₂ : ℝ → ℝ} (H : GapHyp g) (h₁ : γ₁ = g) (h₂ : γ₂ = g) :
     {τ | 0 < τ ∧ (γ₁ τ = 1 ∨ γ₂ τ = 1)} = {H.τ₀} ∧
       {τ | 0 < τ ∧ 1 < γ₁ τ ∧ 1 < γ₂ τ} = Ioi H.τ₀ := by
@@ -205,7 +205,7 @@ the region `{γ₁ > 1 ∧ γ₂ > 1}` is `τ > max(τ₀⁽¹⁾, τ₀⁽²⁾
 is not modelled: in the paper each wall is a double wall carrying one channel-1 and one channel-2
 destabilization.
 
-v3: l. 2093–2102; l. 6249–6253 -/
+v3: l. 2227–2236; l. 6689–6693 -/
 theorem detuned_two_walls {γ₁ γ₂ : ℝ → ℝ} (H₁ : GapHyp γ₁) (H₂ : GapHyp γ₂) :
     {τ | 0 < τ ∧ (γ₁ τ = 1 ∨ γ₂ τ = 1)} = {H₁.τ₀, H₂.τ₀} ∧
       (∀ τ, 0 < τ → (γ₁ τ = 1 ↔ τ = H₁.τ₀) ∧ (γ₂ τ = 1 ↔ τ = H₂.τ₀)) ∧

@@ -111,7 +111,7 @@ theorem hasDerivAt_div_pow_branch (a b : ℂ) (hQ : Q = cubic a b) (N : ℂ[X]) 
 /-- `Δ s₂ = (α₂ + β₂z)/y + gdOp₃(P₂)/y⁵` on `U` (the integrand of the exact part is the derivative
 of `P₂/y³`).
 
-v3: eq:det-Z2red, l. 4584; l. 4591–4594 -/
+v3: eq:det-Z2red, l. 4728; l. 4735–4738 -/
 theorem Z2_exact_form_C (a b : ℂ) (hQ : Q = cubic a b) {z : ℂ} (hz : z ∈ U) :
     disc a b * ((N2 a b).eval z / B.y z ^ 5)
       = (alpha2 a b + beta2 a b * z) / B.y z + (gdOp a b 3 (P2 a b)).eval z / B.y z ^ 5 := by
@@ -126,7 +126,7 @@ theorem Z2_exact_form_C (a b : ℂ) (hQ : Q = cubic a b) {z : ℂ} (hz : z ∈ U
 
 /-- `Δ³ s₄ = (α₄ + β₄z)/y + gdOp₉(P₄)/y¹¹` on `U`.
 
-v3: l. 4591–4594; l. 5058–5062 -/
+v3: l. 4735–4738; l. 5258–5262 -/
 theorem Z4_exact_form_C (a b : ℂ) (hQ : Q = cubic a b) {z : ℂ} (hz : z ∈ U) :
     disc a b ^ 3 * ((N4 a b).eval z / B.y z ^ 11)
       = (alpha4 a b + beta4 a b * z) / B.y z + (gdOp a b 9 (P4 a b)).eval z / B.y z ^ 11 := by
@@ -237,7 +237,7 @@ theorem period_reduction (a b : ℂ) (hQ : Q = cubic a b) (c : ClosedPath U) (k 
 /-- **eq. `eq:det-Z2red` over closed paths.** `Δ ∮_γ s₂ dz = α₂ ∮_γ dz/y + β₂ ∮_γ z dz/y`, with
 `α₂ = a²/4`, `β₂ = −9b/8` and `s₂ = N₂/y⁵`.
 
-v3: eq:det-Z2red, l. 4584 -/
+v3: eq:det-Z2red, l. 4728 -/
 theorem Z2_period (a b : ℂ) (hQ : Q = cubic a b) (c : ClosedPath U) :
     disc a b * pathIntegral c (fun z ↦ (N2 a b).eval z / B.y z ^ 5)
       = alpha2 a b * pathIntegral c (fun z ↦ 1 / B.y z)
@@ -248,7 +248,7 @@ theorem Z2_period (a b : ℂ) (hQ : Q = cubic a b) (c : ClosedPath U) :
 /-- **The `Z₄` reduction over closed paths** (coefficient `2457`):
 `Δ³ ∮_γ s₄ dz = α₄ ∮_γ dz/y + β₄ ∮_γ z dz/y`, with `s₄ = N₄/y¹¹`.
 
-v3: l. 4591–4594; l. 5058–5062 -/
+v3: l. 4735–4738; l. 5258–5262 -/
 theorem Z4_period (a b : ℂ) (hQ : Q = cubic a b) (c : ClosedPath U) :
     disc a b ^ 3 * pathIntegral c (fun z ↦ (N4 a b).eval z / B.y z ^ 11)
       = alpha4 a b * pathIntegral c (fun z ↦ 1 / B.y z)
@@ -260,7 +260,7 @@ theorem Z4_period (a b : ℂ) (hQ : Q = cubic a b) (c : ClosedPath U) :
 `∮_γ s₂ dz = A(γ)/(16a)`, for any branch and closed path (from `Z2_period` and
 `QuantumPeriods.Z2_symmetric_slice`).
 
-v3: l. 4638; l. 5072–5074 -/
+v3: l. 4796; l. 5272–5274 -/
 theorem Z2_slice_period {a : ℂ} (ha : a ≠ 0) (hQ : Q = cubic a 0) (c : ClosedPath U) :
     pathIntegral c (fun z ↦ (N2 a 0).eval z / B.y z ^ 5)
       = pathIntegral c (fun z ↦ 1 / B.y z) / (16 * a) := by
@@ -277,7 +277,7 @@ theorem Z2_slice_period {a : ℂ} (ha : a ≠ 0) (hQ : Q = cubic a 0) (c : Close
 `Z4_period` and `QuantumPeriods.Z4_symmetric_slice`). This is the period formula that v3 states
 as machine-checked.
 
-v3: l. 4638; l. 5072–5074 -/
+v3: l. 4796; l. 5272–5274 -/
 theorem Z4_slice_period {a : ℂ} (ha : a ≠ 0) (hQ : Q = cubic a 0) (c : ClosedPath U) :
     pathIntegral c (fun z ↦ (N4 a 0).eval z / B.y z ^ 11)
       = -(1617 / 5120) / a ^ 4 * pathIntegral c (fun z ↦ z / B.y z) := by

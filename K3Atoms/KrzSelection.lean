@@ -108,7 +108,7 @@ theorem exists_eq_of_injective {k : ℕ} (a : Fin (k + 1)) (p : Fin k → Fin (k
 of a decomposition with `k + 1` factors, none of them the atom factor, and the atom factor is
 not first, then the first object lies in the first factor.
 
-v3: prop:krz-selection, l. 3366; l. 3404–3408 -/
+v3: prop:krz-selection, l. 3500; l. 3538–3542 -/
 theorem strictMono_hit_zero {k : ℕ} [NeZero k] (a : Fin (k + 1)) (ha0 : a ≠ 0)
     (p : Fin k → Fin (k + 1)) (hp : StrictMono p) (ha : ∀ i, p i ≠ a) : p 0 = 0 := by
   obtain ⟨i, hi⟩ := exists_eq_of_injective a p hp.injective ha 0 ha0.symm
@@ -121,7 +121,7 @@ theorem strictMono_hit_zero {k : ℕ} [NeZero k] (a : Fin (k + 1)) (ha0 : a ≠ 
 /-- The categorical input of Prop. `prop:krz-selection`, for a decomposition with `k`
 exceptional factors and one atom factor, and a stability condition `σ` in its selection region.
 
-v3: prop:krz-selection, l. 3366 -/
+v3: prop:krz-selection, l. 3500 -/
 structure SelectionData (k : ℕ) where
   /-- Objects of `D^b(X)` up to isomorphism. -/
   Obj : Type u
@@ -180,7 +180,7 @@ theorem shift_gen_contra {X : D.Obj} {e : Fin (k + 1)} {n : ℤ} (hX : D.Stable 
 
 /-- Skyscrapers and the facts about them that the geometric half of the proof uses.
 
-v3: l. 3390–3398 -/
+v3: l. 3524–3532 -/
 structure Points where
   /-- The points of `X`. -/
   Pt : Type u
@@ -196,13 +196,13 @@ structure Points where
 /-- `σ` is geometric: every skyscraper is `σ`-stable. The common-phase condition is omitted; this
 only strengthens `not_geometric`.
 
-v3: l. 910–912 -/
+v3: l. 1044–1046 -/
 def Geometric (P : D.Points) : Prop := ∀ x, D.Stable (P.sky x)
 
 /-- **Prop. `prop:krz-selection`, first half.** If some factor is exceptional
 (`E_e ≠ 0`), no stability condition in the selection region is geometric.
 
-v3: prop:krz-selection, l. 3366; l. 3390–3398 -/
+v3: prop:krz-selection, l. 3500; l. 3524–3532 -/
 theorem not_geometric (P : D.Points) {e : Fin (k + 1)} (he : e ≠ D.atom)
     (hgen : D.gen e ≠ D.zero) : ¬ D.Geometric P := by
   intro hgeo
@@ -223,7 +223,7 @@ theorem not_geometric (P : D.Points) {e : Fin (k + 1)} (he : e ≠ D.atom)
 `O j` is `O(j)` for `j ≤ k`; `O (Fin.last k) = O(k)` enters only through Serre duality and its
 Chern character.
 
-v3: prop:krz-selection, l. 3366; eq:kuzSOD, l. 2201 -/
+v3: prop:krz-selection, l. 3500; eq:kuzSOD, l. 2335 -/
 structure Kuz where
   /-- The objects `O(j)`, `j ≤ k`. -/
   O : Fin (k + 1) → D.Obj
@@ -255,7 +255,7 @@ the simple objects of the exceptional factor hearts), and the `σ|_𝒜`-stable 
 `σ`-stable (in a glued heart each factor heart is closed under subobjects and quotients). They
 are derived from `KuzGlued` by `KuzGlued.conseq`.
 
-v3: l. 3400–3411 -/
+v3: l. 3534–3545 -/
 def KuzGluedConseq (K : D.Kuz) : Prop :=
   (∀ i : Fin k, D.Stable (K.O i.castSucc)) ∧ ∀ F, K.StableKu F → D.Stable F
 
@@ -274,7 +274,7 @@ Every `σ` glued from the Kuznetsov ordering carries these data. The rest of the
 (that `𝒜_0 ⊂ 𝒜` and `𝒜_{i+1} ⊂ ⟨O(i)⟩`, that `Z = ∑ Z_i`, the converse identifications) is not
 used and is omitted; omitting it makes `KuzGlued` weaker and `not_kuzGlued` stronger.
 
-v3: prop:krz-selection, l. 3366; eq:kuzSOD, l. 2201 -/
+v3: prop:krz-selection, l. 3500; eq:kuzSOD, l. 2335 -/
 structure KuzGluing (K : D.Kuz) where
   /-- The glued heart of `σ`, with factor hearts `𝒜_0, …, 𝒜_k`. -/
   M : Gluing.GluedHeart.{u} (Fin (k + 1))
@@ -288,7 +288,7 @@ structure KuzGluing (K : D.Kuz) where
 
 /-- `σ` is glued from the Kuznetsov ordering (see `KuzGluing`).
 
-v3: prop:krz-selection, l. 3366 -/
+v3: prop:krz-selection, l. 3500 -/
 def KuzGlued (K : D.Kuz) : Prop := Nonempty (D.KuzGluing K)
 
 /-- **Gluedness implies the two consequences** used in the proof: by
@@ -296,7 +296,7 @@ def KuzGlued (K : D.Kuz) : Prop := Nonempty (D.KuzGluing K)
 projections are exact), the simple objects `O(i)[k_i]` of the exceptional factor hearts and the
 `σ_0`-stable objects of `𝒜_0` are stable in the glued heart, hence `σ`-stable.
 
-v3: l. 3408–3411 -/
+v3: l. 3542–3545 -/
 theorem KuzGlued.conseq {K : D.Kuz} (h : D.KuzGlued K) : D.KuzGluedConseq K := by
   obtain ⟨G⟩ := h
   refine ⟨fun i ↦ ?_, fun F hF ↦ ?_⟩
@@ -309,7 +309,7 @@ theorem KuzGlued.conseq {K : D.Kuz} (h : D.KuzGlued K) : D.KuzGluedConseq K := b
 factor is not first and `ch O(k)` is not in the span of `ch O(i)`, `i < k`, then the two
 consequences of gluedness `KuzGluedConseq` fail for every `σ` in the selection region of `𝔻`.
 
-v3: prop:krz-selection, l. 3366; l. 3400–3418 -/
+v3: prop:krz-selection, l. 3500; l. 3534–3552 -/
 theorem not_kuzGluedConseq [NeZero k] (K : D.Kuz) (hatom : D.atom ≠ 0)
     (hch : ¬ ∃ c : Fin k → ℚ, ∀ m,
       K.ch (K.O (Fin.last k)) m = ∑ i, c i * K.ch (K.O i.castSucc) m) :
@@ -353,7 +353,7 @@ theorem not_kuzGluedConseq [NeZero k] (K : D.Kuz) (hatom : D.atom ≠ 0)
 not in the span of `ch O(i)`, `i < k`, then no stability condition in the selection region of `𝔻`
 is glued from the Kuznetsov ordering.
 
-v3: prop:krz-selection, l. 3366 -/
+v3: prop:krz-selection, l. 3500 -/
 theorem not_kuzGlued [NeZero k] (K : D.Kuz) (hatom : D.atom ≠ 0)
     (hch : ¬ ∃ c : Fin k → ℚ, ∀ m,
       K.ch (K.O (Fin.last k)) m = ∑ i, c i * K.ch (K.O i.castSucc) m) :
@@ -368,7 +368,7 @@ end SelectionData
 lie in `𝒜_i`, and every `σ`-stable object is a shift of a `σ`-stable object of the heart, then
 every `σ`-stable object lies in one factor.
 
-v3: lem:orth, l. 1154; l. 3388–3390 -/
+v3: lem:orth, l. 1288; l. 3522–3524 -/
 theorem sel_of_orth {k : ℕ} (M : Gluing.GluedHeart.{u} (Fin (k + 1))) (hyp : M.OrthHyp)
     {Obj : Type*} (InFac : Obj → Fin (k + 1) → Prop) (shift : Obj → ℤ → Obj)
     (Stable : Obj → Prop) (emb : M.Obj → Obj)
@@ -387,7 +387,7 @@ theorem sel_of_orth {k : ℕ} (M : Gluing.GluedHeart.{u} (Fin (k + 1))) (hyp : M
 `θ` places the exceptional factors of negative slope before the atom and those of positive slope
 after it, then the atom is neither first nor last; so Prop. `prop:krz-selection` applies.
 
-v3: lem:centroid, l. 3340; l. 3425–3430 -/
+v3: lem:centroid, l. 3474; l. 3559–3564 -/
 theorem atom_interior_of_centroid (θ : ℝ) (pos : Fin 3 → Fin 4) (apos : Fin 4)
     (hneg : ∀ j, Centroid.slope j θ < 0 → pos j < apos)
     (hposi : ∀ j, 0 < Centroid.slope j θ → apos < pos j) : apos ≠ 0 ∧ apos ≠ Fin.last 3 := by
@@ -401,7 +401,7 @@ theorem atom_interior_of_centroid (θ : ℝ) (pos : Fin 3 → Fin 4) (apos : Fin
 /-- Fourfold: `ch O(3) = e^{3h}` is not in the span of `ch O(i) = e^{ih}`, `i = 0, 1, 2`
 (coefficients of `h⁰, …, h³`).
 
-v3: l. 3418–3420 -/
+v3: l. 3552–3554 -/
 theorem ch_O3_not_mem_span (ch : ℕ → ℕ → ℚ) (hch : ∀ j m, ch j m = (j : ℚ) ^ m / m.factorial) :
     ¬ ∃ c : Fin 3 → ℚ, ∀ m, ch 3 m = ∑ i : Fin 3, c i * ch i m := by
   rintro ⟨c, hc⟩
@@ -414,7 +414,7 @@ theorem ch_O3_not_mem_span (ch : ℕ → ℕ → ℚ) (hch : ∀ j m, ch j m = (
 
 /-- Threefold: `ch O(2)` is not in the span of `ch O`, `ch O(1)`.
 
-v3: l. 3422–3423 -/
+v3: l. 3556–3557 -/
 theorem ch_O2_not_mem_span (ch : ℕ → ℕ → ℚ) (hch : ∀ j m, ch j m = (j : ℚ) ^ m / m.factorial) :
     ¬ ∃ c : Fin 2 → ℚ, ∀ m, ch 2 m = ∑ i : Fin 2, c i * ch i m := by
   rintro ⟨c, hc⟩
@@ -457,7 +457,7 @@ theorem toddSeries_spec : ∀ m ≤ 5, tmul toddSeries oneSubExpNeg m = if m = 1
 /-- The Todd class of the cubic threefold `Y ⊂ P⁴`: `td_Y = td(P⁴)|_Y / td(O(3))|_Y`, i.e.
 `(h/(1 − e^{−h}))⁵ / (3h/(1 − e^{−3h}))`, truncated at `h⁴`.
 
-v3: beyond (cf. l. 3420–3423) -/
+v3: beyond (cf. l. 3554–3557) -/
 def toddY : ℕ → ℚ := cls 1 1 (2 / 3) (1 / 3)
 
 /-- The series `f(3x)`. -/
@@ -465,7 +465,7 @@ def scale3 (f : ℕ → ℚ) (m : ℕ) : ℚ := 3 ^ m * f m
 
 /-- **The Todd class is right:** `td_Y · (3h/(1 − e^{−3h})) = (h/(1 − e^{−h}))⁵` mod `h⁴`.
 
-v3: beyond (cf. l. 3420–3423) -/
+v3: beyond (cf. l. 3554–3557) -/
 theorem todd_Y_spec : ∀ m ≤ 3,
     tmul toddY (scale3 toddSeries) m =
       tmul toddSeries (tmul toddSeries (tmul toddSeries (tmul toddSeries toddSeries))) m := by
@@ -502,7 +502,7 @@ theorem chi_cls (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : ℚ) :
 
 /-- `χ(O, O(i))` on `Y`, `i = −2, …, 2`: `−1, 0, 1, 5, 15`.
 
-v3: beyond (cf. l. 3420–3423) -/
+v3: beyond (cf. l. 3554–3557) -/
 theorem chi_O_table :
     chi (chO 0) (chO (-2)) = -1 ∧ chi (chO 0) (chO (-1)) = 0 ∧ chi (chO 0) (chO 0) = 1 ∧
       chi (chO 0) (chO 1) = 5 ∧ chi (chO 0) (chO 2) = 15 := by
@@ -510,14 +510,14 @@ theorem chi_O_table :
 
 /-- `h² − 3` and `h³ − 6h + 9` lie in `K(Ku(Y))_amb = ⟨O, O(1)⟩^⊥`.
 
-v3: beyond (cf. l. 2741–2745) -/
+v3: beyond (cf. l. 2875–2879) -/
 theorem kb_mem : chi (chO 0) kb₁ = 0 ∧ chi (chO 1) kb₁ = 0 ∧ chi (chO 0) kb₂ = 0 ∧
     chi (chO 1) kb₂ = 0 := by
   simp only [chO, kb₁, kb₂, chi_cls]; norm_num
 
 /-- They span it: an ambient class orthogonal to `O`, `O(1)` is `a₂ kb₁ + a₃ kb₂`.
 
-v3: beyond (cf. l. 2741–2745) -/
+v3: beyond (cf. l. 2875–2879) -/
 theorem ku_amb_eq (a₀ a₁ a₂ a₃ : ℚ) (h0 : chi (chO 0) (cls a₀ a₁ a₂ a₃) = 0)
     (h1 : chi (chO 1) (cls a₀ a₁ a₂ a₃) = 0) :
     a₀ = -3 * a₂ + 9 * a₃ ∧ a₁ = -6 * a₃ := by
@@ -527,14 +527,14 @@ theorem ku_amb_eq (a₀ a₁ a₂ a₃ : ℚ) (h0 : chi (chO 0) (cls a₀ a₁ a
 /-- **The Gram matrix of `χ` on `K(Ku(Y))_amb`** in the basis `kb₁`, `kb₂`:
 `[[−9, 9], [−9, −27]]`.
 
-v3: beyond (cf. l. 2741–2745) -/
+v3: beyond (cf. l. 2875–2879) -/
 theorem gram_Ku : chi kb₁ kb₁ = -9 ∧ chi kb₁ kb₂ = 9 ∧ chi kb₂ kb₁ = -9 ∧ chi kb₂ kb₂ = -27 := by
   simp only [kb₁, kb₂, chi_cls]; norm_num
 
 /-- **The symmetric part is negative definite:** `χ(v, v) = −9x² − 27y²` for
 `v = x kb₁ + y kb₂`.
 
-v3: l. 3420–3423 -/
+v3: l. 3554–3557 -/
 theorem chi_Ku_diag (x y : ℚ) :
     chi (cls (-3 * x + 9 * y) (-6 * y) x y) (cls (-3 * x + 9 * y) (-6 * y) x y)
       = -9 * x ^ 2 - 27 * y ^ 2 := by
@@ -542,7 +542,7 @@ theorem chi_Ku_diag (x y : ℚ) :
 
 /-- **`Ku(Y)` has no exceptional classes:** `χ(v, v) ≠ 1` on `K(Ku(Y))_amb`.
 
-v3: l. 3420–3423 -/
+v3: l. 3554–3557 -/
 theorem ku_no_exceptional_class (a₀ a₁ a₂ a₃ : ℚ) (h0 : chi (chO 0) (cls a₀ a₁ a₂ a₃) = 0)
     (h1 : chi (chO 1) (cls a₀ a₁ a₂ a₃) = 0) : chi (cls a₀ a₁ a₂ a₃) (cls a₀ a₁ a₂ a₃) ≠ 1 := by
   obtain ⟨ha₀, ha₁⟩ := ku_amb_eq a₀ a₁ a₂ a₃ h0 h1
@@ -565,13 +565,13 @@ theorem Kx_eq : Kx = cls 3 (-1) (-1 / 2) (1 / 6) := by
 
 /-- **`⟨O(−1), Ku(Y), O⟩`:** `χ(O, G_x) = χ(O(1), G_x) = 0`, `χ(G_x, G_x) = −3`.
 
-v3: beyond (cf. l. 3460–3467) -/
+v3: beyond (cf. l. 3594–3601) -/
 theorem Gx_checks : chi (chO 0) Gx = 0 ∧ chi (chO 1) Gx = 0 ∧ chi Gx Gx = -3 := by
   rw [Gx_eq]; simp only [chO, chi_cls]; norm_num
 
 /-- **`⟨Ku(Y), O, O(1)⟩`:** `χ(O, K_x) = χ(O(1), K_x) = 0`, `χ(K_x, K_x) = −3`.
 
-v3: beyond (cf. l. 3460–3467) -/
+v3: beyond (cf. l. 3594–3601) -/
 theorem Kx_checks : chi (chO 0) Kx = 0 ∧ chi (chO 1) Kx = 0 ∧ chi Kx Kx = -3 := by
   rw [Kx_eq]; simp only [chO, chi_cls]; norm_num
 
@@ -586,7 +586,7 @@ not vacuous. (Here the atom is first, so Prop. `prop:krz-selection` does not app
 
 /-- The toy decomposition.
 
-v3: beyond (cf. prop:krz-selection, l. 3366) -/
+v3: beyond (cf. prop:krz-selection, l. 3500) -/
 abbrev toy : SelectionData.{0} 3 where
   Obj := Finset (Fin 4)
   zero := ∅
@@ -700,7 +700,7 @@ theorem toy4O_orth : ∀ i : Fin 3, ¬ (![1, 3, 4, 0] : Fin 4 → Fin 5) i.castS
 
 /-- The toy decomposition with the atom second.
 
-v3: beyond (cf. prop:krz-selection, l. 3366) -/
+v3: beyond (cf. prop:krz-selection, l. 3500) -/
 abbrev toy4 : SelectionData.{0} 3 where
   Obj := Finset (Fin 5)
   zero := ∅
@@ -799,7 +799,7 @@ def toy4Kuz : toy4.Kuz where
 
 /-- **The hypotheses of `krz_selection_fourfold` hold in `toy4`** (atom second).
 
-v3: beyond (cf. prop:krz-selection, l. 3366) -/
+v3: beyond (cf. prop:krz-selection, l. 3500) -/
 theorem toy4_hyps : toy4.atom ≠ 0 ∧ (∀ e, e ≠ toy4.atom → toy4.gen e ≠ toy4.zero) ∧
     ∀ (j : Fin 4) m, toy4Kuz.ch (toy4Kuz.O j) m = ((j : ℕ) : ℚ) ^ m / m.factorial := by
   refine ⟨by decide, fun e _ ↦ (Finset.singleton_nonempty _).ne_empty, fun j m ↦ ?_⟩
@@ -911,7 +911,7 @@ def toy1Kuz : toy1.Kuz where
 open Gluing in
 /-- **`KuzGlued` is satisfiable**: in `toy1`, `σ` is glued from the Kuznetsov ordering.
 
-v3: beyond (cf. prop:krz-selection, l. 3366) -/
+v3: beyond (cf. prop:krz-selection, l. 3500) -/
 theorem toy1_kuzGlued : toy1.KuzGlued toy1Kuz :=
   ⟨{ M := toyHeart
      P := toyHeartProj
@@ -927,7 +927,7 @@ theorem toy1_kuzGlued : toy1.KuzGlued toy1Kuz :=
 `𝒟_atom ≃ 𝒜_X` not first; `σ` in the selection region. Then `σ` is not geometric, and it is not
 glued from `⟨𝒜_X, O, O(1), O(2)⟩` (given `ch O(m) = e^{mh}`).
 
-v3: prop:krz-selection, l. 3366 -/
+v3: prop:krz-selection, l. 3500 -/
 theorem krz_selection_fourfold (D : SelectionData.{u} 3) (hatom : D.atom ≠ 0)
     (hgen : ∀ e, e ≠ D.atom → D.gen e ≠ D.zero) (P : D.Points) (K : D.Kuz)
     (hch : ∀ (j : Fin 4) m, K.ch (K.O j) m = ((j : ℕ) : ℚ) ^ m / m.factorial) :
@@ -947,7 +947,7 @@ theorem krz_selection_fourfold (D : SelectionData.{u} 3) (hatom : D.atom ≠ 0)
 `𝒟_atom ≃ Ku(Y)` not first; `σ` in the selection region. Then `σ` is not geometric, and it is not
 glued from `⟨Ku(Y), O, O(1)⟩` (given `ch O(m) = e^{mh}`).
 
-v3: prop:krz-selection, l. 3366 -/
+v3: prop:krz-selection, l. 3500 -/
 theorem krz_selection_threefold (D : SelectionData.{u} 2) (hatom : D.atom ≠ 0)
     (hgen : ∀ e, e ≠ D.atom → D.gen e ≠ D.zero) (P : D.Points) (K : D.Kuz)
     (hch : ∀ (j : Fin 3) m, K.ch (K.O j) m = ((j : ℕ) : ℚ) ^ m / m.factorial) :
@@ -967,7 +967,7 @@ theorem krz_selection_threefold (D : SelectionData.{u} 2) (hatom : D.atom ≠ 0)
 threefold: if every object of `Ku(Y)` has its class in `K(Ku(Y))_amb` (orthogonal to `O`, `O(1)`)
 and an exceptional object has `χ(E, E) = 1`, then no exceptional object lies in `Ku(Y)`.
 
-v3: l. 3420–3423 -/
+v3: l. 3554–3557 -/
 theorem atom_no_exc_threefold {Obj : Type*} (InKu Exceptional : Obj → Prop)
     (cl : Obj → ℚ × ℚ × ℚ × ℚ)
     (hcl : ∀ E, InKu E → chi (chO 0) (cls (cl E).1 (cl E).2.1 (cl E).2.2.1 (cl E).2.2.2) = 0 ∧
@@ -981,7 +981,7 @@ theorem atom_no_exc_threefold {Obj : Type*} (InKu Exceptional : Obj → Prop)
 /-- **Prop. `prop:krz-selection` in `toy4`**: its conclusion, for a decomposition with the atom
 second and a `σ` with stable objects.
 
-v3: beyond (cf. prop:krz-selection, l. 3366) -/
+v3: beyond (cf. prop:krz-selection, l. 3500) -/
 theorem toy4_krz_selection :
     ¬ toy4.Geometric toy4Points ∧ ¬ toy4.KuzGluedConseq toy4Kuz ∧ ¬ toy4.KuzGlued toy4Kuz :=
   krz_selection_fourfold toy4 toy4_hyps.1 toy4_hyps.2.1 toy4Points toy4Kuz toy4_hyps.2.2

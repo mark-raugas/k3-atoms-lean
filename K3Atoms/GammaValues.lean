@@ -55,7 +55,7 @@ theorem Gamma_one_half_sq : Gamma (1 / 2 : ℂ) ^ 2 = π := by
 
 /-- **The Beta identity**: `B(1/4, 1/2) · B(3/4, 1/2) = 4π`.
 
-v3: eq:app-symp, l. 6407; l. 6440–6443 -/
+v3: eq:app-symp, l. 6849; l. 6882–6885 -/
 theorem beta_quarter_mul_beta_three_quarter :
     betaIntegral (1 / 4) (1 / 2) * betaIntegral (3 / 4) (1 / 2) = 4 * π := by
   have h1 := Gamma_mul_Gamma_eq_betaIntegral (s := 1 / 4) (t := 1 / 2) (by norm_num) (by norm_num)
@@ -80,12 +80,12 @@ theorem beta_quarter_mul_beta_three_quarter :
 
 /-- `y₀(0) = Γ(1/5) 5^{1/5}/√(5π)`.
 
-v3: l. 4970–4972 -/
+v3: l. 5142–5144 -/
 noncomputable def y00 : ℂ := Gamma (1 / 5) * ((5 : ℝ) ^ (1 / 5 : ℝ) : ℝ) / (√(5 * π) : ℝ)
 
 /-- `y₀′(0) = Γ(−1/5) 5^{−1/5}/√(5π)`.
 
-v3: l. 4970–4972 -/
+v3: l. 5142–5144 -/
 noncomputable def y01 : ℂ := Gamma (-1 / 5) * ((5 : ℝ) ^ (-1 / 5 : ℝ) : ℝ) / (√(5 * π) : ℝ)
 
 theorem Gamma_neg_fifth : Gamma (-1 / 5 : ℂ) = -5 * Gamma (4 / 5) := by
@@ -100,7 +100,7 @@ theorem sin_pi_div_five_ne_zero : (Real.sin (π / 5) : ℂ) ≠ 0 := by
 
 /-- `y₀(0) y₀′(0) = −1/sin(π/5)`.
 
-v3: l. 5387–5389 -/
+v3: l. 5667–5669 -/
 theorem y00_mul_y01 : y00 * y01 = -1 / (Real.sin (π / 5) : ℂ) := by
   have hrefl := Gamma_mul_Gamma_one_sub (1 / 5 : ℂ)
   rw [show (1 : ℂ) - 1 / 5 = 4 / 5 by norm_num] at hrefl
@@ -128,7 +128,7 @@ theorem y00_mul_y01 : y00 * y01 = -1 / (Real.sin (π / 5) : ℂ) := by
 
 /-- `(ω^{−2} − 1) y₀(0) y₀′(0) = 4cos(π/5) e^{iπ/10}` (`= D00`, eq. `eq:det-D0`).
 
-v3: eq:det-D0, l. 5379 -/
+v3: eq:det-D0, l. 5658 -/
 theorem D0_from_gamma : (SpecialValues.ω ^ (-2 : ℤ) - 1) * (y00 * y01) = SpecialValues.D00 := by
   rw [y00_mul_y01, ← SpecialValues.bessel_form]
   field_simp

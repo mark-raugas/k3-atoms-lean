@@ -9,8 +9,8 @@ The proof of Lemma `lem:gap-monotone` of arXiv:2608.12191 (v3) states, for
 half-plane by its boundary values):
 
 * `F(w) = −(2i/π) w + O(1/|w|)` uniformly on the closed upper half-plane for `|w| ≥ 1`
-  (v3: l. 1407–1408; l. 1420–1421), hence `Re F = (2/π) Im w + O(1/|w|)` (v3: l. 1409);
-* `Re F(w) = O(1/log²|w|)` as `w → 0` in the closed upper half-plane (v3: l. 1422).
+  (v3: l. 1541–1542; l. 1554–1555), hence `Re F = (2/π) Im w + O(1/|w|)` (v3: l. 1543);
+* `Re F(w) = O(1/log²|w|)` as `w → 0` in the closed upper half-plane (v3: l. 1556).
 
 The Lean proof of the lemma (`K3Atoms.BesselK0Gap`) does not need them; they are proved here.
 
@@ -407,7 +407,7 @@ it). Off the real axis and for large `|w|` from
 `Q(z) = √(π/2)(1 − 1/(8z)) + O(1/|z|²)` (`norm_besselK₀Q_sub_le₂`), on the real axis by
 continuity of `F` on the closed half-plane, and for `1 ≤ |w| ≤ R` by compactness.
 
-v3: lem:gap-monotone, l. 1378; l. 1407–1408; l. 1420–1421 -/
+v3: lem:gap-monotone, l. 1512; l. 1541–1542; l. 1554–1555 -/
 theorem norm_gapF_add_le :
     ∃ C : ℝ, ∀ w : ℂ, 0 ≤ w.im → 1 ≤ ‖w‖ → ‖gapF w + 2 * I / π * w‖ ≤ C / ‖w‖ := by
   obtain ⟨C, R, hR1, hC⟩ := exists_norm_gapF_add_le_of_im_pos
@@ -463,7 +463,7 @@ theorem norm_gapF_add_le :
 
 /-- **`Re F = (2/π) Im w + O(1/|w|)`** uniformly on the closed upper half-plane for `|w| ≥ 1`.
 
-v3: lem:gap-monotone, l. 1378; l. 1407–1409 -/
+v3: lem:gap-monotone, l. 1512; l. 1541–1543 -/
 theorem abs_re_gapF_sub_le :
     ∃ C : ℝ, ∀ w : ℂ, 0 ≤ w.im → 1 ≤ ‖w‖ → |(gapF w).re - 2 / π * w.im| ≤ C / ‖w‖ := by
   obtain ⟨C, hC⟩ := norm_gapF_add_le
@@ -532,7 +532,7 @@ particular those of the closed upper half-plane).
 v3-note: v3 states `Re F(w) = O(1/log²|w|)` as `w → 0` in the closed upper half-plane; the bound
 holds for `|F|` and in a full punctured neighbourhood of `0`.
 
-v3: lem:gap-monotone, l. 1378; l. 1422 -/
+v3: lem:gap-monotone, l. 1512; l. 1556 -/
 theorem norm_gapF_le_log_sq :
     ∃ δ > 0, ∀ w : ℂ, w ≠ 0 → ‖w‖ < δ → ‖gapF w‖ ≤ 4 / Real.log ‖w‖ ^ 2 := by
   have hlog : ∀ᶠ z in 𝓝[≠] (0 : ℂ), 4 ≤ -Real.log ‖z‖ := by
@@ -566,7 +566,7 @@ theorem norm_gapF_le_log_sq :
 
 /-- **`Re F(w) = O(1/log²|w|)` as `w → 0`** in the closed upper half-plane, with constant `4`.
 
-v3: lem:gap-monotone, l. 1378; l. 1422 -/
+v3: lem:gap-monotone, l. 1512; l. 1556 -/
 theorem abs_re_gapF_le_log_sq :
     ∃ δ > 0, ∀ w : ℂ, 0 ≤ w.im → w ≠ 0 → ‖w‖ < δ → |(gapF w).re| ≤ 4 / Real.log ‖w‖ ^ 2 := by
   obtain ⟨δ, hδ, h⟩ := norm_gapF_le_log_sq

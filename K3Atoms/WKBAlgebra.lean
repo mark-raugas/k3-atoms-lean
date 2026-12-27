@@ -30,7 +30,7 @@ namespace K3Atoms.WKBAlgebra
 /-- **eq. `eq:det-Z2`, the algebra.** With `∂_a log Δ = 12a²/Δ`, `∂_b log Δ = 54b/Δ`,
 `A = 2Z_b`, `B = 2Z_a`: `(a²/4Δ)A − (9b/8Δ)B = (1/24)(∂_a log Δ · Z_b − ∂_b log Δ · Z_a)`.
 
-v3: eq:det-Z2, l. 4612 -/
+v3: eq:det-Z2, l. 4756 -/
 theorem poisson_form_algebra {K : Type*} [Field K] [CharZero K] (a b Za Zb : K)
     (_hΔ : 4 * a ^ 3 + 27 * b ^ 2 ≠ 0) :
     a ^ 2 / (4 * (4 * a ^ 3 + 27 * b ^ 2)) * (2 * Zb)
@@ -60,7 +60,7 @@ theorem hasDerivAt_log_disc (a b : ℝ) (hΔ : 4 * a ^ 3 + 27 * b ^ 2 ≠ 0) :
 `A := 2Z_b`, `B := 2Z_a`, the right side of eq. `eq:det-Z2red` is
 `(1/24){log Δ, Z₀} = (1/24)(∂_a log Δ ∂_b Z₀ − ∂_b log Δ ∂_a Z₀)`.
 
-v3: rem:det-poisson, l. 4608; eq:det-Z2, l. 4612 -/
+v3: rem:det-poisson, l. 4752; eq:det-Z2, l. 4756 -/
 theorem poisson_form (Z₀ : ℝ → ℝ → ℝ) (a b Za Zb : ℝ) (hΔ : 4 * a ^ 3 + 27 * b ^ 2 ≠ 0)
     (hZa : HasDerivAt (fun a' ↦ Z₀ a' b) Za a) (hZb : HasDerivAt (fun b' ↦ Z₀ a b') Zb b) :
     a ^ 2 / (4 * (4 * a ^ 3 + 27 * b ^ 2)) * (2 * deriv (fun b' ↦ Z₀ a b') b)
@@ -78,7 +78,7 @@ theorem poisson_form (Z₀ : ℝ → ℝ → ℝ) (a b Za Zb : ℝ) (hΔ : 4 * a
 regular part `R₀ = Q₀(q) + ħr + ħ²r²/(4p²)`, the `k = 1` recursion gives `c₁ = −A/ħ² =
 −(p/ħ + r/(2p))`, and the `k = 2` obstruction `A c₁ + R₀` equals `Q₀(q) − p²`.
 
-v3: lem:apparent, l. 4257 -/
+v3: lem:apparent, l. 4391 -/
 theorem apparent_obstruction {K : Type*} [Field K] [CharZero K] (ħ p r Q₀ : K) (hħ : ħ ≠ 0)
     (hp : p ≠ 0) :
     let A := ħ * p + ħ ^ 2 * r / (2 * p)
@@ -93,7 +93,7 @@ theorem apparent_obstruction {K : Type*} [Field K] [CharZero K] (ħ p r Q₀ : K
 /-- The point `x = q` is apparent (no logarithm at the resonance `k = 2`) iff `p² = Q₀(q)`,
 identically in `ħ` and `r`.
 
-v3: lem:apparent, l. 4257 -/
+v3: lem:apparent, l. 4391 -/
 theorem apparent_iff {K : Type*} [Field K] [CharZero K] (ħ p r Q₀ : K) (hħ : ħ ≠ 0) (hp : p ≠ 0) :
     (ħ * p + ħ ^ 2 * r / (2 * p)) * (-(ħ * p + ħ ^ 2 * r / (2 * p)) / ħ ^ 2)
         + (Q₀ + ħ * r + ħ ^ 2 * r ^ 2 / (4 * p ^ 2)) = 0 ↔ p ^ 2 = Q₀ := by
@@ -104,7 +104,7 @@ theorem apparent_iff {K : Type*} [Field K] [CharZero K] (ħ p r Q₀ : K) (hħ :
 /-- **eq. `eq:PIflow` preserves the apparency locus.** Along `ȧ = 1, ḃ = −q, q̇ = −2p/ħ,
 ṗ = −(3q² + a)/ħ`, the function `p² − q³ − aq − b` is constant (its derivative vanishes).
 
-v3: eq:PIflow, l. 4298; l. 4303–4304 -/
+v3: eq:PIflow, l. 4432; l. 4437–4438 -/
 theorem PIflow_conserved {ħ : ℂ} (a b q p : ℝ → ℂ) (t : ℝ)
     (ha : HasDerivAt a 1 t) (hb : HasDerivAt b (-q t) t) (hq : HasDerivAt q (-2 * p t / ħ) t)
     (hp : HasDerivAt p (-(3 * q t ^ 2 + a t) / ħ) t) :
@@ -116,7 +116,7 @@ theorem PIflow_conserved {ħ : ℂ} (a b q p : ℝ → ℂ) (t : ℝ)
 
 /-- **eq. `eq:PIflow` gives Painlevé I**: `ħ² q̈ = 6q² + 2a`.
 
-v3: eq:PIflow, l. 4298; l. 4304–4306 -/
+v3: eq:PIflow, l. 4432; l. 4438–4440 -/
 theorem PIflow_second_order {ħ : ℂ} (hħ : ħ ≠ 0) (a q p : ℝ → ℂ)
     (hq : ∀ s, HasDerivAt q (-2 * p s / ħ) s)
     (hp : ∀ s, HasDerivAt p (-(3 * q s ^ 2 + a s) / ħ) s) (t : ℝ) :

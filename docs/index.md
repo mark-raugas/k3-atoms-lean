@@ -49,7 +49,7 @@ The docstring of each module says which kind each result is and what it takes as
 
 Each Lean result that formalizes a statement of the paper ends its docstring with a tag such as
 `v3: lem:gap-monotone, l. 1378`, giving the `\label` and the line of `main.tex` in the arXiv
-v3 source. The [results map](V3-RESULTS-MAP.html) lists every tagged declaration by section and
+v3 source (as replaced on 2026-12-27/28). The [results map](V3-RESULTS-MAP.html) lists every tagged declaration by section and
 line, with a caveat where the Lean statement differs from the printed one. A script checks the
 tags against the arXiv source.
 

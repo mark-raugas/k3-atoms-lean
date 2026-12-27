@@ -164,7 +164,7 @@ noncomputable def regSum (lam : ι → ℂ) (a : ℝ) (s : ℂ) : ℂ := ∑' i,
 
 /-- **The shifted zeta series** `∑ (λ_i + a)^{−s}` (convergent for `Re s > σ₀`).
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 noncomputable def shiftZeta (lam : ι → ℂ) (a : ℝ) (s : ℂ) : ℂ := ∑' i, (lam i + a) ^ (-s)
 
 /-- **The continuation of the shifted zeta function**:
@@ -404,7 +404,7 @@ theorem differentiableOn_regCont (hσ : Z.σ₀ < 2) (ha : 0 ≤ a) (C : ZetaCon
 
 /-- **`regCont` continues the shifted zeta series**: it equals `∑ (λ_i + a)^{−s}` on `Re s > σ₀`.
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 theorem regCont_eq_shiftZeta (hσ : Z.σ₀ < 2) (ha : 0 ≤ a) (C : ZetaContinuation Z ζc) {s : ℂ}
     (hs : Z.σ₀ < s.re) : regCont Z.lam ζc a s = shiftZeta Z.lam a s := by
   rw [regCont, shiftZeta, (hasSum_shiftZeta Z hσ ha hs).tsum_eq, C.eqOn hs,
@@ -441,7 +441,7 @@ and real `a ≥ 0`, Voros's product `Δ_ζ(a) = e^{−ζc′(0) + a ζc(1)} ∏ 
 v3-note: proved on the positive axis `a ≥ 0` (the paper states it for the determinant as a
 function of `a`); the sector hypothesis on the zeros is added (for `exp_voroLog`).
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 theorem zetaDet_eq_exp_neg_deriv_regCont (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ) (C : ZetaContinuation Z ζc) (ha : 0 ≤ a) :
     DetHadamard.zetaDet Z.lam (deriv ζc 0) (ζc 1) a =
@@ -457,7 +457,7 @@ eq. `eq:det-zetanorm` does not depend on how the shifted zeta function is contin
 
 v3-note: as for `zetaDet_eq_exp_neg_deriv_regCont` (positive axis, sector hypothesis).
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 theorem zetaDet_eq_exp_neg_deriv_of_eqOn (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ) (C : ZetaContinuation Z ζc) (ha : 0 ≤ a)
     {H : ℂ → ℂ} {W : Set ℂ} (hWo : IsOpen W) (hWc : IsPreconnected W)

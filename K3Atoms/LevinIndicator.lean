@@ -6,7 +6,7 @@ import K3Atoms.LevinSingleRay
 # `ρ`-trigonometric convexity of the growth indicator, and the indicator on the zero ray
 
 Part of the Levin growth theory (Levin, Ch. I §§15–16), for the
-input of Lemma `lem:det-tworay` (v3: lem:det-tworay, l. 5203; l. 5226–5232).
+input of Lemma `lem:det-tworay` (v3: lem:det-tworay, l. 5470; l. 5493–5499).
 
 ## Main results
 
@@ -484,7 +484,7 @@ theorem norm_rayProduct_le {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ
 `K3Atoms.LevinSingleRay.indicator_rayProduct` off the ray, the indicator of the ray product is
 `h_ψ` everywhere (used by `K3Atoms.DetTwoRay.single_ray`).
 
-v3: lem:det-tworay, l. 5203; l. 5226–5232 -/
+v3: lem:det-tworay, l. 5470; l. 5493–5499 -/
 theorem indicator_rayProduct_self {ρ c : ℝ} {t : ℕ → ℝ} (hρ1 : 1 < ρ) (hρ2 : ρ < 2)
     (h : RegularDensity ρ c t) (ψ : ℝ) :
     indicator (rayProduct t ψ) ρ ψ = rayIndicator ρ c ψ ψ := by

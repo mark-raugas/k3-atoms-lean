@@ -68,13 +68,14 @@ section and line, with a caveat column where the Lean statement differs from the
 | App. A The resonant product in detail | `KunnethTables`, `WallSplitting`, `SplittingTaylor`, `MirrorModels` |
 | App. B The determinant–period check | `GammaValues`, `LegendrePeriods`, `LemniscaticPeriods`, `PeriodLink`, `Mathlib.BetaMellin` |
 
-Twenty-nine modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which
+Thirty-seven modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which
 provides stability conditions on triangulated categories with their topology and the action of
 the universal cover of `GL⁺(2, ℝ)`, and results on entire functions and canonical products:
 `QuasiConvergence`, `QcPerturb`, `Reduction`, `NaturalTail` and `TauCeti.GL2PlusAction` (§§3, 7),
 and in §9 `DetAmbiguity`, `DetHadamard`, `DetTwoRay`, the `Levin*` modules other than
-`LevinSector`, the `Voros*` modules, and `HWKB`, `HWKBConsequences`, `HWKBVoros` and
-`HWKBVorosNoCont` (through `DetHadamard`). The rest of the library uses Mathlib only.
+`LevinSector`, the `Voros*` modules, the `DetLG*` modules other than `DetLGBeta`, and `HWKB`,
+`HWKBConsequences`, `HWKBVoros` and `HWKBVorosNoCont` (through `DetHadamard`). The rest of the
+library uses Mathlib only.
 
 `K3Atoms/Mathlib/` holds general results (Beta and Mellin integrals, complete elliptic integrals
 and Legendre's relation) written as candidates for Mathlib. The results map also lists the
@@ -111,17 +112,16 @@ builds the library, prints the axioms used by every declaration of `K3Atoms.*`, 
 **Paper references.** The paper is at <https://arxiv.org/abs/2608.12191v3>. Download its TeX
 source from <https://arxiv.org/e-print/2608.12191v3> (a gzipped tar archive), extract `main.tex`,
 optionally check that its SHA-256 is
-`d4de354edc38d02ad7b36fe5e514e82b7180b08f3de2ae12afa3784f3244a311`, and run
+`b80f99ac7fda9be009ec9f968d0fd60d2c0d2eac004442b8b88a93bdc6437247`, and run
 
     python3 scripts/check_v3_refs.py path/to/main.tex
 
 It checks that every `v3:` tag names a label on the stated line (or a nonblank span of lines),
 and with `--map docs/V3-RESULTS-MAP.md` regenerates the results map.
-(v3 was replaced twice before it was announced, with the same lines each time, and every tag
-holds for all three texts. The earlier two, with `main.tex` SHA-256 `da58b9c9…9582a` and
-`f8f11a4c…0518`, lack the index shift between Sibuya's and Kapaev's Stokes multipliers in the
-tronquée passage; the first also lacks a corrected normalisation in the proof of Proposition
-`prop:det-log2`.)
+(The tags refer to v3 as replaced on 2026-12-27/28, the text announced on arXiv. Earlier
+uploads of v3, with `main.tex` SHA-256 `da58b9c9…9582a`, `f8f11a4c…0518` and
+`d4de354e…a311`, have other line numbers: among other changes, the replacement proves the WKB
+asymptotics that the earlier uploads took as the hypothesis (H_WKB), Theorem `thm:det-lg`.)
 
 The continuous-integration workflow (`.github/workflows/ci.yml`) fetches both caches, builds the
 library and runs the axiom check.
@@ -181,6 +181,29 @@ Not yet released; the next release comes with the published version of the paper
   `|e^w| = 2` satisfies every hypothesis of `det_log2_golden_of_lead` except Sibuya's `D(0)`
   (`exDet_hypotheses_lead`), which fails for it (`exDet_zero_ne_sibuya`): it gives
   `ζ_D′(0) = −(4/5) log 2`.
+* `WKBLead` is derived from the Liouville–Green proof of the journal version (Theorem
+  `thm:det-lg`, App. `app:det-lg`). Olver's Liouville–Green theorem for an integrable
+  perturbation is proved (`DetLGVolterra`, `volterraLG`), with the uniqueness of the recessive
+  solutions (`DetLGUnique`), the scaling and the Liouville transformation (`DetLGLiouville`), the
+  Beta value of the constant `−C = e^{−3iπ/4}β` (`DetLGBeta`) and the error estimate (`DetLG`);
+  the sector condition on the zeros is derived (`DetLGSector`). `det_log2_golden_of_liouvilleData`
+  (`DetLGStrip`) proves the results above from the zero family, the order bound, Sibuya's `D(0)`
+  and `LiouvilleData D`: the strip, its trajectory and the limits at its ends, the contour
+  identity of Step 5 and Sibuya's asymptotics along the trajectory.
+* Corollary `cor:det-golden` is split as in the journal version: `e^{−ζ_D′(0)} = φ` with no zero
+  sector (`det_golden_re`), and `ζ_D′(0) = −log φ` given the sign of the imaginary parts
+  (`det_golden_of_im`).
+* The exact constants `K₂ₖ`, `k ≤ 8` (`QuantumPeriodsHigher`), and the periods of `γ₋` as Beta
+  values with `K₂ₖ` as explicit complex numbers (`SliceBetaPeriods`).
+* Bohr–Sommerfeld zeros have a regular angular density (`LevinDensity`,
+  `det_tworay_of_bohrSommerfeld`).
+* A central charge for the `A₂` BPS structure from the periods of the cubic
+  (`CentralCharge`: `central_charge_cubic`, `slice_central_charge`).
+* Periods of arbitrary loops on `y² = Q` without the fundamental group (`LoopPeriods*`): for a
+  good cut direction (`exists_goodDir`), every lifted loop crossing the cuts transversally has
+  period vector `(∮dz/y, ∮z dz/y)` in the `ℤ`-span of the periods of two pair cycles
+  (`exists_dir_periodVector`); the pair circles are such loops (`pairCycle_period_eq`). Loops
+  not in general position with respect to the cuts are not covered.
 
 The line tags still refer to the arXiv v3 source; no anchor moved.
 

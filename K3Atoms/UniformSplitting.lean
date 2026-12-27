@@ -5,9 +5,9 @@ import K3Atoms.ExtExceptional
 /-!
 # The uniform splitting lemma
 
-Supports the uniform argument behind Lemma `lem:P1-extent` (v3: lem:P1-extent, l. 1347), Lemma
-`lem:prod-extent` (v3: lem:prod-extent, l. 1868; including the hypersurface `H`) and Prop.
-`prop:not-a-wall` (v3: prop:not-a-wall, l. 2115; the fine collection, `ε = 0` included) of
+Supports the uniform argument behind Lemma `lem:P1-extent` (v3: lem:P1-extent, l. 1481), Lemma
+`lem:prod-extent` (v3: lem:prod-extent, l. 2002; including the hypersurface `H`) and Prop.
+`prop:not-a-wall` (v3: prop:not-a-wall, l. 2249; the fine collection, `ε = 0` included) of
 arXiv:2608.12191 (v3).
 
 Statement. Let `E_0, …, E_{n−1}` be a strong exceptional collection whose stable objects (for `σ`)
@@ -82,13 +82,13 @@ theorem ext1_eq_shiftHom (h : GHom n) (c : Fin n → ℤ) (i j : Fin n) :
 
 /-- No forward nonzero Hom has gap exactly `1`.
 
-v3: beyond (cf. l. 1371–1374) -/
+v3: beyond (cf. l. 1505–1508) -/
 def GapNeOne (h : GHom n) (φ : Fin n → ℝ) : Prop :=
   ∀ i j, i < j → h i j 0 ≠ 0 → φ j - φ i ≠ 1
 
 /-- Every forward nonzero Hom has gap `> 1` (the form in which the hypothesis is checked below).
 
-v3: lem:P1-extent, l. 1347; lem:prod-extent, l. 1868 -/
+v3: lem:P1-extent, l. 1481; lem:prod-extent, l. 2002 -/
 def GapGtOne (h : GHom n) (φ : Fin n → ℝ) : Prop :=
   ∀ i j, i < j → h i j 0 ≠ 0 → 1 < φ j - φ i
 
@@ -98,7 +98,7 @@ theorem GapGtOne.gapNeOne {h : GHom n} {φ : Fin n → ℝ} (hg : GapGtOne h φ)
 /-- **Equal-phase shifts have `Ext¹ = 0`** (forward direction): if `φ_i + a = φ_j + b`, then
 `Ext¹(E_i[a], E_j[b]) = 0`.
 
-v3: l. 1371–1374; l. 1907–1910 -/
+v3: l. 1505–1508; l. 2041–2044 -/
 theorem ext1_zero_of_equal_phase {h : GHom n} (he : Exceptional h) (hs : Strong h)
     {φ : Fin n → ℝ} (hg : GapNeOne h φ) {i j : Fin n} {a b : ℤ}
     (heq : φ i + a = φ j + b) : ext1 h i j a b = 0 := by
@@ -119,7 +119,7 @@ theorem ext1_zero_of_equal_phase {h : GHom n} (he : Exceptional h) (hs : Strong 
 
 /-- **Equal-phase shifts have `Ext¹ = 0`** in the backward direction as well.
 
-v3: l. 1907–1910 -/
+v3: l. 2041–2044 -/
 theorem ext1_zero_of_equal_phase_symm {h : GHom n} (he : Exceptional h) (hs : Strong h)
     {φ : Fin n → ℝ} (hg : GapNeOne h φ) {i j : Fin n} {a b : ℤ}
     (heq : φ i + a = φ j + b) : ext1 h j i b a = 0 :=
@@ -128,7 +128,7 @@ theorem ext1_zero_of_equal_phase_symm {h : GHom n} (he : Exceptional h) (hs : St
 /-- **Sharpness**: at a forward nonzero Hom of gap exactly `1`, the equal-phase shifts `E_i[1]`,
 `E_j` have `Ext¹(E_i[1], E_j) = Hom(E_i, E_j) ≠ 0`.
 
-v3: beyond (cf. l. 1497–1501) -/
+v3: beyond (cf. l. 1631–1635) -/
 theorem ext1_ne_zero_of_gap_one {h : GHom n} {φ : Fin n → ℝ} {i j : Fin n}
     (hh : h i j 0 ≠ 0) (hgap : φ j - φ i = 1) :
     φ i + (1 : ℤ) = φ j + (0 : ℤ) ∧ ext1 h i j 1 0 ≠ 0 := by
@@ -137,7 +137,7 @@ theorem ext1_ne_zero_of_gap_one {h : GHom n} {φ : Fin n → ℝ} {i j : Fin n}
 
 /-- The Homs of `O, O(1)` on `ℙ¹`: `Hom(O, O(1)) = ℂ²`, strong exceptional.
 
-v3: l. 1366–1369 -/
+v3: l. 1500–1503 -/
 def homP1 : GHom 2 := fun i j d ↦ if d = 0 ∧ i ≤ j then (if i = j then 1 else 2) else 0
 
 theorem homP1_exceptional : Exceptional homP1 := by
@@ -152,7 +152,7 @@ def p1Phases (g : ℝ) : Fin 2 → ℝ := ![0, g]
 
 /-- **ℙ¹**: for `g > 1` the bookkeeping hypothesis holds (Lemma `lem:P1-extent`).
 
-v3: lem:P1-extent, l. 1347 -/
+v3: lem:P1-extent, l. 1481 -/
 theorem p1_gap {g : ℝ} (hg : 1 < g) : GapGtOne homP1 (p1Phases g) := by
   intro i j hij _
   fin_cases i <;> fin_cases j <;> simp_all [p1Phases]
@@ -160,7 +160,7 @@ theorem p1_gap {g : ℝ} (hg : 1 < g) : GapGtOne homP1 (p1Phases g) := by
 /-- **ℙ¹ × ℙ¹**: for `γ₁, γ₂ > 1` the bookkeeping hypothesis holds, on `H` and at `ε = 0`
 included (Lemma `lem:prod-extent`, Prop. `prop:not-a-wall`).
 
-v3: lem:prod-extent, l. 1868; prop:not-a-wall, l. 2115 -/
+v3: lem:prod-extent, l. 2002; prop:not-a-wall, l. 2249 -/
 theorem prod_gap {g₁ g₂ : ℝ} (h₁ : 1 < g₁) (h₂ : 1 < g₂) :
     GapGtOne homP1P1 (prodPhases g₁ g₂) := by
   intro i j hij hh
@@ -170,7 +170,7 @@ theorem prod_gap {g₁ g₂ : ℝ} (h₁ : 1 < g₁) (h₂ : 1 < g₂) :
 /-- On ℙ¹ × ℙ¹ with `γ₁, γ₂ > 1`, any two equal-phase shifts of the four objects have `Ext¹ = 0`
 in both directions.
 
-v3: l. 1904–1910 -/
+v3: l. 2038–2044 -/
 theorem prod_ext1_zero {g₁ g₂ : ℝ} (h₁ : 1 < g₁) (h₂ : 1 < g₂) {i j : Fin 4} {a b : ℤ}
     (heq : prodPhases g₁ g₂ i + a = prodPhases g₁ g₂ j + b) :
     ext1 homP1P1 i j a b = 0 ∧ ext1 homP1P1 j i b a = 0 :=
@@ -190,7 +190,7 @@ inductive Filt {Obj : Type*} (zero : Obj) (IsExt : Obj → Obj → Obj → Prop)
 /-- A stability model for a decomposition indexed by `Fin n` (one factor per object of the
 collection), with extensions, `Ext¹`-vanishing and the stable spectrum of the collection.
 
-v3: beyond (cf. lem:P1-extent, l. 1347; lem:prod-extent, l. 1868) -/
+v3: beyond (cf. lem:P1-extent, l. 1481; lem:prod-extent, l. 2002) -/
 structure SplitModel (n : ℕ) extends Sectoriality.Model.{u} (Fin n) where
   /-- `IsExt E X Y`: a short exact sequence `0 → Y → E → X → 0` in the heart of the phase. -/
   IsExt : Obj → Obj → Obj → Prop
@@ -239,7 +239,7 @@ theorem ext1_bigSum {X : M.Obj} :
 
 /-- **A filtration whose factors have pairwise vanishing `Ext¹` splits.**
 
-v3: l. 1371–1374 -/
+v3: l. 1505–1508 -/
 theorem eq_bigSum_of_filt {E : M.Obj} {L : List M.Obj} (hf : Filt M.zero M.IsExt E L)
     (hext : ∀ F ∈ L, ∀ G ∈ L, M.Ext1Zero F G) : E = M.bigSum L := by
   induction hf with
@@ -265,7 +265,7 @@ theorem ext1_zero_stable (he : Exceptional M.hom) (hs : Strong M.hom) (hg : GapN
 
 /-- Every semistable object is the direct sum of its Jordan–Hölder factors.
 
-v3: l. 1371–1374 -/
+v3: l. 1505–1508 -/
 theorem eq_bigSum_jh (he : Exceptional M.hom) (hs : Strong M.hom) (hg : GapNeOne M.hom M.φ)
     {E : M.Obj} (hE : M.semistable E) : E = M.bigSum (M.jh E) := by
   exact M.eq_bigSum_of_filt (M.jh_filt hE) fun F hF G hG ↦
@@ -281,7 +281,7 @@ v3-note: The stable spectrum (the stable objects are the shifts of the `E_i`, th
 the tagged statements) is the input field `spectrum`; proved here is the split-sectoriality clause,
 given the spectrum.
 
-v3: lem:P1-extent, l. 1347; lem:prod-extent, l. 1868; prop:not-a-wall, l. 2115 -/
+v3: lem:P1-extent, l. 1481; lem:prod-extent, l. 2002; prop:not-a-wall, l. 2249 -/
 theorem uniform_splitting (he : Exceptional M.hom) (hs : Strong M.hom)
     (hg : GapNeOne M.hom M.φ) : SplitSectorial M.toModel := by
   intro E hE
@@ -312,7 +312,7 @@ shift of some `E_i`.
 v3-note: Given the input field `spectrum` (stables = shifts of the `E_i`); at an alignment the
 spectrum itself comes from Lemma `lem:orth`, not from this theorem.
 
-v3: l. 1362–1370; l. 1903 -/
+v3: l. 1496–1504; l. 2037 -/
 theorem indecomposable_semistable (he : Exceptional M.hom) (hs : Strong M.hom)
     (hg : GapNeOne M.hom M.φ) {E : M.Obj} (hE : M.semistable E) (hind : Indecomposable M E) :
     M.stable E ∧ ∃ i, ∃ k : ℤ, E = M.shift (M.coll i) k := by
@@ -338,7 +338,7 @@ are indecomposable), every `σ'`-stable object is a shift of some `E_i`.
 v3-note: The pseudo-wall step only: the stable spectrum (field `spectrum`) and closedness of
 semistability (`hsemi`) are inputs.
 
-v3: l. 1362–1370; l. 1899–1903 -/
+v3: l. 1496–1504; l. 2033–2037 -/
 theorem no_new_stable (he : Exceptional M.hom) (hs : Strong M.hom) (hg : GapNeOne M.hom M.φ)
     (Stable' : M.Obj → Prop) (hsemi : ∀ E, Stable' E → M.semistable E)
     (hind : ∀ E, Stable' E → Indecomposable M E) {E : M.Obj} (hE : Stable' E) :
@@ -434,7 +434,7 @@ def toySplit (φ : Fin n → ℝ) (h : GHom n) : SplitModel.{0} n where
 
 /-- The uniform splitting lemma applies to the toy model for ℙ¹ × ℙ¹ with `γ₁, γ₂ > 1`.
 
-v3: beyond (cf. lem:prod-extent, l. 1868) -/
+v3: beyond (cf. lem:prod-extent, l. 2002) -/
 theorem toy_prod_splitSectorial {g₁ g₂ : ℝ} (h₁ : 1 < g₁) (h₂ : 1 < g₂) :
     SplitSectorial (toySplit (prodPhases g₁ g₂) homP1P1).toModel :=
   SplitModel.uniform_splitting_of_gt (M := toySplit (prodPhases g₁ g₂) homP1P1)

@@ -29,7 +29,7 @@ The proof is the classical one: the left side has derivative `0` on `(0, 1)`, an
 `m → 0⁺` is `π/2`. The limit uses only the elementary bounds `0 ≤ K(m) − E(m) ≤ m K(m)` and
 `K(1 − m) ≤ (π/2)/√m`, so that `(E − K)K′ = O(√m)`.
 
-Used in arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp` (v3: eq:app-symp, l. 6407), through
+Used in arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp` (v3: eq:app-symp, l. 6849), through
 `K3Atoms.LegendrePeriods`. Physlib (`Physlib/Mathematics/SpecialFunctions/EllipticIntegral.lean`,
 A. Agarwal) defines `completeEllipticK` with the real power `(1 − m sin²φ)^{−1/2}`; for `m < 1`
 it agrees with `ellipticK` here. Physlib has no `E` and no Legendre relation; nothing is imported
@@ -450,7 +450,7 @@ theorem tendsto_legendreL : Tendsto legendreL (𝓝[>] 0) (𝓝 (π / 2)) := by
 /-- **Legendre's relation** (Legendre 1825): for `0 < m < 1`, with `K′ = K(1 − m)` and
 `E′ = E(1 − m)`, `E K′ + E′ K − K K′ = π/2`.
 
-v3: beyond (cf. l. 5673–5676; l. 6441–6444) -/
+v3: beyond (cf. l. 6036–6039; l. 6883–6886) -/
 theorem legendre_relation {m : ℝ} (h0 : 0 < m) (h1 : m < 1) :
     ellipticE m * ellipticK (1 - m) + ellipticE (1 - m) * ellipticK m
       - ellipticK m * ellipticK (1 - m) = π / 2 := by

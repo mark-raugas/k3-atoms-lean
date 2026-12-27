@@ -126,7 +126,7 @@ completely regular growth with indicators `h₁` and `h₂`, then `f * g` has co
 growth with indicator `h₁ + h₂`. The exceptional set is the union of the two `C₀`-sets; the
 indicator identity is subadditivity (`≤`) and `le_indicator_of_forall_lt` (`≥`).
 
-v3: lem:det-tworay, l. 5203; l. 5226–5234 -/
+v3: lem:det-tworay, l. 5470; l. 5493–5501 -/
 theorem isCRG_mul {f g : ℂ → ℂ} {ρ : ℝ} {h₁ h₂ : ℝ → ℝ} (hf : IsCRG f ρ h₁)
     (hg : IsCRG g ρ h₂) : IsCRG (f * g) ρ (h₁ + h₂) := by
   obtain ⟨E₁, hE₁, hc₁⟩ := hf.2

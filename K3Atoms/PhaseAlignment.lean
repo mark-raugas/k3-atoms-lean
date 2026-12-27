@@ -4,7 +4,7 @@ import Mathlib
 # Phase alignment of shifted objects: an integer, not an even, condition
 
 Supports, in arXiv:2608.12191 (v3), the alignment condition `g_B(t) ∈ ℤ` of Prop.
-`prop:not-a-wall` (v3: prop:not-a-wall, l. 2115) and of App. `app:eps` (v3: app:eps, l. 6200):
+`prop:not-a-wall` (v3: prop:not-a-wall, l. 2249) and of App. `app:eps` (v3: app:eps, l. 6640):
 shifts move phases by `1`, so `E₁[j] ⊕ E₂[k]` can be semistable iff the phase gap is
 an integer, and for an affine gap the alignment (flicker) times are `1/s_f` apart. The abstract
 model of sectoriality that uses this is `K3Atoms.Sectoriality`.
@@ -28,7 +28,7 @@ open Set Filter Topology
 /-- Two stable objects can be shifted to a common phase iff their phase difference is an
 integer (shifts move phases by `1`, not `2`).
 
-v3: l. 1062–1064 -/
+v3: l. 1196–1198 -/
 theorem aligned_iff_int (φ₁ φ₂ : ℝ) :
     (∃ j k : ℤ, φ₁ + j = φ₂ + k) ↔ ∃ n : ℤ, φ₂ - φ₁ = n := by
   constructor
@@ -40,7 +40,7 @@ theorem aligned_iff_int (φ₁ φ₂ : ℝ) :
 /-- The condition "phase gap in `2ℤ`" is strictly stronger than alignment: a gap of
 `1` aligns (`E₁[1]` and `E₂`) but is not in `2ℤ`.
 
-v3: beyond (cf. l. 1060–1064) -/
+v3: beyond (cf. l. 1194–1198) -/
 theorem aligned_not_even_example :
     (∃ j k : ℤ, (0 : ℝ) + j = 1 + k) ∧ ¬ ∃ n : ℤ, (1 : ℝ) - 0 = 2 * n := by
   refine ⟨⟨1, 0, by norm_num⟩, ?_⟩
@@ -56,7 +56,7 @@ alignment times `{t : g(t) ∈ ℤ}` are exactly `t = (n − g₀)/s`, `n ∈ �
 v3-note: Exactly affine gap; a gap of bounded rate is `flicker_spacing`, the asymptotic spacing for
 `g′ → s` is `flicker_spacing_tendsto`.
 
-v3: l. 6261–6266; l. 2139–2143 -/
+v3: l. 6701–6706; l. 2273–2277 -/
 theorem flicker_times (g₀ s t : ℝ) (hs : 0 < s) :
     (∃ n : ℤ, g₀ + s * t = n) ↔ ∃ n : ℤ, t = (n - g₀) / s := by
   constructor
@@ -90,7 +90,7 @@ theorem); the affine case `s₁ = s₂` is `flicker_times`.
 
 v3-note: `g` is an abstract differentiable gap; the bounds on `g′` are hypotheses.
 
-v3: l. 2139–2143; l. 6261–6266 -/
+v3: l. 2273–2277; l. 6701–6706 -/
 theorem flicker_spacing {g g' : ℝ → ℝ} {s₁ s₂ t t' : ℝ} (hs₁ : 0 < s₁) (hlt : t < t')
     (hd : ∀ x ∈ Icc t t', HasDerivAt g (g' x) x) (h₁ : ∀ x ∈ Icc t t', s₁ ≤ g' x)
     (h₂ : ∀ x ∈ Icc t t', g' x ≤ s₂) (ht : ∃ n : ℤ, g t = n) (ht' : ∃ n : ℤ, g t' = n)
@@ -125,7 +125,7 @@ theorem flicker_spacing {g g' : ℝ → ℝ} {s₁ s₂ t t' : ℝ} (hs₁ : 0 <
 `g′ ≥ s₁ > 0` there and `g(t) = n ∈ ℤ`, the next alignment time `t′` after `t` exists, lies in
 `(t, t + 1/s₁]`, and has `g(t′) = n + 1`; there is no alignment time strictly between.
 
-v3: beyond (cf. l. 6261–6266) -/
+v3: beyond (cf. l. 6701–6706) -/
 theorem flicker_next {g g' : ℝ → ℝ} {s₁ t : ℝ} {n : ℤ} (hs₁ : 0 < s₁)
     (hd : ∀ x ∈ Icc t (t + 1 / s₁), HasDerivAt g (g' x) x)
     (h₁ : ∀ x ∈ Icc t (t + 1 / s₁), s₁ ≤ g' x) (hn : g t = n) :
@@ -197,7 +197,7 @@ v3-note: `g` is an abstract differentiable gap and the rate `g′ → s` is the 
 paper's "when `g_B` grows at the rate `s_f`"); that the paper's `g_B` has this rate is not
 formalised.
 
-v3: l. 2139–2143; l. 6261–6266 -/
+v3: l. 2273–2277; l. 6701–6706 -/
 theorem flicker_spacing_tendsto {g g' : ℝ → ℝ} {s T : ℝ} (hs : 0 < s)
     (hd : ∀ x, T ≤ x → HasDerivAt g (g' x) x) (hlim : Tendsto g' atTop (𝓝 s)) {ε : ℝ}
     (hε : 0 < ε) :

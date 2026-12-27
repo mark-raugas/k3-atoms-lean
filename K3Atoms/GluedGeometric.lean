@@ -3,11 +3,11 @@ import Mathlib
 /-!
 # Lemma `lem:glued-geometric`: stability of an object of a two-block glued heart
 
-Supports Lemma `lem:glued-geometric` of arXiv:2608.12191 (v3: lem:glued-geometric, l. 3771),
-used in Thm `thm:G3`, Step 4 (v3: l. 3897–3898), in
-Remark `rem:G3` (v3: l. 3917) and in Question `ques:G4` (v3: l. 5812).
+Supports Lemma `lem:glued-geometric` of arXiv:2608.12191 (v3: lem:glued-geometric, l. 3905),
+used in Thm `thm:G3`, Step 4 (v3: l. 4031–4032), in
+Remark `rem:G3` (v3: l. 4051) and in Question `ques:G4` (v3: l. 6220).
 
-Setting (v3: l. 3761–3769): `𝒟 = ⟨𝒯, 𝒩⟩` with triangles `ρE → E → λE`, `ρE ∈ 𝒩`, `λE ∈ 𝒯`;
+Setting (v3: l. 3895–3903): `𝒟 = ⟨𝒯, 𝒩⟩` with triangles `ρE → E → λE`, `ρE ∈ 𝒩`, `λE ∈ 𝒯`;
 `σ = (Z, 𝒜)` glued from `σ_𝒯 = (V, 𝒜_𝒯)` and `σ_𝒩 = (W, ℬ)`:
 `Hom^{≤0}(𝒜_𝒯, ℬ) = 0`, `𝒜 = {E : λE ∈ 𝒜_𝒯, ρE ∈ ℬ}`, `Z = V ∘ λ + W ∘ ρ`.
 
@@ -23,7 +23,7 @@ Setting (v3: l. 3761–3769): `𝒟 = ⟨𝒯, 𝒩⟩` with triangles `ρE → 
 
 * `arg_lt_arg_iff`: for `z, w ∈ ℍ`, `arg z < arg w ↔ 0 < Im(z̄ w)`. So "phase larger than `φ(F)`"
   is a linear condition on `Z`, and the cone argument of the proof is linear algebra;
-* `TwoBlock.phase_between`: `φ_N < φ(F) < φ_T` (v3: l. 3790);
+* `TwoBlock.phase_between`: `φ_N < φ(F) < φ_T` (v3: l. 3924);
 * `TwoBlock.glued_geometric`: **Lemma `lem:glued-geometric`**: under (i)–(iii), `F ≠ 0` and every
   nonzero proper quotient `Q` of `F` has `φ(Q) > φ(F)`, and every nonzero proper subobject `G`
   has `φ(G) < φ(F)`; i.e. `F` is `σ`-stable. The subobject form is the see-saw, from `Z`
@@ -133,7 +133,7 @@ theorem arg_le_arg_iff {z w : ℂ} (hz : UHP z) (hw : UHP w) :
 
 /-- A stability condition glued from `σ_𝒯 = (V, 𝒜_𝒯)` and `σ_𝒩 = (W, ℬ)` along `𝒟 = ⟨𝒯, 𝒩⟩`.
 
-v3: l. 3761–3769 -/
+v3: l. 3895–3903 -/
 structure TwoBlock where
   /-- Objects of `𝒟` (up to isomorphism). -/
   Obj : Type u
@@ -201,7 +201,7 @@ variable (M : TwoBlock.{u})
 
 /-- The glued central charge `Z = V ∘ λ + W ∘ ρ`.
 
-v3: l. 3769 -/
+v3: l. 3903 -/
 def Z (E : M.Obj) : ℂ := M.V (M.lam E) + M.W (M.rho E)
 
 variable {M}
@@ -233,7 +233,7 @@ def Stable (F : M.Obj) : Prop :=
 /-- The hypotheses (i)–(iii) of Lemma `lem:glued-geometric` for `F ∈ 𝒜`, with phases
 `φ_T`, `φ_N` (as arguments `π φ_T`, `π φ_N`).
 
-v3: lem:glued-geometric, l. 3771 -/
+v3: lem:glued-geometric, l. 3905 -/
 structure Hyp (F : M.Obj) (φT φN : ℝ) : Prop where
   memA : M.InA F
   /-- (i) `λF ≠ 0`. -/
@@ -259,7 +259,7 @@ structure Hyp (F : M.Obj) (φT φN : ℝ) : Prop where
 
 /-- **`φ_N < φ(F) < φ_T`**: `Z(F) = W(ρF) + V(λF)` lies strictly between.
 
-v3: l. 3790 -/
+v3: l. 3924 -/
 theorem phase_between {F : M.Obj} {φT φN : ℝ} (H : Hyp F φT φN) :
     Real.pi * φN < (M.Z F).arg ∧ (M.Z F).arg < Real.pi * φT := by
   have hv := M.V_uhp (M.lam_mem H.memA) H.lam_ne
@@ -286,7 +286,7 @@ theorem im_conj_swap (z w : ℂ) : (conj w * z).im = -(conj z * w).im := by
 
 /-- **Lemma `lem:glued-geometric`**: under (i)–(iii), `F` is `σ`-stable.
 
-v3: lem:glued-geometric, l. 3771 -/
+v3: lem:glued-geometric, l. 3905 -/
 theorem glued_geometric {F : M.Obj} {φT φN : ℝ} (H : Hyp F φT φN) : M.Stable F := by
   have hF0 : F ≠ M.zero := fun h ↦ H.lam_ne (by rw [h]; exact M.lam_zero)
   have hz := Z_uhp H.memA hF0
@@ -385,7 +385,7 @@ theorem uhp_I : UHP I := Or.inl (by simp)
 
 /-- The toy two-block glued heart: every field holds.
 
-v3: beyond (cf. lem:glued-geometric, l. 3771) -/
+v3: beyond (cf. lem:glued-geometric, l. 3905) -/
 def toyTwoBlock : TwoBlock.{0} where
   Obj := ToyObj
   zero := z
@@ -447,7 +447,7 @@ def toyTwoBlock : TwoBlock.{0} where
 
 /-- In the toy model, `F` satisfies (i)–(iii) with `φ_T = 1`, `φ_N = 1/2`.
 
-v3: beyond (cf. lem:glued-geometric, l. 3771) -/
+v3: beyond (cf. lem:glued-geometric, l. 3905) -/
 theorem toy_hyp : toyTwoBlock.Hyp f 1 (1 / 2) where
   memA := trivial
   lam_ne := by simp [toyTwoBlock, toyLam]
@@ -481,7 +481,7 @@ theorem toy_hyp : toyTwoBlock.Hyp f 1 (1 / 2) where
 
 /-- **Lemma `lem:glued-geometric` applies non-vacuously**: the nonsplit extension `F` is stable.
 
-v3: beyond (cf. lem:glued-geometric, l. 3771) -/
+v3: beyond (cf. lem:glued-geometric, l. 3905) -/
 theorem toy_glued_geometric : toyTwoBlock.Stable f := TwoBlock.glued_geometric toy_hyp
 
 end K3Atoms.GluedGeometric

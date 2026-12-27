@@ -6,7 +6,7 @@ import K3Atoms.Mathlib.PathTransport
 /-!
 # Legendre's relation: relabelling, the triangle relation and transport along paths
 
-Supports, in arXiv:2608.12191 (v3), App. `app:det`, "The symplectic constant" (v3: l. 6402–6449),
+Supports, in arXiv:2608.12191 (v3), App. `app:det`, "The symplectic constant" (v3: l. 6844–6891),
 completing `LegendreComplex` (which proves `B_A A_B − A_A B_B = −8πi` for the two circles of one
 admissible labelling of the roots).
 
@@ -93,14 +93,14 @@ theorem rad_neg (ρ : ℂ) : rad (-ρ) = rad ρ := by simp only [rad, norm_neg]
 
 /-- `F(−ρ) = F(ρ)` (the circle `|w| = s` is invariant under `w ↦ −w`).
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem F_neg (ρ : ℂ) : F (-ρ) = F ρ := by
   simp only [F, Fs, rad_neg, φ_neg]
   rw [CircleReflect.integral_neg, CircleReflect.integral_comp_neg (φ ρ), neg_neg]
 
 /-- `G(−ρ) = −G(ρ)`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem G_neg (ρ : ℂ) : G (-ρ) = -G ρ := by
   simp only [G, Gs, rad_neg, ψ_neg]
   rw [CircleReflect.integral_comp_neg (ψ ρ)]
@@ -110,7 +110,7 @@ theorem G_neg (ρ : ℂ) : G (-ρ) = -G ρ := by
 /-- The Legendre combination `B_u A_v − A_u B_v` of two period vectors `u = (A_u, B_u)`,
 `v = (A_v, B_v)`: a 2 × 2 determinant.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 def legendreForm (u v : ℂ × ℂ) : ℂ := u.2 * v.1 - u.1 * v.2
 
 /-- The Legendre combination is odd in its first argument. -/
@@ -140,7 +140,7 @@ variable {Q : ℂ[X]}
 
 /-- The period vector `(A, B) = (∮ dz/y, ∮ z dz/y)` of a pair cycle.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 noncomputable def periods (D : PairCycle Q) : ℂ × ℂ :=
   (perA D.branch D.circle, perB D.branch D.circle)
 
@@ -152,7 +152,7 @@ theorem periods_eq (D : PairCycle Q) :
 period vector up to sign: the circles coincide as oriented curves and the branches differ by a
 sign.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem periods_eq_or_neg (D D' : PairCycle Q) (hc : D'.c = D.c)
     (hr : D'.r = D.r ∨ D'.r = -D.r) : D'.periods = D.periods ∨ D'.periods = -D.periods := by
   have hr0 := D.r_ne
@@ -195,7 +195,7 @@ theorem periods_eq_or_neg (D D' : PairCycle Q) (hc : D'.c = D.c)
 
 /-- The third root of `Q` lies outside the closed disc of the pair: `|(t − c)/r| > 1`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem one_lt_norm_of_root (D : PairCycle Q) {t : ℂ} (ht : Q.eval t = 0)
     (h1 : t ≠ D.c - D.r) (h2 : t ≠ D.c + D.r) : 1 < ‖(t - D.c) / D.r‖ := by
   have e := D.factor t
@@ -215,7 +215,7 @@ theorem one_lt_norm_of_root (D : PairCycle Q) {t : ℂ} (ht : Q.eval t = 0)
 
 /-- The endpoints `c ± r` of a pair cycle are roots of `Q`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem eval_endpoints (D : PairCycle Q) :
     Q.eval (D.c - D.r) = 0 ∧ Q.eval (D.c + D.r) = 0 := by
   constructor <;> rw [D.factor] <;> ring
@@ -247,7 +247,7 @@ theorem root_cases {e₁ e₂ e₃ x : ℂ} (h : (x - e₁) * (x - e₂) * (x - 
 the root triangle at `i` and `k` are acute, so the labelling `(i, j, k)` is admissible, and the
 Legendre combination is `∓8πi` according to the branch signs.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem legendreForm_adjacent {i j k : ℂ}
     (hQ : ∀ z : ℂ, Q.eval z = (z - i) * (z - j) * (z - k)) (hij : i ≠ j) (hik : i ≠ k)
     (hjk : j ≠ k) (D₁ D₂ : PairCycle Q) (hc₁ : D₁.c = (i + j) / 2)
@@ -318,7 +318,7 @@ theorem legendreForm_adjacent {i j k : ℂ}
 /-- Every pair cycle of `Q = (z − e₁)(z − e₂)(z − e₃)` (distinct roots) is a circle around two of
 the roots: `c = (i + j)/2`, `r = (j − i)/2`, with `{i, j, k} = {e₁, e₂, e₃}`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem exists_roots_of_pairCycle {e₁ e₂ e₃ : ℂ}
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (h12 : e₁ ≠ e₂) (h13 : e₁ ≠ e₃)
     (h23 : e₂ ≠ e₃) (D : PairCycle Q) :
@@ -345,7 +345,7 @@ theorem exists_roots_of_pairCycle {e₁ e₂ e₃ : ℂ}
 circles around the same pair, `∓8πi` for adjacent pairs (the intersection numbers of vanishing
 cycles, at the level of periods).
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem legendreForm_trichotomy {e₁ e₂ e₃ : ℂ}
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (h12 : e₁ ≠ e₂) (h13 : e₁ ≠ e₃)
     (h23 : e₂ ≠ e₃) (D₁ D₂ : PairCycle Q) :
@@ -404,7 +404,7 @@ local notation:1024 "↑ₘ" A:1024 =>
 
 /-- `SL₂(ℤ)` acting on a pair `(u, v)` of period vectors: `(u, v) ↦ (m₀₀u + m₀₁v, m₁₀u + m₁₁v)`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 def basisAct (M : SL(2, ℤ)) (x : (ℂ × ℂ) × (ℂ × ℂ)) : (ℂ × ℂ) × (ℂ × ℂ) :=
   (((↑ₘM 0 0 : ℤ) : ℂ) • x.1 + ((↑ₘM 0 1 : ℤ) : ℂ) • x.2,
     ((↑ₘM 1 0 : ℤ) : ℂ) • x.1 + ((↑ₘM 1 1 : ℤ) : ℂ) • x.2)
@@ -425,7 +425,7 @@ theorem continuous_basisAct (M : SL(2, ℤ)) : Continuous (basisAct M) := by
 
 /-- **The Legendre combination is `SL₂(ℤ)`-invariant** (it is a determinant).
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem legendreForm_basisAct (M : SL(2, ℤ)) (x : (ℂ × ℂ) × (ℂ × ℂ)) :
     legendreForm (basisAct M x).1 (basisAct M x).2 = legendreForm x.1 x.2 := by
   have hdet := M.det_coe
@@ -440,7 +440,7 @@ theorem legendreForm_basisAct (M : SL(2, ℤ)) (x : (ℂ × ℂ) × (ℂ × ℂ)
 `ω(u, v) = ω(u′, v′) = L ≠ 0` and the four mixed combinations are integer multiples of `L`, then
 `(u′, v′) = M · (u, v)` for some `M ∈ SL₂(ℤ)`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem exists_SL2_of_int {u v u' v' : ℂ × ℂ} {L : ℂ} (hL : L ≠ 0) (h : legendreForm u v = L)
     (h' : legendreForm u' v' = L) {m₁ m₂ m₃ m₄ : ℤ} (h1 : legendreForm u' v = m₁ * L)
     (h2 : legendreForm u u' = m₂ * L) (h3 : legendreForm v' v = m₃ * L)
@@ -470,7 +470,7 @@ theorem exists_SL2_of_int {u v u' v' : ℂ × ℂ} {L : ℂ} (hL : L ≠ 0) (h :
 pairs of pair cycles of `Q` (three distinct roots) with Legendre combination `−8πi`, their period
 vectors are related by an element of `SL₂(ℤ)`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem exists_SL2_of_legendreForm {Q : ℂ[X]} {e₁ e₂ e₃ : ℂ}
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (h12 : e₁ ≠ e₂) (h13 : e₁ ≠ e₃)
     (h23 : e₂ ≠ e₃) (DA DB DA' DB' : PairCycle Q)
@@ -505,7 +505,7 @@ the same for both (`legendreForm_basisAct`).
 v3-note: At the level of periods of the explicit circles (not of homology classes); the matrix
 entries are `0, ±1` (Legendre combinations divided by `−8πi`).
 
-v3: beyond (cf. eq:app-symp, l. 6407; l. 6431–6433) -/
+v3: beyond (cf. eq:app-symp, l. 6849; l. 6873–6875) -/
 theorem relabel_SL2 {Q : ℂ[X]} {e₁ e₂ e₃ f₁ f₂ f₃ σ τ : ℂ} (hσ : σ ^ 2 = e₂ - e₁)
     (hl : lamOf e₁ e₂ e₃ ∈ domain) (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃))
     (hτ : τ ^ 2 = f₂ - f₁) (hl' : lamOf f₁ f₂ f₃ ∈ domain)
@@ -522,14 +522,14 @@ theorem relabel_SL2 {Q : ℂ[X]} {e₁ e₂ e₃ f₁ f₂ f₃ σ τ : ℂ} (h�
 /-- `x = (u, v)` is a **period basis** of `Q`: an `SL₂(ℤ)`-image of the period vectors of two pair
 cycles of `Q` with Legendre combination `−8πi`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 def IsPeriodBasis (Q : ℂ[X]) (x : (ℂ × ℂ) × (ℂ × ℂ)) : Prop :=
   ∃ (DA DB : PairCycle Q) (M : SL(2, ℤ)),
     legendreForm DA.periods DB.periods = -8 * π * I ∧ x = basisAct M (DA.periods, DB.periods)
 
 /-- Every period basis has Legendre combination `−8πi`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem IsPeriodBasis.legendreForm_eq {Q : ℂ[X]} {x : (ℂ × ℂ) × (ℂ × ℂ)}
     (h : IsPeriodBasis Q x) : legendreForm x.1 x.2 = -8 * π * I := by
   obtain ⟨DA, DB, M, hL, rfl⟩ := h
@@ -544,7 +544,7 @@ theorem IsPeriodBasis.basisAct {Q : ℂ[X]} {x : (ℂ × ℂ) × (ℂ × ℂ)} (
 
 /-- Two period bases of the same `Q` differ by an element of `SL₂(ℤ)`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem IsPeriodBasis.exists_eq_basisAct {Q : ℂ[X]} {e₁ e₂ e₃ : ℂ}
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (h12 : e₁ ≠ e₂) (h13 : e₁ ≠ e₃)
     (h23 : e₂ ≠ e₃) {x y : (ℂ × ℂ) × (ℂ × ℂ)} (hx : IsPeriodBasis Q x)
@@ -575,7 +575,7 @@ theorem basisFormula_eq {Q : ℂ[X]} {e₁ e₂ e₃ σ : ℂ} (hσ : σ ^ 2 = e
 
 /-- For an admissible labelling, the periods of its two circles form a period basis.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem isPeriodBasis_pair {Q : ℂ[X]} {e₁ e₂ e₃ σ : ℂ} (hσ : σ ^ 2 = e₂ - e₁)
     (hl : lamOf e₁ e₂ e₃ ∈ domain) (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     IsPeriodBasis Q ((pairA hσ hl hQ).periods, (pairB hσ hl hQ).periods) :=
@@ -583,7 +583,7 @@ theorem isPeriodBasis_pair {Q : ℂ[X]} {e₁ e₂ e₃ σ : ℂ} (hσ : σ ^ 2 
 
 /-- Every `Q` with three distinct roots has a period basis (`exists_labelling`).
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem exists_isPeriodBasis {Q : ℂ[X]} {e₁ e₂ e₃ : ℂ}
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (h12 : e₁ ≠ e₂) (h13 : e₁ ≠ e₃)
     (h23 : e₂ ≠ e₃) : ∃ x, IsPeriodBasis Q x := by
@@ -613,7 +613,7 @@ theorem continuousAt_ρB {l : ℂ} (hl : l ∈ domain) : ContinuousAt ρB l := b
 
 /-- The period vectors of an admissible labelling depend continuously on the roots and on `σ`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem continuousAt_basisFormula {X : Type*} [TopologicalSpace X] {f₁ f₂ f₃ s : X → ℂ} {t : X}
     (h₁ : ContinuousAt f₁ t) (h₂ : ContinuousAt f₂ t) (h₃ : ContinuousAt f₃ t)
     (hs : ContinuousAt s t) (hs0 : s t ≠ 0) (hl : lamOf (f₁ t) (f₂ t) (f₃ t) ∈ domain) :
@@ -661,7 +661,7 @@ theorem prod_perm_three (e : Fin 3 → ℂ) (p : Equiv.Perm (Fin 3)) (z : ℂ) :
 
 /-- `exists_labelling` with the labelling given by a permutation of the indices.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem exists_perm_mem_domain (e : Fin 3 → ℂ) (he : Function.Injective e) :
     ∃ p : Equiv.Perm (Fin 3), lamOf (e (p 0)) (e (p 1)) (e (p 2)) ∈ domain := by
   have h01 : e 0 ≠ e 1 := fun h ↦ absurd (he h) (by decide)
@@ -700,7 +700,7 @@ the period vectors of two pair cycles of `Q_t`), hence with Legendre combination
 v3-note: Periods of explicit circles (not homology classes); the path of roots is an input (no
 lifting of paths in `(a, b)`-space); uniqueness of the transported basis is not stated.
 
-v3: beyond (cf. eq:app-symp, l. 6407; l. 6402–6406) -/
+v3: beyond (cf. eq:app-symp, l. 6849; l. 6844–6848) -/
 theorem transport (γ : C(unitInterval, Fin 3 → ℂ)) (hγ : ∀ t, Function.Injective (γ t))
     (Q : unitInterval → ℂ[X])
     (hQ : ∀ t z, (Q t).eval z = (z - γ t 0) * (z - γ t 1) * (z - γ t 2))
@@ -756,7 +756,7 @@ every `t` (starting from a period basis at `t = 0`, which exists by `exists_isPe
 v3-note: The continuous root labelling is a hypothesis (lifting a path in `{Δ ≠ 0}` to the roots
 is not formalised); periods of explicit circles, not homology classes.
 
-v3: beyond (cf. eq:app-symp, l. 6407; l. 6402–6406) -/
+v3: beyond (cf. eq:app-symp, l. 6849; l. 6844–6848) -/
 theorem transport_cubic (a b : unitInterval → ℂ) (γ : C(unitInterval, Fin 3 → ℂ))
     (hγ : ∀ t, Function.Injective (γ t))
     (hroots : ∀ t z, (cubic (a t) (b t)).eval z = (z - γ t 0) * (z - γ t 1) * (z - γ t 2)) :
@@ -780,7 +780,7 @@ theorem loopRoot_ne (t : unitInterval) : loopRoot t ≠ 0 := exp_ne_zero _
 `t ∈ [0, 1]`, a loop in `{Δ ≠ 0}` (`a` runs once around `0`, `Δ = −4e^{6πit}`) that exchanges the
 roots `±e^{πit}`, a continuous period basis with Legendre combination `−8πi` exists.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem example_loop : ∃ x : unitInterval → (ℂ × ℂ) × (ℂ × ℂ), Continuous x ∧
     ∀ t, IsPeriodBasis (cubic (-loopRoot t ^ 2) 0) (x t) ∧
       legendreForm (x t).1 (x t).2 = -8 * π * I := by

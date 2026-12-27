@@ -54,7 +54,7 @@ namespace K3Atoms.ZetaReflection
 
 /-- The reflection `J(λ) = ω⁻¹ λ̄` on the `λ`-plane; with `λ_ρ = −ρ`, `λ_{ι(ρ)} = J(λ_ρ)`.
 
-v3: lem:det-reflection, l. 5165; eq:det-zeta-refl, l. 5408 -/
+v3: lem:det-reflection, l. 5432; eq:det-zeta-refl, l. 5687 -/
 noncomputable def lamRefl (z : ℂ) : ℂ := ω⁻¹ * conj z
 
 theorem omega_inv_eq : ω⁻¹ = exp (-(2 * π * I / 5)) := by
@@ -114,7 +114,7 @@ theorem arg_lamRefl_lt {z : ℂ} (hz : z ≠ 0) (harg : arg z < 3 * π / 5) :
 the paper's sector `−2π/5 ≤ arg λ ≤ 0` with room to spare (so the exponentially small widths
 of the zero strings are harmless).
 
-v3: eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-zeta-refl, l. 5687 -/
 theorem lamRefl_cpow_neg {z : ℂ} (hz : z ≠ 0) (harg : arg z < 3 * π / 5) (s : ℂ) :
     lamRefl z ^ (-s) = omegaPow s * conj (z ^ (-conj s)) := by
   rw [cpow_def_of_ne_zero (lamRefl_ne_zero hz), cpow_def_of_ne_zero hz, log_lamRefl hz harg,
@@ -155,7 +155,7 @@ repetition), invariant under `J(λ) = ω⁻¹ λ̄` through a permutation `perm`
 `arg λ < 3π/5` (the branch condition), and with `∑ |λ|^{−σ} < ∞` for all `σ > σ₀`
 (in the paper `σ₀ = 5/4`, the order of `D`).
 
-v3: lem:det-reflection, l. 5165; eq:det-zeta-refl, l. 5408 -/
+v3: lem:det-reflection, l. 5432; eq:det-zeta-refl, l. 5687 -/
 structure ZeroData (ι : Type*) where
   /-- The points `λ_ρ = −ρ`, repeated according to multiplicity. -/
   lam : ι → ℂ
@@ -178,14 +178,14 @@ variable {ι : Type*} (Z : ZeroData ι)
 
 /-- The series `ζ(s) = ∑' i, λ_i^{−s}` (principal branch), convergent for `Re s > σ₀`.
 
-v3: eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-zeta-refl, l. 5687 -/
 noncomputable def zeta (s : ℂ) : ℂ := ∑' i, Z.lam i ^ (-s)
 
 /-- **The reflection on the series**: `ζ(s) = ω^s conj ζ(s̄)`. For `Re s > σ₀` this is the
 identity of absolutely convergent series of eq. `eq:det-zeta-refl`; the proof (reindexing by
 `perm`, then `lamRefl_cpow_neg`) needs no convergence, so it holds for every `s`.
 
-v3: eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-zeta-refl, l. 5687 -/
 theorem zeta_refl (s : ℂ) : Z.zeta s = omegaPow s * conj (Z.zeta (conj s)) := by
   rw [zeta, ← Z.perm.tsum_eq]
   simp only [Z.lam_perm, lamRefl_cpow_neg (Z.lam_ne_zero _) (Z.arg_lt _)]
@@ -230,7 +230,7 @@ a preconnected open set `U` that is stable under conjugation, contains the half-
 points `0` and `1`, and agrees with the series on the half-plane. This is the hypothesis
 under which eq. `eq:det-zeta-refl` holds "by continuation".
 
-v3: eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-zeta-refl, l. 5687 -/
 structure ZetaContinuation {ι : Type*} (Z : ZeroData ι) (ζc : ℂ → ℂ) where
   /-- The domain of the continuation. -/
   U : Set ℂ
@@ -260,7 +260,7 @@ theorem differentiableOn_refl :
 
 /-- **eq. `eq:det-zeta-refl` by continuation**: `ζc(s) = ω^s conj ζc(s̄)` on all of `U`.
 
-v3: eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-zeta-refl, l. 5687 -/
 theorem refl_eqOn : EqOn ζc (fun s ↦ omegaPow s * conj (ζc (conj s))) C.U := by
   have hH : IsOpen {s : ℂ | Z.σ₀ < s.re} := isOpen_lt continuous_const continuous_re
   have hz₀ : ((Z.σ₀ + 1 : ℝ) : ℂ) ∈ {s : ℂ | Z.σ₀ < s.re} := by simp
@@ -273,13 +273,13 @@ theorem refl_eqOn : EqOn ζc (fun s ↦ omegaPow s * conj (ζc (conj s))) C.U :=
 
 /-- The reflection near `s = 0`, in the form of the field `DetData.zeta_refl`.
 
-v3: eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-zeta-refl, l. 5687 -/
 theorem zeta_refl_nhds_zero : ∀ᶠ s in 𝓝 0, ζc s = omegaPow s * conj (ζc (conj s)) :=
   eventually_of_mem (C.isOpen.mem_nhds C.zero_mem) fun _ hs ↦ C.refl_eqOn hs
 
 /-- The reflection at `s = 1`, in the form of the field `DetData.zeta_refl_one`.
 
-v3: eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-zeta-refl, l. 5687 -/
 theorem zeta_refl_one : ζc 1 = omegaPow 1 * conj (ζc 1) := by
   simpa using C.refl_eqOn C.one_mem
 

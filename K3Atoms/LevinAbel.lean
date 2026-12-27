@@ -5,7 +5,7 @@ import K3Atoms.LevinGrowth
 # Abel summation for a genus-one product with zeros on one ray
 
 Layer L3 of the Levin growth theory (Abel summation), for the input of Lemma `lem:det-tworay`
-(v3: lem:det-tworay, l. 5203). Let `P = rayProduct t ψ` be the genus-one canonical product with
+(v3: lem:det-tworay, l. 5470). Let `P = rayProduct t ψ` be the genus-one canonical product with
 zeros `t k e^{iψ}` of regular density, and `z = r e^{i(ψ + φ)}` with `r > 0`, `0 < φ < 2π` (off
 the zero ray). With `w = e^{iφ}` and `g(x) = log |E₁(x w)|`,
 
@@ -163,7 +163,7 @@ theorem div_eq_ofReal_mul_exp {s : ℝ} (hs : 0 < s) (ψ φ r : ℝ) :
 /-- **`log |P|` as a sum over the zeros**: off the zero ray, `P(z) ≠ 0` and
 `log |P(r e^{i(ψ + φ)})| = ∑_k log |E₁((r / t_k) e^{iφ})|`.
 
-v3: beyond (cf. lem:det-tworay, l. 5203; l. 5226–5232) -/
+v3: beyond (cf. lem:det-tworay, l. 5470; l. 5493–5499) -/
 theorem log_norm_rayProduct_eq_tsum {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ c t)
     (hρ0 : 0 < ρ) (hρ2 : ρ < 2) (ψ : ℝ) (hφ : φ ∈ Ioo 0 (2 * π)) {r : ℝ} (hr : 0 ≤ r) :
     rayProduct t ψ (r * exp ((ψ + φ : ℝ) * I)) ≠ 0 ∧
@@ -196,7 +196,7 @@ function of the moduli,
 `log |P(r e^{i(ψ + φ)})| = ∫₀^∞ n(r / x) g'(x) dx`, `g(x) = log |E₁(x e^{iφ})|`,
 i.e. Levin's `log |P(z)| = −∫₀^∞ n(t) ∂_t log |E₁(z / (t e^{iψ}))| dt` after `t = r / x`.
 
-v3: beyond (cf. lem:det-tworay, l. 5203; l. 5226–5232) -/
+v3: beyond (cf. lem:det-tworay, l. 5470; l. 5493–5499) -/
 theorem log_norm_rayProduct_eq_integral {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ c t)
     (hρ0 : 0 < ρ) (hρ2 : ρ < 2) (ψ : ℝ) (hφ : φ ∈ Ioo 0 (2 * π)) {r : ℝ} (hr : 0 < r) :
     Real.log ‖rayProduct t ψ (r * exp ((ψ + φ : ℝ) * I))‖ =

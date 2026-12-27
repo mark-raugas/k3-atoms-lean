@@ -113,7 +113,7 @@ theorem integral_Ioi_one_rpow_mul_log {p : ℝ} (hp : p < -1) :
 `b/(s − 5/4) + d/(s − 1)² + c₁/(s − 1) + cl/s² + c₀/s`, the Mellin transform
 `∫₁^∞ canonTerms b d c₁ cl c₀ a · a^{−s−1} da` (`integral_canonTerms_mul_cpow`).
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 noncomputable def canonPoles (b d c₁ cl c₀ : ℂ) (s : ℂ) : ℂ :=
   b / (s - 5 / 4) + d / (s - 1) ^ 2 + c₁ / (s - 1) + cl / s ^ 2 + c₀ / s
 
@@ -140,7 +140,7 @@ theorem canonTerms_mul_cpow {b d c₁ cl c₀ : ℂ} {s a : ℝ} (ha : 0 < a) :
 is integrable on `(1, ∞)` and `∫₁^∞ canonTerms b d c₁ cl c₀ a · a^{−s−1} da = canonPoles b d c₁ cl
 c₀ s`.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem integral_canonTerms_mul_cpow (b d c₁ cl c₀ : ℂ) {s : ℝ} (hs : 5 / 4 < s) :
     IntegrableOn (fun a : ℝ ↦ canonTerms b d c₁ cl c₀ a * (a : ℂ) ^ (-(s : ℂ) - 1)) (Ioi 1) ∧
       ∫ a in Ioi (1 : ℝ), canonTerms b d c₁ cl c₀ a * (a : ℂ) ^ (-(s : ℂ) - 1) =
@@ -225,7 +225,7 @@ theorem locallyIntegrableOn_indicator {S : Set ℝ} (hS : MeasurableSet S) {f : 
 `f(a) = O(a²)` as `a → 0⁺`, and `f(a) − canonTerms b d c₁ cl c₀ a → 0` as `a → +∞`, i.e.
 `f(a) = b a^{5/4} + d a log a + c₁ a + cl log a + c₀ + o(1)`.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 structure CanonExpansion (f : ℝ → ℂ) (b d c₁ cl c₀ : ℂ) : Prop where
   continuousOn : ContinuousOn f (Ioi 0)
   isBigO_zero : f =O[𝓝[>] 0] (fun a ↦ a ^ (2 : ℝ))
@@ -236,7 +236,7 @@ structure CanonExpansion (f : ℝ → ℂ) (b d c₁ cl c₀ : ℂ) : Prop where
 on `(1, ∞)`, both at `−s`, plus the principal parts `canonPoles` (the transform of the canonical
 terms on `(1, ∞)`).
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 noncomputable def canonCont (f : ℝ → ℂ) (b d c₁ cl c₀ : ℂ) (s : ℂ) : ℂ :=
   mellin ((Ioc 0 1).indicator f) (-s) +
     mellin ((Ioi 1).indicator fun a ↦ f a - canonTerms b d c₁ cl c₀ a) (-s) +
@@ -321,7 +321,7 @@ theorem ofReal_mem_voroStrip {s : ℝ} (h0 : 0 < s) (h2 : s < 2) (h1 : s ≠ 1) 
 /-- **The Abelian lemma**: if `r` is continuous on `[1, ∞)` and `r(a) → 0` as `a → +∞`, then
 `s ∫₁^∞ r(a) a^{−s−1} da → 0` as real `s → 0⁺`.
 
-v3: beyond (cf. l. 5534–5537) -/
+v3: beyond (cf. l. 4997–4999) -/
 theorem tendsto_mul_mellin_indicator_Ioi_one {r : ℝ → ℂ} (hc : ContinuousOn r (Ici 1))
     (hr : Tendsto r atTop (𝓝 0)) :
     Tendsto (fun s : ℝ ↦ (s : ℂ) * mellin ((Ioi 1).indicator r) (-s)) (𝓝[>] 0) (𝓝 0) := by
@@ -485,7 +485,7 @@ theorem differentiableAt_mellin_Ioi {z : ℂ} (hz : z.re < 0) :
 
 /-- **Holomorphy of the canonical continuation** at every `s` with `0 < Re s < 2`, `s ≠ 1, 5/4`.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem differentiableAt_canonCont {s : ℂ} (h0 : 0 < s.re) (h2 : s.re < 2) (h1 : s ≠ 1)
     (h54 : s ≠ 5 / 4) : DifferentiableAt ℂ (canonCont f b d c₁ cl c₀) s := by
   have hM1 : DifferentiableAt ℂ (fun s ↦ mellin ((Ioc 0 1).indicator f) (-s)) s :=
@@ -505,7 +505,7 @@ theorem differentiableAt_canonCont {s : ℂ} (h0 : 0 < s.re) (h2 : s.re < 2) (h1
 
 /-- **Holomorphy of the canonical continuation on `voroStrip`**.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem differentiableOn_canonCont : DifferentiableOn ℂ (canonCont f b d c₁ cl c₀) voroStrip := by
   intro s hs
   simp only [voroStrip, Set.mem_sdiff, mem_ofPred_eq, mem_insert_iff, mem_singleton_iff,
@@ -516,7 +516,7 @@ theorem differentiableOn_canonCont : DifferentiableOn ℂ (canonCont f b d c₁ 
 /-- **Agreement with the Mellin integral**: for real `5/4 < s < 2`,
 `canonCont f b d c₁ cl c₀ s = ∫₀^∞ f(a) a^{−s−1} da` (and the integral converges).
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem canonCont_eq_integral {s : ℝ} (hs : 5 / 4 < s) (hs2 : s < 2) :
     IntegrableOn (fun a : ℝ ↦ f a * (a : ℂ) ^ (-(s : ℂ) - 1)) (Ioi 0) ∧
       canonCont f b d c₁ cl c₀ s = ∫ a in Ioi (0 : ℝ), f a * (a : ℂ) ^ (-(s : ℂ) - 1) := by
@@ -575,7 +575,7 @@ theorem tendsto_mellin_Ioi {s₀ : ℝ} (hs₀ : 0 < s₀) :
 /-- **The coefficient `c₀` at `s = 0`**: `s (F̃(s) − cl/s²) → c₀` as real `s → 0⁺`, where
 `F̃ = canonCont f b d c₁ cl c₀`.
 
-v3: beyond (cf. l. 5534–5537) -/
+v3: beyond (cf. l. 4997–4999) -/
 theorem tendsto_mul_canonCont_sub_zero :
     Tendsto (fun s : ℝ ↦ (s : ℂ) * (canonCont f b d c₁ cl c₀ s - cl / (s : ℂ) ^ 2)) (𝓝[>] 0)
       (𝓝 c₀) := by
@@ -608,7 +608,7 @@ theorem tendsto_mul_canonCont_sub_zero :
 
 /-- **The coefficient `cl` at `s = 0`**: `s² F̃(s) → cl` as real `s → 0⁺`.
 
-v3: beyond (cf. eq:det-zeta0, l. 4835) -/
+v3: beyond (cf. eq:det-zeta0, l. 4994) -/
 theorem tendsto_sq_mul_canonCont_zero :
     Tendsto (fun s : ℝ ↦ (s : ℂ) ^ 2 * canonCont f b d c₁ cl c₀ s) (𝓝[>] 0) (𝓝 cl) := by
   have hof : Tendsto (fun s : ℝ ↦ (s : ℂ)) (𝓝[>] 0) (𝓝 0) := by
@@ -624,7 +624,7 @@ theorem tendsto_sq_mul_canonCont_zero :
 /-- **The coefficient `c₁` at `s = 1`**: `(s − 1)(F̃(s) − d/(s − 1)²) → c₁` as real `s → 1`,
 `s ≠ 1`.
 
-v3: beyond (cf. l. 5534–5537) -/
+v3: beyond (cf. l. 4997–4999) -/
 theorem tendsto_mul_canonCont_sub_one :
     Tendsto (fun s : ℝ ↦ ((s : ℂ) - 1) * (canonCont f b d c₁ cl c₀ s - d / ((s : ℂ) - 1) ^ 2))
       (𝓝[≠] 1) (𝓝 c₁) := by
@@ -654,7 +654,7 @@ theorem tendsto_mul_canonCont_sub_one :
 
 /-- **The coefficient `d` at `s = 1`**: `(s − 1)² F̃(s) → d` as real `s → 1`, `s ≠ 1`.
 
-v3: beyond (cf. l. 5534–5537) -/
+v3: beyond (cf. l. 4997–4999) -/
 theorem tendsto_sq_mul_canonCont_one :
     Tendsto (fun s : ℝ ↦ ((s : ℂ) - 1) ^ 2 * canonCont f b d c₁ cl c₀ s) (𝓝[≠] 1) (𝓝 d) := by
   have hof : Tendsto (fun s : ℝ ↦ (s : ℂ) - 1) (𝓝[≠] 1) (𝓝 0) := by

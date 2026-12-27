@@ -5,7 +5,7 @@ import K3Atoms.CubicKTheory
 # The natural decomposition of the cubic fourfold (Prop. `prop:natural-sod`)
 
 Formalises, in arXiv:2608.12191 (v3), the finite-dimensional content of
-Prop. `prop:natural-sod` (v3: prop:natural-sod, l. 2490): part (2) completely, given the inputs
+Prop. `prop:natural-sod` (v3: prop:natural-sod, l. 2624): part (2) completely, given the inputs
 listed under Implementation notes; part (3)'s slope inequalities completely (they are explicit
 trigonometric expressions); part (1) only as an interface.
 
@@ -25,9 +25,9 @@ trigonometric expressions); part (1) only as an interface.
   `χ(E, O(−1)) = χ(O(2), E)`);
 * `ker_L_eq`, `finrank_ker_Lamb`: the kernel is (a 2-dimensional ambient part) ⊕ (all 22
   primitive classes), matching the Jordan block + primitive description of the `0`-eigenspace
-  (v3: l. 2215–2220);
+  (v3: l. 2349–2354);
 * `slope_9`, `slope_9z`, `slope_9z2`, `slopes`, `slope_9_lt_9z2_iff`: the phase slopes
-  `c_u = −Im(u e^{−iθ})/π` (v3: l. 2373) are `9 sin θ/π`, `−9 sin(2π/3 − θ)/π`,
+  `c_u = −Im(u e^{−iθ})/π` (v3: l. 2507) are `9 sin θ/π`, `−9 sin(2π/3 − θ)/π`,
   `9 sin(π/3 − θ)/π`, with `c_{9ζ₃} < 0 < c₉ < c_{9ζ₃²}` on `(0, π/6)`, the last inequality
   exactly when `θ < π/6`;
 * `natural_sod_two`: part (2): `𝒜₀(θ)` is the joint kernel, of dimension 24, and contains
@@ -43,7 +43,7 @@ Hodge numbers of `H⁴`: `0, 1, 21, 1, 0`; `betti_sum`, `finrank_Coh`). `Fourfol
 objects (with `O(k)`, twists, `Ku(X)`), `χ`, the map `Γ̂Ch`, and the pairing `[·,·)` of
 eq. `eq:ggi-pairing` as an arbitrary bilinear form, with the **cited inputs as hypotheses**:
 
-* `hrr`: `[Γ̂Ch E, Γ̂Ch F) = χ(E, F)` (HRR in the form of [GGI]) (v3: l. 2484–2487);
+* `hrr`: `[Γ̂Ch E, Γ̂Ch F) = χ(E, F)` (HRR in the form of [GGI]) (v3: l. 2618–2621);
 * `chi_O`: `χ(O(j), O(k))` is the HRR integral `chi4` (with the Todd class `todd4`, itself
   checked in `CubicKTheory.todd4_spec`);
 * `ku_orth`: `E ∈ Ku(X) = ⟨O, O(1), O(2)⟩^⊥` gives `χ(O(k), E) = 0`, `k = 0, 1, 2`;
@@ -53,10 +53,10 @@ eq. `eq:ggi-pairing` as an arbitrary bilinear form, with the **cited inputs as h
   to ambient ones on both sides.
 
 `SectorData` adds the asymptotic inputs of the proof as hypotheses: the spaces `𝒜_u(θ)`, with
-`dim 𝒜₀(θ) = 24` ([SS, Lemma 3.5]: dimension = multiplicity) (v3: l. 2436–2443), part (1)
+`dim 𝒜₀(θ) = 24` ([SS, Lemma 3.5]: dimension = multiplicity) (v3: l. 2570–2577), part (1)
 (`Γ̂Ch O(k) ∈ 𝒜_{9ζ₃^{−k}}(θ)`, from Gamma conjecture I, the Stokes analysis and
 Lemma `lem:z3-symmetry`), and the asymptotic orthogonality `[α, β) = 0` for `α ∈ 𝒜_u(θ)`,
-`β ∈ 𝒜_{u'}(θ)`, `c_u > c_{u'}` (v3: l. 2568–2576).
+`β ∈ 𝒜_{u'}(θ)`, `c_u > c_{u'}` (v3: l. 2702–2710).
 
 The hypotheses are jointly satisfiable: `natural_sod_two_consistent` (in
 `K3Atoms.NaturalSODModel`).
@@ -80,7 +80,7 @@ open Module Complex K3Atoms.CubicKTheory
 
 /-- Betti numbers `b₀, …, b₈` of a smooth cubic fourfold.
 
-v3: beyond (cf. l. 2213–2220) -/
+v3: beyond (cf. l. 2347–2354) -/
 def betti : Fin 9 → ℕ := ![1, 0, 1, 0, 23, 0, 1, 0, 1]
 
 /-- Hodge numbers `h^{4,0}, h^{3,1}, h^{2,2}, h^{1,3}, h^{0,4}` of a smooth cubic fourfold. -/
@@ -89,7 +89,7 @@ def hodgeMiddle : Fin 5 → ℕ := ![0, 1, 21, 1, 0]
 /-- **`b₄ = 23 = 1 + 21 + 1`, `dim H•(X) = 27`, primitive part of dimension `22`**, so the
 eigenvalue `0` of `c₁ ⋆` has multiplicity `27 − 3 = 24`.
 
-v3: l. 2214–2220 -/
+v3: l. 2348–2354 -/
 theorem betti_sum : betti 4 = ∑ q, hodgeMiddle q ∧ ∑ i, betti i = 27 ∧ betti 4 - 1 = 22 ∧
     ∑ i, betti i - 3 = 24 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [betti, hodgeMiddle, Fin.sum_univ_succ]
@@ -104,7 +104,7 @@ theorem finrank_Coh : finrank ℂ Coh = 27 := by simp
 inputs (HRR, Serre duality, the definition of `Ku(X)`, ambient/primitive orthogonality) as
 hypotheses; see the module docstring.
 
-v3: prop:natural-sod, l. 2490
+v3: prop:natural-sod, l. 2624
 v3-note: HRR `[Γ̂Ch E, Γ̂Ch F) = χ(E,F)`, Serre duality, `Ku(X) ⊂ ⟨O,O(1),O(2)⟩^⊥` and the
 ambient/primitive orthogonality are hypotheses (cited), not proved. -/
 structure FourfoldData where
@@ -146,14 +146,14 @@ variable (D : FourfoldData)
 
 /-- **Serre duality for `O(−1)`:** `χ(E, O(−1)) = χ(O(2), E)`.
 
-v3: l. 2586–2587 -/
+v3: l. 2720–2721 -/
 theorem serre_O_neg_one (E : D.Obj) : D.chi E (D.O (-1)) = D.chi (D.O 2) E := by
   rw [D.serre, ← D.chi_tw 3, D.tw_O, D.tw_tw]
   norm_num [D.tw_zero]
 
 /-- `S(O(2)) = O(2) ⊗ O(−3) = O(−1)` (up to the shift `[4]`).
 
-v3: l. 2593–2594 -/
+v3: l. 2727–2728 -/
 theorem serre_O_two : D.tw (-3) (D.O 2) = D.O (-1) := by
   rw [D.tw_O]; norm_num
 
@@ -172,7 +172,7 @@ theorem L_apply (v : Coh) :
 /-- **The unit-triangular values:** `L(Γ̂ChO) = (1,0,0)`, `L(Γ̂ChO(1)) = (6,1,0)`,
 `L(Γ̂ChO(−1)) = (0,0,1)`.
 
-v3: l. 2580–2584 -/
+v3: l. 2714–2718 -/
 theorem L_values :
     D.L (D.gch (D.O 0)) = ![1, 0, 0] ∧ D.L (D.gch (D.O 1)) = ![6, 1, 0] ∧
       D.L (D.gch (D.O (-1))) = ![0, 0, 1] := by
@@ -182,7 +182,7 @@ theorem L_values :
 
 /-- **The three functionals are linearly independent:** `L` is onto `ℂ³`.
 
-v3: l. 2580–2584 -/
+v3: l. 2714–2718 -/
 theorem L_surjective : Function.Surjective D.L := by
   obtain ⟨h0, h1, h2⟩ := D.L_values
   intro w
@@ -192,7 +192,7 @@ theorem L_surjective : Function.Surjective D.L := by
 
 /-- **The joint kernel has dimension `27 − 3 = 24`.**
 
-v3: l. 2584–2585 -/
+v3: l. 2718–2719 -/
 theorem finrank_ker_L : finrank ℂ (LinearMap.ker D.L) = 24 := by
   have h := LinearMap.finrank_range_add_finrank_ker D.L
   rw [LinearMap.range_eq_top.mpr D.L_surjective, finrank_top, finrank_Coh] at h
@@ -202,7 +202,7 @@ theorem finrank_ker_L : finrank ℂ (LinearMap.ker D.L) = 24 := by
 /-- **`Γ̂Ch E` is in the joint kernel for `E ∈ Ku(X)`:** `χ(O, E) = χ(O(1), E) = 0` and
 `χ(E, O(−1)) = χ(O(2), E) = 0`.
 
-v3: l. 2585–2587 -/
+v3: l. 2719–2721 -/
 theorem ku_mem_ker (E : D.Obj) (hE : D.Ku E) : D.gch E ∈ LinearMap.ker D.L := by
   rw [LinearMap.mem_ker, L_apply, D.hrr, D.hrr, D.hrr, D.serre_O_neg_one,
     D.ku_orth E hE 0 (by simp), D.ku_orth E hE 1 (by simp), D.ku_orth E hE 2 (by simp)]
@@ -233,7 +233,7 @@ theorem Lamb_surjective : Function.Surjective D.Lamb := by
 /-- **The ambient part of the joint kernel has dimension `5 − 3 = 2`** (the Jordan block of the
 eigenvalue `0` on ambient classes).
 
-v3: l. 2215–2220 -/
+v3: l. 2349–2354 -/
 theorem finrank_ker_Lamb : finrank ℂ (LinearMap.ker D.Lamb) = 2 := by
   have h := LinearMap.finrank_range_add_finrank_ker D.Lamb
   rw [LinearMap.range_eq_top.mpr D.Lamb_surjective, finrank_top] at h
@@ -242,7 +242,7 @@ theorem finrank_ker_Lamb : finrank ℂ (LinearMap.ker D.Lamb) = 2 := by
 
 /-- **The joint kernel = (2-dimensional ambient part) ⊕ (the 22-dimensional primitive part).**
 
-v3: l. 2215–2220 -/
+v3: l. 2349–2354 -/
 theorem ker_L_eq : LinearMap.ker D.L =
     (LinearMap.ker D.Lamb).map (LinearMap.inl ℂ _ _) ⊔ LinearMap.range (LinearMap.inr ℂ _ _) := by
   apply le_antisymm
@@ -264,7 +264,7 @@ theorem ker_L_eq : LinearMap.ker D.L =
 
 /-- **Numerical semiorthogonality of `⟨O(−1), Ku(X), O, O(1)⟩`:** `χ(later, earlier) = 0`.
 
-v3: l. 2504–2513 -/
+v3: l. 2638–2647 -/
 theorem order_semiorth :
     D.chi (D.O 0) (D.O (-1)) = 0 ∧ D.chi (D.O 1) (D.O (-1)) = 0 ∧ D.chi (D.O 1) (D.O 0) = 0 ∧
       ∀ E, D.Ku E → D.chi E (D.O (-1)) = 0 ∧ D.chi (D.O 0) E = 0 ∧ D.chi (D.O 1) E = 0 := by
@@ -287,7 +287,7 @@ noncomputable def zeta3 : ℂ := cexp (↑(2 * Real.pi / 3) * I)
 
 /-- The phase slope `c_u = −Im(u e^{−iθ})/π`.
 
-v3: l. 2373 -/
+v3: l. 2507 -/
 noncomputable def slope (θ : ℝ) (u : ℂ) : ℝ := -(u * cexp (↑(-θ) * I)).im / Real.pi
 
 theorem slope_zero (θ : ℝ) : slope θ 0 = 0 := by simp [slope]
@@ -297,13 +297,13 @@ theorem im_nine_exp (x : ℝ) : ((9 : ℂ) * cexp (↑x * I)).im = 9 * Real.sin 
 
 /-- **`π c₉ = 9 sin θ`.**
 
-v3: l. 2591 -/
+v3: l. 2725 -/
 theorem slope_9 (θ : ℝ) : slope θ 9 = 9 * Real.sin θ / Real.pi := by
   rw [slope, im_nine_exp, Real.sin_neg]; ring
 
 /-- **`π c_{9ζ₃} = −9 sin(2π/3 − θ)`.**
 
-v3: l. 2590 -/
+v3: l. 2724 -/
 theorem slope_9z (θ : ℝ) :
     slope θ (9 * zeta3) = -(9 * Real.sin (2 * Real.pi / 3 - θ)) / Real.pi := by
   rw [slope, zeta3, mul_assoc, ← Complex.exp_add, ← add_mul, ← Complex.ofReal_add, im_nine_exp]
@@ -311,7 +311,7 @@ theorem slope_9z (θ : ℝ) :
 
 /-- **`π c_{9ζ₃²} = 9 sin(π/3 − θ)`.**
 
-v3: l. 2591–2592 -/
+v3: l. 2725–2726 -/
 theorem slope_9z2 (θ : ℝ) : slope θ (9 * zeta3 ^ 2) = 9 * Real.sin (Real.pi / 3 - θ) / Real.pi := by
   rw [slope, zeta3, ← Complex.exp_natCast_mul, mul_assoc, ← Complex.exp_add]
   have : ((2 : ℕ) : ℂ) * (↑(2 * Real.pi / 3) * I) + ↑(-θ) * I
@@ -320,7 +320,7 @@ theorem slope_9z2 (θ : ℝ) : slope θ (9 * zeta3 ^ 2) = 9 * Real.sin (Real.pi 
 
 /-- **Part (3):** `c_{9ζ₃} < 0 < c₉ < c_{9ζ₃²}` for `0 < θ < π/6`.
 
-v3: prop:natural-sod, l. 2490; l. 2504; l. 2590–2592 -/
+v3: prop:natural-sod, l. 2624; l. 2638; l. 2724–2726 -/
 theorem slopes {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 6) :
     slope θ (9 * zeta3) < slope θ 0 ∧ slope θ 0 < slope θ 9 ∧
       slope θ 9 < slope θ (9 * zeta3 ^ 2) := by
@@ -339,7 +339,7 @@ theorem slopes {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 6) :
 
 /-- **`c_{9ζ₃²} > c₉` exactly when `θ < π/6`** (for `0 < θ < π/2`).
 
-v3: l. 2591–2592 -/
+v3: l. 2725–2726 -/
 theorem slope_9_lt_9z2_iff {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 2) :
     slope θ 9 < slope θ (9 * zeta3 ^ 2) ↔ θ < Real.pi / 6 := by
   have hπ := Real.pi_pos
@@ -353,7 +353,7 @@ theorem slope_9_lt_9z2_iff {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 2) :
 spaces `𝒜_u(θ)`, `dim 𝒜₀(θ) = 24` ([SS, Lemma 3.5]), part (1) (Gamma conjecture I, Stokes
 analysis, Lemma `lem:z3-symmetry`), and the asymptotic orthogonality of the sectors.
 
-v3: prop:natural-sod, l. 2490; l. 2436–2443; l. 2568–2576
+v3: prop:natural-sod, l. 2624; l. 2570–2577; l. 2702–2710
 v3-note: part (1) and the orthogonality `[α,β) = 0` for `c_u > c_{u'}` (asymptotic analysis)
 are hypotheses, not proved. -/
 structure SectorData (D : FourfoldData) (θ : ℝ) where
@@ -374,7 +374,7 @@ structure SectorData (D : FourfoldData) (θ : ℝ) where
 `[Γ̂ChO, v) = [Γ̂ChO(1), v) = [v, Γ̂ChO(−1)) = 0`, it has dimension `24`, and it contains
 `Γ̂Ch E` for every `E ∈ Ku(X)`.
 
-v3: prop:natural-sod, l. 2490; l. 2497–2500; l. 2568–2576; l. 2576–2588
+v3: prop:natural-sod, l. 2624; l. 2631–2634; l. 2702–2710; l. 2710–2722
 v3-note: from the hypotheses of `FourfoldData` (HRR, Serre duality) and `SectorData` (part (1),
 `dim 𝒜₀ = 24`, asymptotic orthogonality); the slope inequalities are proved (`slopes`). -/
 theorem natural_sod_two {D : FourfoldData} {θ : ℝ} (S : SectorData D θ) (h0 : 0 < θ)

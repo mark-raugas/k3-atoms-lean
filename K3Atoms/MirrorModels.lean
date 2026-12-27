@@ -42,12 +42,12 @@ open Complex
 
 /-- `k(φ) = 1 − ⌈φ⌉`: the shift putting a stable object of phase `φ` into the heart.
 
-v3: eq:krz-path, l. 2353; l. 2361–2364 -/
+v3: eq:krz-path, l. 2487; l. 2495–2498 -/
 noncomputable def heartShift (φ : ℝ) : ℤ := 1 - ⌈φ⌉
 
 /-- `k(φ)` puts the phase `φ` into `(0, 1]`.
 
-v3: l. 2361–2364 -/
+v3: l. 2495–2498 -/
 theorem heartShift_spec (φ : ℝ) : 0 < φ + heartShift φ ∧ φ + heartShift φ ≤ 1 := by
   have h1 := Int.ceil_lt_add_one φ
   have h2 := Int.le_ceil φ
@@ -56,7 +56,7 @@ theorem heartShift_spec (φ : ℝ) : 0 < φ + heartShift φ ∧ φ + heartShift 
 
 /-- `k(φ)` is the only such shift.
 
-v3: l. 2361–2364 -/
+v3: l. 2495–2498 -/
 theorem heartShift_unique (φ : ℝ) (k : ℤ) (h0 : 0 < φ + k) (h1 : φ + k ≤ 1) :
     k = heartShift φ := by
   simp only [heartShift]
@@ -73,7 +73,7 @@ derivatives); the derivative statements are `P1_deriv_x`, `P1_crit_values`, `der
 v3-note: Algebra only (the expressions `1 − q/x²` and `x + q/x` are written out); the computed
 derivatives are `P1_deriv_x`, `P1_crit_values`, `deriv_deriv_Wu`.
 
-v3: l. 1274–1277; conv:P1, l. 1293 -/
+v3: l. 1408–1411; conv:P1, l. 1427 -/
 theorem P1_critical {q m : ℂ} (hm : m ^ 2 = q) (hq : q ≠ 0) (s : ℂ) (hs : s = 1 ∨ s = -1) :
     let x := s * m
     (1 - q / x ^ 2 = 0) ∧ x + q / x = 2 * s * m ∧ x + q / x = s * (2 * m) := by
@@ -96,7 +96,7 @@ genuine derivative statements are `hasDerivAt_Wu`, `deriv_deriv_Wu` (log coordin
 
 v3-note: Coefficient bookkeeping (a ring identity); the genuine log-Hessian is `deriv_deriv_Wu`.
 
-v3: eq:app-hess, l. 6005; l. 5997–6003 -/
+v3: eq:app-hess, l. 6445; l. 6437–6443 -/
 theorem P1_logHessian (q x : ℂ) :
     (1 : ℂ) * x + (-1 : ℂ) * (q / x) = x - q / x ∧
       (1 : ℂ) ^ 2 * x + (-1 : ℂ) ^ 2 * (q / x) = x + q / x := by
@@ -109,7 +109,7 @@ log-Hessian and determinant are `P1xP1_crit_data`).
 v3-note: Algebra only; the computed critical point, log-Hessian and determinant are
 `P1xP1_crit_data`.
 
-v3: l. 1586–1589; eq:app-hess, l. 6005 -/
+v3: l. 1720–1723; eq:app-hess, l. 6445 -/
 theorem P1xP1_critical {q m : ℂ} (hm : m ^ 2 = q) (hq : q ≠ 0) (s₁ s₂ : ℂ)
     (h₁ : s₁ = 1 ∨ s₁ = -1) (h₂ : s₂ = 1 ∨ s₂ = -1) :
     (s₁ * m + q / (s₁ * m)) + (s₂ * m + q / (s₂ * m)) = 2 * m * (s₁ + s₂) ∧
@@ -122,7 +122,7 @@ theorem P1xP1_critical {q m : ℂ} (hm : m ^ 2 = q) (hq : q ≠ 0) (s₁ s₂ : 
 
 /-- The `ℙ¹` mirror in the log coordinate `x = eᵘ`: `W(u) = eᵘ + q e^{−u}`.
 
-v3: l. 1274–1277 -/
+v3: l. 1408–1411 -/
 noncomputable def Wu (q u : ℂ) : ℂ := exp u + q * exp (-u)
 /-- `∂ᵤW = eᵘ − q e^{−u}`. -/
 noncomputable def dWu (q u : ℂ) : ℂ := exp u - q * exp (-u)
@@ -144,14 +144,14 @@ theorem hasDerivAt_dWu (q u : ℂ) : HasDerivAt (dWu q) (Wu q u) u := by
 theorem deriv_Wu (q : ℂ) : deriv (Wu q) = dWu q := funext fun u ↦ (hasDerivAt_Wu q u).deriv
 /-- **The log-Hessian of the `ℙ¹` mirror is `W` itself**: `deriv (deriv W) = W`.
 
-v3: eq:app-hess, l. 6005; l. 5997–6003 -/
+v3: eq:app-hess, l. 6445; l. 6437–6443 -/
 theorem deriv_deriv_Wu (q : ℂ) : deriv (deriv (Wu q)) = Wu q := by
   rw [deriv_Wu]; exact funext fun u ↦ (hasDerivAt_dWu q u).deriv
 
 /-- **`ℙ¹` critical data, with derivatives computed**: at `eᵘ = sm` (`m² = q`, `s = ±1`),
 `∂ᵤW = 0` and `W = ∂ᵤ²W = 2sm` (critical point, critical value and log-Hessian `±2m`).
 
-v3: l. 1274–1277; conv:P1, l. 1293 -/
+v3: l. 1408–1411; conv:P1, l. 1427 -/
 theorem P1_crit_values {q m s u : ℂ} (hm : m ^ 2 = q) (hs : s = 1 ∨ s = -1) (hu : exp u = s * m) :
     dWu q u = 0 ∧ Wu q u = 2 * s * m := by
   have hs2 : s ^ 2 = 1 := by rcases hs with rfl | rfl <;> norm_num
@@ -166,7 +166,7 @@ theorem P1_crit_values {q m s u : ℂ} (hm : m ^ 2 = q) (hs : s = 1 ∨ s = -1) 
 
 /-- The `ℙ¹ × ℙ¹` mirror at `q₁ = q₂ = q` in log coordinates: `W(u, v) = W(u) + W(v)`.
 
-v3: l. 1586–1589 -/
+v3: l. 1720–1723 -/
 noncomputable def W2 (q : ℂ) (p : ℂ × ℂ) : ℂ := Wu q p.1 + Wu q p.2
 
 /-- The (Fréchet) derivative of the `ℙ¹ × ℙ¹` mirror: `dW = ∂ᵤW du + ∂ᵥW dv`. -/
@@ -181,7 +181,7 @@ theorem hasFDerivAt_W2 (q : ℂ) (p : ℂ × ℂ) :
 
 /-- **`ℙ¹ × ℙ¹` critical points**: `dW = 0` at `(eᵘ, eᵛ) = (s₁m, s₂m)`.
 
-v3: l. 1586–1589 -/
+v3: l. 1720–1723 -/
 theorem P1xP1_crit {q m s₁ s₂ u v : ℂ} (hm : m ^ 2 = q) (h₁ : s₁ = 1 ∨ s₁ = -1)
     (h₂ : s₂ = 1 ∨ s₂ = -1) (hu : exp u = s₁ * m) (hv : exp v = s₂ * m) :
     fderiv ℂ (W2 q) (u, v) = 0 := by
@@ -192,7 +192,7 @@ theorem P1xP1_crit {q m s₁ s₂ u v : ℂ} (hm : m ^ 2 = q) (h₁ : s₁ = 1 �
 /-- The log-Hessian of `W(u, v)`, as the matrix of iterated partial derivatives
 `∂ᵢ∂ⱼW` (each taken along a coordinate line).
 
-v3: eq:app-hess, l. 6005 -/
+v3: eq:app-hess, l. 6445 -/
 noncomputable def logHess (q u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![deriv (fun u' ↦ deriv (fun u'' ↦ W2 q (u'', v)) u') u,
      deriv (fun v' ↦ deriv (fun u'' ↦ W2 q (u'', v')) u) v;
@@ -214,7 +214,7 @@ theorem logHess_eq (q u v : ℂ) : logHess q u v = !![Wu q u, 0; 0, Wu q v] := b
 critical value is `2m(s₁ + s₂)`, the log-Hessian is `diag(2s₁m, 2s₂m)` and its determinant is
 `4s₁s₂m²`.
 
-v3: l. 1586–1589; eq:app-hess, l. 6005 -/
+v3: l. 1720–1723; eq:app-hess, l. 6445 -/
 theorem P1xP1_crit_data {q m s₁ s₂ u v : ℂ} (hm : m ^ 2 = q) (h₁ : s₁ = 1 ∨ s₁ = -1)
     (h₂ : s₂ = 1 ∨ s₂ = -1) (hu : exp u = s₁ * m) (hv : exp v = s₂ * m) :
     fderiv ℂ (W2 q) (u, v) = 0 ∧ W2 q (u, v) = 2 * m * (s₁ + s₂) ∧
@@ -229,7 +229,7 @@ theorem P1xP1_crit_data {q m s₁ s₂ u v : ℂ} (hm : m ^ 2 = q) (h₁ : s₁ 
 
 /-- In the coordinate `x`: `W′(x) = 1 − q/x²` for `x ≠ 0`, so `W′(±m) = 0` when `m² = q ≠ 0`.
 
-v3: l. 1274–1277 -/
+v3: l. 1408–1411 -/
 theorem P1_deriv_x {q m s : ℂ} (hm : m ^ 2 = q) (hq : q ≠ 0) (hs : s = 1 ∨ s = -1) :
     HasDerivAt (fun x ↦ x + q / x) (1 - q / (s * m) ^ 2) (s * m) ∧
       deriv (fun x ↦ x + q / x) (s * m) = 0 := by
@@ -252,7 +252,7 @@ preserves `W`", only; eq:locking is derived from eq:prodZ in
 v3-note: Only the clause "`τ` preserves `W`" of `lem:swap`; eq:locking is
 `ProdResonance.ProdPhaseData.locking` (from eq:prodZ); `Z_t(δ) ≡ 0` on `K₀` is not formalised.
 
-v3: lem:swap, l. 1783 -/
+v3: lem:swap, l. 1917 -/
 theorem P1xP1_swap (q x y : ℂ) : (x + q / x) + (y + q / y) = (y + q / y) + (x + q / x) :=
   add_comm _ _
 
@@ -262,7 +262,7 @@ theorem P1xP1_swap (q x y : ℂ) : (x + q / x) + (y + q / y) = (y + q / y) + (x 
 `−Im(u e^{−iθ})/π` of `𝒪 ↔ u₊ = 2m` and `𝒪(1) ↔ u₋ = −2m` differ by
 `s = 4m|sin θ|/π > 0`.
 
-v3: eq:sdef, l. 1298; eq:gap, l. 1314 -/
+v3: eq:sdef, l. 1432; eq:gap, l. 1448 -/
 theorem phase_slope_gap (m θ : ℝ) (hm : 0 < m) (hθ : Real.sin θ < 0) :
     let slope : ℂ → ℝ := fun lam ↦ -(lam * exp (-(θ * I))).im / Real.pi
     slope (-2 * m) - slope (2 * m) = 4 * m * |Real.sin θ| / Real.pi ∧
@@ -286,7 +286,7 @@ theorem phase_slope_gap (m θ : ℝ) (hm : 0 < m) (hθ : Real.sin θ < 0) :
 /-- `Im((2imε − mε²/2)e^{−iθ}) = 2mε cos θ + (mε²/2) sin θ` and
 `Re((2imε − mε²/2)e^{−iθ}) = 2mε sin θ − (mε²/2) cos θ`.
 
-v3: l. 6214–6224 -/
+v3: l. 6654–6664 -/
 theorem clock_parts (m ε θ : ℝ) :
     let z : ℂ := (2 * I * m * ε - m * ε ^ 2 / 2) * exp (-(θ * I))
     z.im = 2 * m * ε * Real.cos θ + m * ε ^ 2 / 2 * Real.sin θ ∧
@@ -304,7 +304,7 @@ theorem clock_parts (m ε θ : ℝ) :
 
 v3-note: Leading order in `ε` (`ε > 0`); the `O(ε²)` term is not handled.
 
-v3: l. 2152–2154 -/
+v3: l. 2286–2288 -/
 theorem clock_ratio (m ε θ : ℝ) (hm : 0 < m) (hθ : Real.sin θ ≠ 0) :
     (2 * m * ε * |Real.cos θ| / Real.pi) / (4 * m * |Real.sin θ| / Real.pi) =
       ε / 2 * |Real.cot θ| := by

@@ -5,7 +5,7 @@ import K3Atoms.Sectoriality
 /-!
 # The Sectoriality Lemma in the glued-heart model
 
-Supports Lemma `lem:sectoriality` of arXiv:2608.12191 (v3: lem:sectoriality, l. 1095): if the
+Supports Lemma `lem:sectoriality` of arXiv:2608.12191 (v3: lem:sectoriality, l. 1229): if the
 phase windows `W_i` of the factors, measured in the glued heart `𝒜`, are separated in the order of
 the decomposition, then every `σ`-semistable object of `𝒜` lies in a single factor heart `𝒜_i`.
 The model is `Gluing.GluedHeart` with exact projections `Gluing.GluedHeart.ExactProj`, plus the
@@ -28,10 +28,10 @@ structure `SectData` whose fields are the inputs of the paper's proof.
 * `sectorial_of_heart`, `splitSectorial_of_heart`: transfer of the conclusions to the abstract
   `Sectoriality.Model` (Def. `def:sectorial`), given the dictionary that every (semi)stable object
   of `𝒟` is a shift of a (semi)stable object of the heart and that `𝒜_i ⊂ 𝒟_i`;
-* Lemma `lem:orth` (v3: lem:orth, l. 1154), from `Ext¹`-vanishing alone: the `σ`-semistable
+* Lemma `lem:orth` (v3: lem:orth, l. 1288), from `Ext¹`-vanishing alone: the `σ`-semistable
   objects are the direct sums of `σ_i`-semistable objects of equal phase (`orth_semistable_iff`),
   so `𝒜` is split sectorial (`orth_heartSplitSectorial`). With the dictionary `Gluing.EntryGlue`
-  this gives the split sectoriality of Thm `thm:entry`(1) along a path (v3: thm:entry, l. 3192;
+  this gives the split sectoriality of Thm `thm:entry`(1) along a path (v3: thm:entry, l. 3326;
   `entry_splitSectorial_eventually`);
 * consistency: `toySect p` (two factors, semisimple, phases `p₀`, `p₁`) satisfies every field; for
   `p₀ < p₁` the hypothesis holds (`toySect_separated`), and for `p₀ = p₁` the conclusion fails
@@ -46,7 +46,7 @@ The inputs recorded in `SectData`:
   chosen heart (the lemma holds for every choice of `ψ` for which its hypothesis holds);
 * `gr_i` maps `𝒜` to `𝒜_i` (`gr_mem`);
 * the decomposition filtration: if `gr_i E = 0` for `i > j`, then `0 → gr_j E → E → Q → 0` in `𝒜`
-  with `gr_i Q = gr_i E` for `i < j` and `gr_i Q = 0` for `i ≥ j` (`filt`) (v3: l. 1088–1093);
+  with `gr_i Q = gr_i E` for `i < j` and `gr_i Q = 0` for `i ≥ j` (`filt`) (v3: l. 1222–1227);
 * the sub of a short exact sequence is a subobject (`ext_sub`);
 * the see-saw `φ(Y) ≤ φ(E) ⇒ φ(E) ≤ φ(X)` for `0 → Y → E → X → 0` (`seesaw`; `Z` additive);
 * `Z = ∑ Z_i ∘ gr_i`, so `φ(X)` is at most the largest phase of a nonzero graded piece
@@ -83,18 +83,18 @@ def SemistableI (M : GluedHeart.{u} ι) (i : ι) (E : M.Obj) : Prop :=
 
 /-- The window `W_i`: the phases of `σ_i`-semistable objects of `𝒜_i`.
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 def window (M : GluedHeart.{u} ι) (i : ι) : Set ℝ := {x | ∃ E, SemistableI M i E ∧ M.phase E = x}
 
 /-- The windows are separated in the order of the decomposition (pointwise form).
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 def Separated (M : GluedHeart.{u} ι) : Prop :=
   ∀ i j, i < j → ∀ x ∈ window M i, ∀ y ∈ window M j, x < y
 
 /-- The inputs of the proof of Lemma `lem:sectoriality` (see the module docstring).
 
-v3: lem:sectoriality, l. 1095; l. 1088–1093 -/
+v3: lem:sectoriality, l. 1229; l. 1222–1227 -/
 structure SectData (M : GluedHeart.{u} ι) (P : M.ExactProj) where
   /-- The glued heart is `𝒫(ψ, ψ + 1]`. -/
   ψ : ℝ
@@ -119,7 +119,7 @@ variable {M : GluedHeart.{u} ι} {P : M.ExactProj}
 Lean `sSup ∅ = sInf ∅ = 0`, whereas the paper's sup/inf over `∅` are `∓∞`, so an unconditional
 hypothesis could fail where the paper's holds (a window is empty only when `𝒜_i = 0`).
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 theorem separated_of_sup_lt_inf (D : SectData M P)
     (h : ∀ i j, i < j → (window M i).Nonempty → (window M j).Nonempty →
       sSup (window M i) < sInf (window M j)) : Separated M := by
@@ -137,7 +137,7 @@ theorem gr_zero (i j : ι) (hij : i ≠ j) : P.gr i M.zero = M.zero :=
 /-- **Lemma `lem:sectoriality`, core.** With separated windows, every `σ`-semistable object of the
 glued heart lies in a single factor heart.
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 theorem semistable_mem_factor [Fintype ι] [Nonempty ι] (D : SectData M P) (hsep : Separated M)
     {E : M.Obj} (hE : SemistableA M E) : ∃ i, M.mem E i := by
   classical
@@ -198,7 +198,7 @@ theorem semistableA_of_stableA {E : M.Obj} (hE : M.StableA E) : SemistableA M E 
 /-- **Lemma `lem:sectoriality`: stable objects.** Every `σ`-stable object lies in a single factor
 heart and is `σ_i`-stable there.
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 theorem stable_stableI [Fintype ι] [Nonempty ι] (D : SectData M P) (hsep : Separated M)
     {E : M.Obj} (hE : M.StableA E) : ∃ i, M.StableI i E := by
   obtain ⟨i, hi⟩ := semistable_mem_factor D hsep (semistableA_of_stableA hE)
@@ -208,7 +208,7 @@ theorem stable_stableI [Fintype ι] [Nonempty ι] (D : SectData M P) (hsep : Sep
 `σ_i`-semistable in a single factor heart (so its Jordan–Hölder factors are `σ_i`-stable of one
 `i` and equal phase).
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 theorem semistable_semistableI [Fintype ι] [Nonempty ι] (D : SectData M P) (hsep : Separated M)
     {E : M.Obj} (hE : SemistableA M E) : ∃ i, SemistableI M i E := by
   obtain ⟨i, hi⟩ := semistable_mem_factor D hsep hE
@@ -217,14 +217,14 @@ theorem semistable_semistableI [Fintype ι] [Nonempty ι] (D : SectData M P) (hs
 /-- Split sectoriality at the level of the heart: every semistable object is a direct sum, over
 the factors, of semistable objects of its phase lying in the factor hearts.
 
-v3: def:sectorial, l. 1050 -/
+v3: def:sectorial, l. 1184 -/
 def HeartSplitSectorial (M : GluedHeart.{u} ι) : Prop :=
   ∀ E, SemistableA M E → ∃ F : ι → M.Obj, E = M.dsum F ∧
     ∀ i, F i = M.zero ∨ (SemistableA M (F i) ∧ M.phase (F i) = M.phase E ∧ M.mem (F i) i)
 
 /-- **Lemma `lem:sectoriality`: `σ` is split sectorial** (with a single summand).
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 theorem heartSplitSectorial [Fintype ι] [Nonempty ι] (D : SectData M P) (hsep : Separated M) :
     HeartSplitSectorial M := by
   intro E hE
@@ -237,13 +237,13 @@ theorem heartSplitSectorial [Fintype ι] [Nonempty ι] (D : SectData M P) (hsep 
 /-- A binding object: `σ`-stable with class not supported on a single factor; the components of
 the class in `⊕ K₀(𝒟_i)` are the classes of the graded pieces.
 
-v3: l. 1071–1077 -/
+v3: l. 1205–1211 -/
 def Binding (P : M.ExactProj) {V : Type*} [Zero V] (cls : M.Obj → V) (E : M.Obj) : Prop :=
   M.StableA E ∧ ∀ i, ∃ j, j ≠ i ∧ cls (P.gr j E) ≠ 0
 
 /-- **Lemma `lem:sectoriality`: no binding objects.**
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 theorem no_binding [Fintype ι] [Nonempty ι] (D : SectData M P) (hsep : Separated M)
     {V : Type*} [Zero V] (cls : M.Obj → V) (hcls : cls M.zero = 0) (E : M.Obj) :
     ¬ Binding P cls E := by
@@ -259,7 +259,7 @@ No `ExactProj` or `SectData` here: only the hypothesis `M.OrthHyp` of Lemma `lem
 /-- Under the hypothesis of Lemma `lem:orth`, an object of `𝒜_i` is `σ`-semistable iff it is
 `σ_i`-semistable.
 
-v3: lem:orth, l. 1154 -/
+v3: lem:orth, l. 1288 -/
 theorem orth_semistableA_iff_semistableI (hyp : M.OrthHyp) {i : ι} {E : M.Obj}
     (hE : M.mem E i) : SemistableA M E ↔ SemistableI M i E :=
   ⟨fun h ↦ ⟨hE, h.2.1, fun S hS hsub h0 ↦ h.2.2 S (InHeart.base hS) hsub h0⟩,
@@ -269,7 +269,7 @@ theorem orth_semistableA_iff_semistableI (hyp : M.OrthHyp) {i : ι} {E : M.Obj}
 /-- **Lemma `lem:orth`: `σ` is split sectorial.** Every `σ`-semistable object is a direct sum of
 `σ`-semistable objects of its phase lying in the factor hearts.
 
-v3: lem:orth, l. 1154 -/
+v3: lem:orth, l. 1288 -/
 theorem orth_heartSplitSectorial (hyp : M.OrthHyp) : HeartSplitSectorial M := by
   rintro E ⟨hH, hne, hss⟩
   obtain ⟨F, hF, rfl⟩ := M.orth_decomp hyp hH
@@ -286,7 +286,7 @@ theorem orth_heartSplitSectorial (hyp : M.OrthHyp) : HeartSplitSectorial M := by
 /-- **Lemma `lem:orth`, semistable objects:** the `σ`-semistable objects are exactly the nonzero
 direct sums of `σ_i`-semistable objects of equal phase.
 
-v3: lem:orth, l. 1154 -/
+v3: lem:orth, l. 1288 -/
 theorem orth_semistable_iff [Fintype ι] [Nonempty ι] (hyp : M.OrthHyp) {E : M.Obj} :
     SemistableA M E ↔ E ≠ M.zero ∧ ∃ F : ι → M.Obj, E = M.dsum F ∧
       ∀ i, F i = M.zero ∨ (SemistableI M i (F i) ∧ M.phase (F i) = M.phase E) := by
@@ -312,7 +312,7 @@ data `V t` are related by the dictionary `EntryGlue`, and the paths satisfy the 
 `entry_orth_eventually`, then for all large `t` every object of the heart of `σ_t` is a direct sum
 of objects of the factor hearts and `σ_t` is split sectorial.
 
-v3: thm:entry, l. 3192 -/
+v3: thm:entry, l. 3326 -/
 theorem entry_splitSectorial_eventually {n : ℕ}
     (V : ℝ → EntryEnv.{u} n) (M : ℝ → GluedHeart.{v} ι) (G : ∀ t, EntryGlue (V t) (M t))
     (p : ℕ) (hp : ∀ t, (V t).p = p) (dmin : Fin n → Fin n → ℤ) (hd : ∀ t, (V t).dmin = dmin)
@@ -361,7 +361,7 @@ theorem splitSectorial_of_heart (N : Sectoriality.Model ι) (emb : M.Obj → N.O
 /-- **Lemma `lem:sectoriality` in the language of Def. `def:sectorial`:** under the dictionary,
 `σ` is sectorial and split sectorial.
 
-v3: lem:sectoriality, l. 1095 -/
+v3: lem:sectoriality, l. 1229 -/
 theorem sectoriality_lemma [Fintype ι] [Nonempty ι] (D : SectData M P) (hsep : Separated M)
     (N : Sectoriality.Model ι) (emb : M.Obj → N.Obj)
     (hst : ∀ E, N.stable E → ∃ X k, M.StableA X ∧ E = N.shift (emb X) k)
@@ -483,7 +483,7 @@ theorem med_add_phase (p : Fin 2 → ℝ) {F : Fin 2 → Fin 2 → ℕ} {c : ℝ
 
 /-- The toy glued heart with phases `p`.
 
-v3: beyond (cf. lem:sectoriality, l. 1095) -/
+v3: beyond (cf. lem:sectoriality, l. 1229) -/
 noncomputable abbrev toySect (p : Fin 2 → ℝ) : GluedHeart.{0} (Fin 2) where
   Obj := Fin 2 → ℕ
   zero := 0
@@ -603,7 +603,7 @@ theorem toy_phase_gr (p : Fin 2 → ℝ) {X : Fin 2 → ℕ} {i : Fin 2} (h : X 
 
 /-- All inputs of the Sectoriality Lemma hold in the toy model (phases in `(0, 1]`).
 
-v3: beyond (cf. lem:sectoriality, l. 1095) -/
+v3: beyond (cf. lem:sectoriality, l. 1229) -/
 noncomputable def toySectData (p : Fin 2 → ℝ) (hp : ∀ i, 0 < p i ∧ p i ≤ 1) :
     SectData (toySect p) (toySectProj p) where
   ψ := 0
@@ -667,7 +667,7 @@ noncomputable def toySectData (p : Fin 2 → ℝ) (hp : ∀ i, 0 < p i ∧ p i �
 
 /-- For `p₀ < p₁` the windows `W₀ = {p₀}`, `W₁ = {p₁}` are separated.
 
-v3: beyond (cf. lem:sectoriality, l. 1095) -/
+v3: beyond (cf. lem:sectoriality, l. 1229) -/
 theorem toySect_separated (p : Fin 2 → ℝ) (h : p 0 < p 1) : Separated (toySect p) := by
   rintro i j hij _ ⟨E, hE, rfl⟩ _ ⟨F, hF, rfl⟩
   rw [toySect_phase_single p hE.1 hE.2.1, toySect_phase_single p hF.1 hF.2.1]
@@ -675,7 +675,7 @@ theorem toySect_separated (p : Fin 2 → ℝ) (h : p 0 < p 1) : Separated (toySe
 
 /-- The Sectoriality Lemma applies to the toy model with `p₀ < p₁`.
 
-v3: beyond (cf. lem:sectoriality, l. 1095) -/
+v3: beyond (cf. lem:sectoriality, l. 1229) -/
 theorem toySect_sectorial (p : Fin 2 → ℝ) (hp : ∀ i, 0 < p i ∧ p i ≤ 1) (h : p 0 < p 1)
     (E : (toySect p).Obj) (hE : SemistableA (toySect p) E) : ∃ i, (toySect p).mem E i :=
   semistable_mem_factor (toySectData p hp) (toySect_separated p h) hE
@@ -683,7 +683,7 @@ theorem toySect_sectorial (p : Fin 2 → ℝ) (hp : ∀ i, 0 < p i ∧ p i ≤ 1
 /-- **The separation hypothesis cannot be dropped:** for `p₀ = p₁` the object `S₀ ⊕ S₁` is
 semistable and lies in no factor heart (the remark after Def. `def:sectorial`).
 
-v3: beyond (cf. l. 1060–1064) -/
+v3: beyond (cf. l. 1194–1198) -/
 theorem toySect_not_sectorial (p : Fin 2 → ℝ) (h : p 0 = p 1) :
     SemistableA (toySect p) (fun _ ↦ 1) ∧ ∀ i, ¬ (toySect p).mem (fun _ ↦ 1) i := by
   have hph : ∀ X : Fin 2 → ℕ, X ≠ 0 → med p X = p 0 := by

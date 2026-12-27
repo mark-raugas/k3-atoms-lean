@@ -3,12 +3,12 @@ import Mathlib
 /-!
 # The middle splitting of App. A.6: the `ε³` coefficient
 
-Supports, in arXiv:2608.12191 (v3), App. `app:eps` (v3: app:eps, l. 6200): with `q₁ = q e^{iε}`,
+Supports, in arXiv:2608.12191 (v3), App. `app:eps` (v3: app:eps, l. 6640): with `q₁ = q e^{iε}`,
 the middle splitting is
 ```
   Δu_B = 4m (e^{iε/2} − 1) = 2imε − ½ mε² − (i/12) mε³ + O(ε⁴)
 ```
-The main-text eq. `splitting` (v3: eq:splitting, l. 2038) stops at
+The main-text eq. `splitting` (v3: eq:splitting, l. 2172) stops at
 `O(ε³)` and nothing downstream uses the cubic term.
 
 ## Main definitions
@@ -38,24 +38,24 @@ namespace K3Atoms.SplittingTaylor
 v3-note: The definition; its derivation from `u = 2m(s₁e^{iε/2} + s₂)` with the matching of
 `O(0,1)`, `O(1,0)` is not checked (only the Taylor part is).
 
-v3: eq:splitting, l. 2038 -/
+v3: eq:splitting, l. 2172 -/
 noncomputable def splitting (m : ℂ) (ε : ℝ) : ℂ := 4 * m * (exp (I * ε / 2) - 1)
 
 /-- The cubic Taylor polynomial `2imε − mε²/2 − (i/12) mε³`.
 
-v3: l. 6205–6210 -/
+v3: l. 6645–6650 -/
 noncomputable def taylor3 (m : ℂ) (ε : ℝ) : ℂ :=
   2 * I * m * ε - m * (ε : ℂ) ^ 2 / 2 - I * m * (ε : ℂ) ^ 3 / 12
 
 /-- The variant cubic polynomial with `i/24` in place of `i/12` (for comparison).
 
-v3: beyond (cf. l. 6205–6210) -/
+v3: beyond (cf. l. 6645–6650) -/
 noncomputable def taylor3v2 (m : ℂ) (ε : ℝ) : ℂ :=
   2 * I * m * ε - m * (ε : ℂ) ^ 2 / 2 - I * m * (ε : ℂ) ^ 3 / 24
 
 /-- The Taylor polynomial of `exp` through degree 3, at `x = iε/2`, times `4m`, minus `4m`.
 
-v3: l. 6211–6213 -/
+v3: l. 6651–6653 -/
 theorem splitting_taylor_poly (m : ℂ) (ε : ℝ) :
     4 * m * ((∑ k ∈ Finset.range 4, (I * ε / 2) ^ k / k.factorial) - 1) = taylor3 m ε := by
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial, taylor3]
@@ -66,7 +66,7 @@ theorem splitting_taylor_poly (m : ℂ) (ε : ℝ) :
 
 /-- Explicit remainder: `|4m(e^{iε/2} − 1) − taylor3| ≤ (5/384) |m| ε⁴` for `|ε| ≤ 2`.
 
-v3: l. 6211–6213 -/
+v3: l. 6651–6653 -/
 theorem splitting_bound (m : ℂ) (ε : ℝ) (hε : |ε| ≤ 2) :
     ‖splitting m ε - taylor3 m ε‖ ≤ 5 / 384 * ‖m‖ * |ε| ^ 4 := by
   have hx : ‖I * (ε : ℂ) / 2‖ = |ε| / 2 := by
@@ -88,7 +88,7 @@ theorem splitting_bound (m : ℂ) (ε : ℝ) (hε : |ε| ≤ 2) :
 
 /-- The remainder after the cubic Taylor polynomial is `O(ε⁴)`.
 
-v3: l. 6205–6210; eq:splitting, l. 2038 -/
+v3: l. 6645–6650; eq:splitting, l. 2172 -/
 theorem splitting_isBigO (m : ℂ) :
     (fun ε : ℝ ↦ splitting m ε - taylor3 m ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 4) := by
   refine IsBigO.of_bound (5 / 384 * ‖m‖) ?_
@@ -120,7 +120,7 @@ theorem eq_zero_of_isBigO_pow_succ (c : ℂ) (n : ℕ)
 
 /-- With the coefficient `i/24` the remainder is `O(ε⁴)` only when `m = 0`.
 
-v3: beyond (cf. l. 6205–6210) -/
+v3: beyond (cf. l. 6645–6650) -/
 theorem splitting_wrong_cubic (m : ℂ)
     (h : (fun ε : ℝ ↦ splitting m ε - taylor3v2 m ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 4)) :
     m = 0 := by

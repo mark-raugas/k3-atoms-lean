@@ -5,7 +5,7 @@ import K3Atoms.Mathlib.EllipticLegendre
 /-!
 # The Legendre relation for the periods of `y² = Q` (eq. `eq:app-symp`)
 
-Supports, in arXiv:2608.12191 (v3), App. `app:det`, "The symplectic constant" (v3: l. 6402–6449):
+Supports, in arXiv:2608.12191 (v3), App. `app:det`, "The symplectic constant" (v3: l. 6844–6891):
 
   `dZ(γ₁) ∧ dZ(γ₂) = ¼(B₁A₂ − A₁B₂) da ∧ db = ±2πi da ∧ db`   (eq. `eq:app-symp`),
 
@@ -343,7 +343,7 @@ theorem integral_B_x (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) :
 `b₁ = ∫_{e₁}^{e₂} x dx/√Q`, `a₂ = ∫_{e₂}^{e₃} dx/√(−Q)`, `b₂ = ∫_{e₂}^{e₃} x dx/√(−Q)`:
 `a₁b₂ − b₁a₂ = 2π`.
 
-v3: beyond (cf. eq:app-symp, l. 6407; l. 6441–6444) -/
+v3: beyond (cf. eq:app-symp, l. 6849; l. 6883–6886) -/
 theorem legendre_real_periods (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) :
     (∫ x in e₁..e₂, 1 / √(Qr e₁ e₂ e₃ x)) * (∫ x in e₂..e₃, x / √(-Qr e₁ e₂ e₃ x))
       - (∫ x in e₁..e₂, x / √(Qr e₁ e₂ e₃ x)) * (∫ x in e₂..e₃, 1 / √(-Qr e₁ e₂ e₃ x))
@@ -374,7 +374,7 @@ for `Q(z) = (z − e₁)(z − e₂)(z − e₃)` with `e₁ < e₂ < e₃` and 
 
 v3-note: Real three-root locus, explicit cycles (complex roots: `LegendreComplex.legendre_periods_complex`).
 
-v3: eq:app-symp, l. 6407; l. 6431–6433 -/
+v3: eq:app-symp, l. 6849; l. 6873–6875 -/
 theorem legendre_periods {Q : Polynomial ℂ} (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     perB (cycleA h₁₂ h₂₃ hQ).branch (cycleA h₁₂ h₂₃ hQ).circle
@@ -410,7 +410,7 @@ v3-note: Partial-derivative form (the total-differential form is `app_symp_total
 locus (complex roots: `LegendreComplex.app_symp_complex`); `a, b` are base-point labels
 (translation invariant, no hypothesis `Q = x³ + ax + b`).
 
-v3: eq:app-symp, l. 6407 -/
+v3: eq:app-symp, l. 6849 -/
 theorem app_symp {Q : Polynomial ℂ} (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (a b : ℂ) :
     let YA := (cycleA h₁₂ h₂₃ hQ).branch
@@ -448,7 +448,7 @@ v3-note: Real three-root locus (`Δ < 0`), explicit cycles, at the base point; `
 base-point labels (translation invariant, no hypothesis `Q = x³ + ax + b`). Complex `(a, b)` with
 `Δ ≠ 0`: `LegendreComplex.app_symp_complex`, `app_symp_cubic`.
 
-v3: eq:app-symp, l. 6407; l. 6404–6406 -/
+v3: eq:app-symp, l. 6849; l. 6846–6848 -/
 theorem app_symp_total {Q : Polynomial ℂ} (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (a b : ℂ) :
     let YA := (cycleA h₁₂ h₂₃ hQ).branch

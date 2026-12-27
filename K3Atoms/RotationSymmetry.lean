@@ -3,8 +3,8 @@ import Mathlib
 /-!
 # Rotation symmetry of the quantum central charge of a cubic
 
-Formalizes Lemma `lem:z3-symmetry` (v3: lem:z3-symmetry, l. 2399) of arXiv:2608.12191 at the
-level of its proof (v3: l. 2415–2434): a degree (grading) argument on the fundamental solution
+Formalizes Lemma `lem:z3-symmetry` (v3: lem:z3-symmetry, l. 2533) of arXiv:2608.12191 at the
+level of its proof (v3: l. 2549–2568): a degree (grading) argument on the fundamental solution
 `Φ_z = S(z) z^{−μ} z^{ρ}` of the quantum connection at `τ = 0`.
 
 ## Main definitions
@@ -63,7 +63,7 @@ open scoped Real
 matrix of `h∪`, the coefficients `T_m` of the Givental operator `S(z) = ∑ z^{−m} T_m` subject to
 the index-`r` selection rule, and integration as a top-degree linear form.
 
-v3: lem:z3-symmetry, l. 2399; l. 2416–2421 -/
+v3: lem:z3-symmetry, l. 2533; l. 2550–2555 -/
 structure GradedData (B : Type*) [Fintype B] [DecidableEq B] where
   /-- complex dimension of `Y` -/
   n : ℕ
@@ -89,50 +89,50 @@ namespace GradedData
 
 /-- `log ζ = 2πi/r` (the branch of the lemma).
 
-v3: l. 2401–2402 -/
+v3: l. 2535–2536 -/
 noncomputable def rot : ℂ := 2 * π * I / D.r
 
 /-- `ζ^{n/2} = exp(πin/r)` on the branch `log ζ = 2πi/r`.
 
-v3: l. 2406 -/
+v3: l. 2540 -/
 noncomputable def zetaHalfN : ℂ := cexp (π * I * D.n / D.r)
 
 /-- `ι`, multiplication by `e^{πip/r}` on `H^p`.
 
-v3: l. 2402–2403 -/
+v3: l. 2536–2537 -/
 noncomputable def iota : Matrix B B ℂ := diagonal fun b ↦ cexp (π * I * D.deg b / D.r)
 
 /-- `ι⁻¹`, multiplication by `e^{−πip/r}` on `H^p`.
 
-v3: l. 2402–2403 -/
+v3: l. 2536–2537 -/
 noncomputable def iotaInv : Matrix B B ℂ := diagonal fun b ↦ cexp (-(π * I * D.deg b / D.r))
 
 /-- `z^{−μ}`, `μ = (p − n)/2` on `H^p`, at `z = exp L`.
 
-v3: l. 2416–2418 -/
+v3: l. 2550–2552 -/
 noncomputable def zmu (L : ℂ) : Matrix B B ℂ :=
   diagonal fun b ↦ cexp (-(((D.deg b : ℂ) - D.n) / 2) * L)
 
 /-- `z^ρ = exp(L ρ)`, `ρ = r h ∪`, at `z = exp L`.
 
-v3: l. 2416–2418 -/
+v3: l. 2550–2552 -/
 noncomputable def zrho (L : ℂ) : Matrix B B ℂ := NormedSpace.exp (L • ((D.r : ℂ) • D.hcup))
 
 /-- The Givental operator `S(z) = ∑_m z^{−m} T_m` at `z = exp L` (entrywise `tsum`).
 
-v3: l. 2416–2417 -/
+v3: l. 2550–2551 -/
 noncomputable def S (L : ℂ) : Matrix B B ℂ :=
   Matrix.of fun b' b ↦ ∑' m : ℕ, cexp (-((m : ℂ) * L)) * D.T m b' b
 
 /-- The fundamental solution `Φ_z = S(z) z^{−μ} z^ρ` at `z = exp L`.
 
-v3: l. 2368–2370; l. 2416 -/
+v3: l. 2502–2504; l. 2550 -/
 noncomputable def Phi (L : ℂ) : Matrix B B ℂ := D.S L * D.zmu L * D.zrho L
 
 /-- The quantum central charge `Z_z(α) = (2πz)^{n/2} ∫_Y Φ_z(α)` at `z = exp L`, with
 `(2πz)^{n/2} = exp((n/2)(log 2π + L))`.
 
-v3: l. 2365–2370 -/
+v3: l. 2499–2504 -/
 noncomputable def Z (L : ℂ) (α : B → ℂ) : ℂ :=
   cexp ((D.n : ℂ) / 2 * (Real.log (2 * π) + L)) * (D.integ ⬝ᵥ (D.Phi L *ᵥ α))
 
@@ -140,7 +140,7 @@ theorem r_cast_ne_zero : (D.r : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr D.r_ne_zero
 
 /-- `ι ι⁻¹ = 1`.
 
-v3: beyond (cf. lem:z3-symmetry, l. 2399) -/
+v3: beyond (cf. lem:z3-symmetry, l. 2533) -/
 theorem iota_mul_iotaInv : D.iota * D.iotaInv = 1 := by
   rw [iota, iotaInv, diagonal_mul_diagonal, ← diagonal_one]
   congr 1
@@ -149,7 +149,7 @@ theorem iota_mul_iotaInv : D.iota * D.iotaInv = 1 := by
 
 /-- **`S(ζz) = ι⁻¹ S(z) ι`**, from the selection rule.
 
-v3: l. 2419–2421 -/
+v3: l. 2553–2555 -/
 theorem S_rotate (L : ℂ) : D.S (L + D.rot) = D.iotaInv * D.S L * D.iota := by
   ext b' b
   simp only [iotaInv, iota, diagonal_mul, mul_diagonal, S, of_apply]
@@ -173,7 +173,7 @@ theorem S_rotate (L : ℂ) : D.S (L + D.rot) = D.iotaInv * D.S L * D.iota := by
 
 /-- **`(ζz)^{−μ} = ζ^{n/2} ι⁻¹ z^{−μ}`**.
 
-v3: l. 2422 -/
+v3: l. 2556 -/
 theorem zmu_rotate (L : ℂ) : D.zmu (L + D.rot) = D.zetaHalfN • (D.iotaInv * D.zmu L) := by
   rw [zmu, zmu, iotaInv, diagonal_mul_diagonal, ← diagonal_smul]
   congr 1
@@ -186,7 +186,7 @@ theorem zmu_rotate (L : ℂ) : D.zmu (L + D.rot) = D.zetaHalfN • (D.iotaInv * 
 
 /-- **`(ζz)^ρ = z^ρ e^{2πih}`**.
 
-v3: l. 2423 -/
+v3: l. 2557 -/
 theorem zrho_rotate (L : ℂ) :
     D.zrho (L + D.rot) = D.zrho L * NormedSpace.exp ((2 * π * I) • D.hcup) := by
   have hr := D.r_cast_ne_zero
@@ -198,7 +198,7 @@ theorem zrho_rotate (L : ℂ) :
 
 /-- **The first identity, as operators**: `Φ_{ζz} = ζ^{n/2} ι⁻¹ Φ_z e^{2πih}`.
 
-v3: lem:z3-symmetry, l. 2399; l. 2406–2407; l. 2421–2424 -/
+v3: lem:z3-symmetry, l. 2533; l. 2540–2541; l. 2555–2558 -/
 theorem Phi_rotate (L : ℂ) :
     D.Phi (L + D.rot) =
       D.zetaHalfN • (D.iotaInv * D.Phi L * NormedSpace.exp ((2 * π * I) • D.hcup)) := by
@@ -212,7 +212,7 @@ theorem Phi_rotate (L : ℂ) :
 v3-note: The grading of the small quantum product at `τ = 0` enters as the selection rule
 `T_sel` of `GradedData` (a hypothesis); `S(z)` is the formal `tsum`, convergence is not used.
 
-v3: lem:z3-symmetry, l. 2399; l. 2403–2407 -/
+v3: lem:z3-symmetry, l. 2533; l. 2537–2541 -/
 theorem Phi_rotate_apply (L : ℂ) (α : B → ℂ) :
     D.Phi (L + D.rot) *ᵥ α =
       D.zetaHalfN • (D.iotaInv *ᵥ (D.Phi L *ᵥ (NormedSpace.exp ((2 * π * I) • D.hcup) *ᵥ α))) := by
@@ -220,7 +220,7 @@ theorem Phi_rotate_apply (L : ℂ) (α : B → ℂ) :
 
 /-- `∫_Y ι⁻¹ x = ζ^{−n} ∫_Y x`.
 
-v3: l. 2425–2426 -/
+v3: l. 2559–2560 -/
 theorem integ_iotaInv (x : B → ℂ) :
     D.integ ⬝ᵥ (D.iotaInv *ᵥ x) = cexp (-(2 * π * I * D.n / D.r)) * (D.integ ⬝ᵥ x) := by
   simp only [iotaInv, mulVec_diagonal, dotProduct, Finset.mul_sum]
@@ -237,7 +237,7 @@ theorem integ_iotaInv (x : B → ℂ) :
 v3-note: The grading of the small quantum product at `τ = 0` enters as the selection rule
 `T_sel` of `GradedData` (a hypothesis); `S(z)` is the formal `tsum`, convergence is not used.
 
-v3: lem:z3-symmetry, l. 2399; l. 2409; l. 2424–2426 -/
+v3: lem:z3-symmetry, l. 2533; l. 2543; l. 2558–2560 -/
 theorem Z_rotate (L : ℂ) (α : B → ℂ) :
     D.Z (L + D.rot) α = D.Z L (NormedSpace.exp ((2 * π * I) • D.hcup) *ᵥ α) := by
   have hr := D.r_cast_ne_zero
@@ -254,7 +254,7 @@ theorem Z_rotate (L : ℂ) (α : B → ℂ) :
 /-- **`Z_{ζz}(E) = Z_z(E(1))`**: if the classes `v = Γ̂ Ch E` and `w = Γ̂ Ch E(1)` satisfy
 `w = e^{2πih} v` (as `Ch O(1) = e^{2πih}` and `∪` is commutative), then `Z_{ζz}(v) = Z_z(w)`.
 
-v3: lem:z3-symmetry, l. 2399; l. 2411; l. 2426–2427 -/
+v3: lem:z3-symmetry, l. 2533; l. 2545; l. 2560–2561 -/
 theorem Z_rotate_twist (L : ℂ) (v w : B → ℂ)
     (hw : w = NormedSpace.exp ((2 * π * I) • D.hcup) *ᵥ v) :
     D.Z (L + D.rot) v = D.Z L w := by
@@ -262,7 +262,7 @@ theorem Z_rotate_twist (L : ℂ) (v w : B → ℂ)
 
 /-- If `A x = 0` then `exp(A) x = x`.
 
-v3: beyond (cf. lem:z3-symmetry, l. 2399) -/
+v3: beyond (cf. lem:z3-symmetry, l. 2533) -/
 theorem exp_mulVec_of_mulVec_eq_zero (A : Matrix B B ℂ) (x : B → ℂ) (h : A *ᵥ x = 0) :
     NormedSpace.exp A *ᵥ x = x := by
   let _ : NormedRing (Matrix B B ℂ) := Matrix.linftyOpNormedRing
@@ -292,7 +292,7 @@ v3-note: `hdeg` and `hh` (`H^•_amb(Y)^⊥ = H^n_prim(Y)`, killed by `h ∪`, f
 `hJ` (`J(−z) = S(z)^* 1`, and `J = I ∈ H^•_amb(Y)` by Givental's mirror theorem since `r ≥ 2`)
 are hypotheses; the reduction `z^{−μ} z^ρ α = α` and the vanishing are proved.
 
-v3: lem:z3-symmetry, l. 2399; l. 2412; l. 2427–2433 -/
+v3: lem:z3-symmetry, l. 2533; l. 2546; l. 2561–2567 -/
 theorem Z_eq_zero_of_perp (L : ℂ) (amb : Submodule ℂ (B → ℂ))
     (pair : (B → ℂ) →ₗ[ℂ] (B → ℂ) →ₗ[ℂ] ℂ) (α : B → ℂ)
     (hdeg : ∀ b, α b ≠ 0 → D.deg b = D.n) (hh : D.hcup *ᵥ α = 0)

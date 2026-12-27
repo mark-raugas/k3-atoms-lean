@@ -29,14 +29,14 @@ Part of the Levin growth theory (Levin, Ch. I §7).
   into a single `C₀`-set serving every `ε`.
 * `exists_isC0Set_rayProduct_of_hasDiscDensityLE`, `single_ray_near_of_hasDiscDensityLE`: the
   near-ray statement (`K3Atoms.LevinNear.single_ray_near`) follows from the `ε`-wise estimate
-  near the zero ray outside a set of disc density `≤ ε` (v3: lem:det-tworay, l. 5203).
+  near the zero ray outside a set of disc density `≤ ε` (v3: lem:det-tworay, l. 5470).
 
 ## Implementation notes
 
 The lemmas on `IsC0Set` live in the namespace `K3Atoms.DetTwoRay` of the definition (so that dot
 notation works). The Boutroux–Cartan lemma is general (a Mathlib/Tau Ceti candidate) and carries
 no paper tag. It is the tool for Levin's lower bound `log |P(z)| ≥ (h(arg z) − ε) |z|^ρ` outside a
-`C₀`-set, the core of `K3Atoms.LevinNear.single_ray_near` (v3: lem:det-tworay, l. 5203).
+`C₀`-set, the core of `K3Atoms.LevinNear.single_ray_near` (v3: lem:det-tworay, l. 5470).
 
 The diagonal union removes the quantifier obstacle in that input (the `C₀`-set comes before
 `ε`): for a fixed `ε` one may take Boutroux–Cartan discs over dyadic annuli with a fixed ratio
@@ -782,7 +782,7 @@ set of disc density at most `ε` (`HasDiscDensityLE`), which may depend on `ε`.
 the proved single-ray theorem (`K3Atoms.LevinSingleRay`) is used; the exceptional sets are
 merged by `exists_isC0Set_of_forall_hasDiscDensityLE`. The conclusion holds at all angles.
 
-v3: lem:det-tworay, l. 5203; l. 5226–5232 -/
+v3: lem:det-tworay, l. 5470; l. 5493–5499 -/
 theorem exists_isC0Set_rayProduct_of_hasDiscDensityLE {ρ c : ℝ} {t : ℕ → ℝ} (hρ1 : 1 < ρ)
     (hρ2 : ρ < 2) (h : RegularDensity ρ c t) (ψ : ℝ)
     (hnear : ∀ ε > 0, ∃ B, HasDiscDensityLE B ε ∧ ∃ δ > 0, ∃ R₀, ∀ z : ℂ, R₀ ≤ ‖z‖ → z ∉ B →
@@ -813,7 +813,7 @@ theorem exists_isC0Set_rayProduct_of_hasDiscDensityLE {ρ c : ℝ} {t : ℕ → 
 `K3Atoms.LevinNear.single_ray_near` for given `ρ, c, t, ψ` follows from the
 `ε`-wise estimate near the zero ray outside sets of disc density at most `ε`.
 
-v3: lem:det-tworay, l. 5203; l. 5226–5232 -/
+v3: lem:det-tworay, l. 5470; l. 5493–5499 -/
 theorem single_ray_near_of_hasDiscDensityLE {ρ c : ℝ} {t : ℕ → ℝ} (hρ1 : 1 < ρ)
     (hρ2 : ρ < 2) (h : RegularDensity ρ c t) (ψ : ℝ)
     (hnear : ∀ ε > 0, ∃ B, HasDiscDensityLE B ε ∧ ∃ δ > 0, ∃ R₀, ∀ z : ℂ, R₀ ≤ ‖z‖ → z ∉ B →

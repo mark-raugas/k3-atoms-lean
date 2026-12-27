@@ -123,7 +123,7 @@ theorem exDet_hypotheses_lead (w : ℂ) (hw : ‖Complex.exp w‖ = 2) :
 `exDet w` (`|e^w| = 2`) and gives `ζ_D(0) = 0`, `κ₁ = 0` and `κ₀ ≡ w (mod 2πi)`, so
 `Re κ₀ = log 2` as in prop:det-log2.
 
-v3: beyond (cf. prop:det-log2, l. 5496) -/
+v3: beyond (cf. prop:det-log2, l. 5791) -/
 theorem voros_of_wkb_exDet (w : ℂ) (hw : ‖Complex.exp w‖ = 2) :
     exZeta 0 = 0 ∧ DetHadamard.kappa1 (exDet w) (exZeta 1) = 0 ∧
       ∃ n : ℤ, DetHadamard.kappa0 (exDet w) (deriv exZeta 0) = w - n * (2 * Real.pi * I) := by
@@ -148,7 +148,7 @@ give `ζ_D′(0) = −log φ`, but `ζ_D′(0) = −(4/5) log 2` (`2^{4/5} ≠ �
 So Sibuya's value is the one input of the `(H_WKB)` route that a canonical product over a
 two-ray family does not supply: it carries the Painlevé I information `ζ_D′(0) = −log φ`.
 
-v3: beyond (cf. prop:det-log2, l. 5496; cor:det-golden, l. 5543) -/
+v3: beyond (cf. prop:det-log2, l. 5791; cor:det-golden, l. 5824) -/
 theorem exDet_zero_ne_sibuya (w : ℂ) (hw : ‖Complex.exp w‖ = 2) :
     exDet w 0 ≠ (1 + ω) * (2 * Complex.exp (-(Real.pi * I / 10))) := by
   intro hsib

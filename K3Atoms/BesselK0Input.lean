@@ -128,13 +128,13 @@ theorem tendsto_re_besselK₀_add : Tendsto (fun z ↦ (besselK₀ z + π * I * 
 continuation formula as `1/(K₀(w)(K₀(w) + iπ I₀(w)))`, so that it is defined by its boundary values
 on the real axis, and `F(0) = 0`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 noncomputable def gapF (w : ℂ) : ℂ :=
   if w = 0 then 0 else (besselK₀ w * (besselK₀ w + π * I * besselI 0 w))⁻¹
 
 /-- `F = 1/(K₀(w)K₀(−w))` on the open upper half-plane.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem gapF_eq {w : ℂ} (hw : 0 < w.im) : gapF w = 1 / (besselK₀ w * besselK₀ (-w)) := by
   have hw0 : w ≠ 0 := fun h ↦ by simp [h] at hw
   simp only [gapF, hw0, ite_false, besselK₀_neg_of_im_pos hw, one_div]
@@ -160,7 +160,7 @@ theorem continuousAt_gapF_zero : ContinuousAt gapF 0 := by
 /-- `F` is continuous on the closed upper half-plane, given that `K₀` has no zeros in the slit
 plane.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem continuousOn_gapF (hK : ∀ z ∈ slitPlane, besselK₀ z ≠ 0) :
     ContinuousOn gapF {w | 0 ≤ w.im} := by
   intro w hw
@@ -256,7 +256,7 @@ theorem besselK₀Q_mul_neg {w : ℂ} (hw : 0 < w.im) :
 `w → ∞` in the upper half-plane, from the uniform asymptotics of `K₀`
 (`BesselK0Uniform.norm_besselK₀Q_sub_le`, DLMF 10.40.2).
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem gapF_asymp :
     ∃ C R : ℝ, ∀ w : ℂ, 0 < w.im → R ≤ ‖w‖ → ‖gapF w + 2 * I / π * w‖ ≤ C := by
   set K : ℝ := 15 * √2 * rotConst with hKdef
@@ -326,7 +326,7 @@ theorem gapF_asymp :
 
 /-- `F` is continuous on the closed upper half-plane (field `F_cont` of `K0Input`).
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem continuousOn_gapF' : ContinuousOn gapF {w | 0 ≤ w.im} :=
   continuousOn_gapF fun _ hz ↦ besselK₀_ne_zero hz
 
@@ -342,7 +342,7 @@ open scoped Real
 that concern the particular gap `g` along the ray of angle `ψ ∈ (0, π)`: that `g` is a lift of
 `(1/π) arg (K₀(we^{−iπ})/K₀(w))`, its continuity, and `g → 0` at `0⁺`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 noncomputable def ofBessel {g : ℝ → ℝ} {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π)
     (lift : ∀ τ : ℝ, 0 < τ → besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ) =
       ‖besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I))
@@ -376,7 +376,7 @@ v3-note: `K₀ := Complex.besselK₀`, `I₀ := Complex.besselI 0`; the lift is 
 existence is `BesselK0Gap.exists_gap_lift`, and `K0Input.gap_monotone_besselK₀'` is the
 hypothesis-free form.
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 theorem gap_monotone_besselK₀ {g : ℝ → ℝ} {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π)
     (lift : ∀ τ : ℝ, 0 < τ → besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ) =
       ‖besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I))

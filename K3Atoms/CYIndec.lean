@@ -3,9 +3,9 @@ import Mathlib
 /-!
 # Lemma `lem:CY-indec`: no semiorthogonal decomposition of a CY category with `HH⁰ = ℂ`
 
-Supports Lemma `lem:CY-indec` (v3: lem:CY-indec, l. 2245) of arXiv:2608.12191, used in the
-introduction (v3: l. 241–244), in Prop. `prop:terminality`(2) (v3: l. 2289–2293) and in two later
-passages (v3: l. 3712; l. 4435).
+Supports Lemma `lem:CY-indec` (v3: lem:CY-indec, l. 2379) of arXiv:2608.12191, used in the
+introduction (v3: l. 240–243), in Prop. `prop:terminality`(2) (v3: l. 2423–2427) and in two later
+passages (v3: l. 3846; l. 4569).
 
 Mathlib has neither triangulated categories with Serre functors nor Hochschild cohomology, so the
 lemma is proved in an abstract model whose fields are exactly the facts the paper's proof uses.
@@ -66,7 +66,7 @@ structure HomModel where
 
 /-- A triangulated category with Serre functor `S ≅ [n]`.
 
-v3: lem:CY-indec, l. 2245 -/
+v3: lem:CY-indec, l. 2379 -/
 structure SerreCat extends HomModel.{u} where
   /-- The Calabi–Yau dimension: `S ≅ [n]`. -/
   n : ℤ
@@ -75,7 +75,7 @@ structure SerreCat extends HomModel.{u} where
 
 /-- A semiorthogonal decomposition `𝒞 = ⟨ℬ, 𝒞'⟩` with `Hom(𝒞', ℬ) = 0` (the paper's convention).
 
-v3: l. 2254–2255 -/
+v3: l. 2388–2389 -/
 structure SOD (C : HomModel.{u}) where
   /-- Membership in the first factor `ℬ`. -/
   B : C.Obj → Prop
@@ -103,14 +103,14 @@ end SOD
 /-- **Serre duality turns semiorthogonality into orthogonality**: with `S ≅ [n]`,
 `Hom(b, c) ≅ Hom(c, b[n])^∨ = 0` for `b ∈ ℬ`, `c ∈ 𝒞'`, and the same for every shift of `c`.
 
-v3: l. 2256–2262 -/
+v3: l. 2390–2396 -/
 theorem SOD.orthogonal {C : SerreCat.{u}} (D : SOD C.toHomModel) : D.Orthogonal := by
   intro b c hb hc k
   exact (C.serre b _).mpr (D.semiorth _ _ (D.B_shift C.n b hb) (D.C'_shift k c hc))
 
 /-- The `HH⁰` input of the proof, for one decomposition `𝒞 = ⟨ℬ, 𝒞'⟩`.
 
-v3: l. 2262–2266 -/
+v3: l. 2396–2400 -/
 structure HH0Data {C : HomModel.{u}} (D : SOD C) where
   /-- `HH⁰(𝒞)`. -/
   HC : Type v
@@ -134,7 +134,7 @@ attribute [instance] HH0Data.ringC HH0Data.ringB HH0Data.ringC'
 /-- **No product decomposition of a domain**: if `R ≅ A × B` as rings and `R` is a domain, one
 of `A`, `B` is the zero ring (`(1, 0)` and `(0, 1)` are orthogonal idempotents).
 
-v3: l. 2265–2266 -/
+v3: l. 2399–2400 -/
 theorem subsingleton_of_ringEquiv {R A B : Type*} [Ring R] [IsDomain R] [Ring A] [Ring B]
     (e : R ≃+* A × B) : Subsingleton A ∨ Subsingleton B := by
   by_contra h
@@ -152,7 +152,7 @@ theorem subsingleton_of_ringEquiv {R A B : Type*} [Ring R] [IsDomain R] [Ring A]
 and `HH⁰(𝒞) = ℂ` has no nontrivial semiorthogonal decomposition. The `HH⁰` facts are the input
 `HH0Data`.
 
-v3: lem:CY-indec, l. 2245 -/
+v3: lem:CY-indec, l. 2379 -/
 theorem cy_indec {C : SerreCat.{u}} (D : SOD C.toHomModel) (H : HH0Data.{u, v} D)
     (hC : Nonempty (H.HC ≃+* ℂ)) : D.Trivial := by
   obtain ⟨eC⟩ := hC
@@ -173,7 +173,7 @@ theorem cy_indec {C : SerreCat.{u}} (D : SOD C.toHomModel) (H : HH0Data.{u, v} D
 /-- The same conclusion from any domain in place of `ℂ` (the proof uses only that `HH⁰(𝒞)` has
 no nontrivial idempotents).
 
-v3: beyond (cf. lem:CY-indec, l. 2245) -/
+v3: beyond (cf. lem:CY-indec, l. 2379) -/
 theorem cy_indec_of_domain {C : SerreCat.{u}} (D : SOD C.toHomModel) (H : HH0Data.{u, v} D)
     [IsDomain H.HC] : D.Trivial := by
   obtain ⟨e⟩ := H.split D.orthogonal
@@ -220,7 +220,7 @@ def toyPtHH0 : HH0Data.{0, 0} toyPtSOD where
 
 /-- The consistency model satisfies the conclusion of `cy_indec`.
 
-v3: beyond (cf. lem:CY-indec, l. 2245) -/
+v3: beyond (cf. lem:CY-indec, l. 2379) -/
 theorem toyPt_cy_indec : toyPtSOD.Trivial :=
   cy_indec toyPtSOD toyPtHH0 ⟨RingEquiv.refl ℂ⟩
 
@@ -246,7 +246,7 @@ def toyA2SOD : SOD toyA2 where
 
 /-- **The orthogonality step fails without `S ≅ [n]`**: `Hom(P, Q) ≠ 0`.
 
-v3: beyond (cf. l. 2256–2262) -/
+v3: beyond (cf. l. 2390–2396) -/
 theorem toyA2_not_orthogonal : ¬ toyA2SOD.Orthogonal := by
   intro h
   have := h (some (false, 0)) (some (true, 0)) ⟨0, rfl⟩ ⟨0, rfl⟩ 0
@@ -254,7 +254,7 @@ theorem toyA2_not_orthogonal : ¬ toyA2SOD.Orthogonal := by
 
 /-- No shift is a Serre functor of `toyA2`.
 
-v3: beyond (cf. l. 2256–2262) -/
+v3: beyond (cf. l. 2390–2396) -/
 theorem toyA2_not_serre (n : ℤ) :
     ¬ ∀ X Y, toyA2.HomZero X Y ↔ toyA2.HomZero Y (toyA2.shift n X) := by
   intro h

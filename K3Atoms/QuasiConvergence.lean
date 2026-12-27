@@ -7,7 +7,7 @@ import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Action
 
 The phase- and mass-level notions of Halpern-Leistner–Jiang–Robotis, *Quasi-convergence of
 stability conditions* (Selecta Math. 32 (2026), arXiv:2401.00600; [HLJR] below) that the proof of
-Lemma `lem:qc-perturb` of arXiv:2608.12191 uses (v3: lem:qc-perturb, l. 3010; l. 3029–3044),
+Lemma `lem:qc-perturb` of arXiv:2608.12191 uses (v3: lem:qc-perturb, l. 3144; l. 3163–3178),
 for paths `t ↦ σ t` of Tau Ceti stability conditions `TauCeti.StabilityCondition v`, and the
 **transfer lemma**: two paths whose extreme phases agree up to `o(1)`, and whose log masses agree
 up to `o(1)` on limit semistable objects, have the same limit semistable objects, limit HN
@@ -28,12 +28,13 @@ quasi-convergent iff the other is.
 * `Profile.Close` and the transfer lemma: `limitSemistable_iff_of_phi`,
   `Close.limitSemistable_iff`, `Close.isLimitHN_iff`, `Close.precI_iff`, `Close.simI_iff`,
   `Close.prec_iff`, `Close.sim_iff`, `Close.quasiConvergent_iff`, `Close.component_eq`,
-  `Close.inducesSOD_iff`;
+  `Close.inducesSOD_iff`; `Close.refl`, `Close.trans`;
 * on Tau Ceti paths: `close_withPhase` (above); `tendsto_phiPlus_sub_of_edist`,
   `tendsto_phiMinus_sub_of_edist`: slicing distance `→ 0` gives `φ^±` differences `→ 0`;
   `tendsto_logMass_sub_log_norm_Z`, `eventually_Z_ne_zero`: **[HLJR, Lemma 2.5], real part**: on a
   limit semistable object, `log m_t(E) - log |Z_t(E)| → 0` (from Tau Ceti's
-  `cos_mul_mass_le_re_exp_mul_Z`).
+  `cos_mul_mass_le_re_exp_mul_Z`); `close_ofPath_of_tendsto`: slicing distance `→ 0` and
+  `log |Z|` differences `→ 0` on limit semistable objects make two paths `Close`.
 
 ## Implementation notes
 
@@ -88,7 +89,7 @@ variable (C : Type*) [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C
 filtration [HLJR, Def. 2.8(i)], independent of any path. It is Tau Ceti's `HNFiltration` without
 phases.
 
-v3: beyond (cf. lem:qc-perturb, l. 3010) -/
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
 structure Tower (E : C) where
   /-- The number of cones. -/
   n : ℕ
@@ -109,7 +110,7 @@ end Tower
 /-- The asymptotic data of a path that the notions of [HLJR, §2] read: extreme phases `φ⁺_t(E)`,
 `φ⁻_t(E)`, a phase `φ_t(E)` and a log mass `log m_t(E)`.
 
-v3: beyond (cf. lem:qc-perturb, l. 3010) -/
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
 structure Profile (C : Type*) where
   /-- `φ⁺_t(E)`. -/
   phiPlus : ℝ → C → ℝ
@@ -125,7 +126,7 @@ noncomputable def squash (z : ℂ) : ℂ := (1 + ‖z‖)⁻¹ • z
 
 /-- `squash` is `2`-Lipschitz, so Def. 2.8(ii) is insensitive to `o(1)` changes of `ℓ`.
 
-v3: beyond (cf. lem:qc-perturb, l. 3010) -/
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
 theorem norm_squash_sub_le (z w : ℂ) : ‖squash z - squash w‖ ≤ 2 * ‖z - w‖ := by
   have ha : 1 ≤ 1 + ‖z‖ := le_add_of_nonneg_right (norm_nonneg z)
   have hb : 1 ≤ 1 + ‖w‖ := le_add_of_nonneg_right (norm_nonneg w)
@@ -163,20 +164,20 @@ variable (P : Profile C)
 
 /-- **Limit semistable objects** [HLJR, Def. 2.6]: `E ≠ 0` and `φ⁺_t(E) - φ⁻_t(E) → 0`.
 
-v3: lem:qc-perturb, l. 3010; l. 3032–3033 -/
+v3: lem:qc-perturb, l. 3144; l. 3166–3167 -/
 def LimitSemistable (E : C) : Prop :=
   ¬ IsZero E ∧ Tendsto (fun t ↦ P.phiPlus t E - P.phiMinus t E) atTop (𝓝 0)
 
 /-- `liminf_{t→∞} (φ_t(A) - φ_t(B)) > 0`, written with an explicit margin.
 
-v3: beyond (cf. lem:qc-perturb, l. 3010) -/
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
 def Separated (A B : C) : Prop :=
   ∃ c > 0, ∀ᶠ t in atTop, P.phase t B + c ≤ P.phase t A
 
 /-- **Limit HN filtrations** [HLJR, Def. 2.8(i)]: the cones are limit semistable and consecutive
 cones are separated, `liminf (φ_t(Gᵢ) - φ_t(Gᵢ₊₁)) > 0`.
 
-v3: lem:qc-perturb, l. 3010; l. 3033–3034 -/
+v3: lem:qc-perturb, l. 3144; l. 3167–3168 -/
 def IsLimitHN {E : C} (F : Tower C E) : Prop :=
   (∀ i, P.LimitSemistable (F.factor i)) ∧
     ∀ (i : Fin F.n) (h : i.val + 1 < F.n), P.Separated (F.factor i) (F.factor ⟨i.val + 1, h⟩)
@@ -186,7 +187,7 @@ noncomputable def ell (t : ℝ) (E : C) : ℂ := ⟨P.logMass t E, Real.pi * P.p
 
 /-- [HLJR, Def. 2.8(ii)]: for limit semistable `E, F`, `ℓ_t(E/F) / (1 + |ℓ_t(E/F)|)` converges.
 
-v3: lem:qc-perturb, l. 3010; l. 3041–3042 -/
+v3: lem:qc-perturb, l. 3144; l. 3175–3176 -/
 def MassCondition : Prop :=
   ∀ E F, P.LimitSemistable E → P.LimitSemistable F →
     ∃ z : ℂ, Tendsto (fun t ↦ squash (P.ell t E - P.ell t F)) atTop (𝓝 z)
@@ -194,13 +195,13 @@ def MassCondition : Prop :=
 /-- **Quasi-convergence** [HLJR, Def. 2.8]: every object has a limit HN filtration, and the
 condition (ii) on `ℓ` holds.
 
-v3: lem:qc-perturb, l. 3010; l. 930–937 -/
+v3: lem:qc-perturb, l. 3144; l. 1064–1071 -/
 def QuasiConvergent : Prop :=
   (∀ E : C, ∃ F : Tower C E, P.IsLimitHN F) ∧ P.MassCondition
 
 /-- `F ≺ᵢ E` [HLJR, Def. 2.17(1)]: `φ_t(E) - φ_t(F) → ∞`.
 
-v3: lem:qc-perturb, l. 3010; l. 3034–3035 -/
+v3: lem:qc-perturb, l. 3144; l. 3168–3169 -/
 def PrecI (F E : C) : Prop := Tendsto (fun t ↦ P.phase t E - P.phase t F) atTop atTop
 
 /-- `E ⪯ᵢ F` [HLJR, Def. 2.17(1)]: not `F ≺ᵢ E`. -/
@@ -211,7 +212,7 @@ def SimI (E F : C) : Prop := P.LeI E F ∧ P.LeI F E
 
 /-- `F ≺ E` [HLJR, Def. 2.17(3)]: `F ≺ᵢ E`, or `E ∼ᵢ F` and `log (m_t(E) / m_t(F)) → ∞`.
 
-v3: lem:qc-perturb, l. 3010; l. 3042–3043 -/
+v3: lem:qc-perturb, l. 3144; l. 3176–3177 -/
 def Prec (F E : C) : Prop :=
   P.PrecI F E ∨ (P.SimI E F ∧ Tendsto (fun t ↦ P.logMass t E - P.logMass t F) atTop atTop)
 
@@ -224,7 +225,7 @@ def Sim (E F : C) : Prop := P.Le E F ∧ P.Le F E
 /-- The factor `C^E = P(∼ᵢ E)` [HLJR, Def. 2.19(1)–(2)]: the objects with a limit HN filtration
 all of whose cones are `∼ᵢ E` (the zero objects included, by the filtration with no cones).
 
-v3: lem:qc-perturb, l. 3010; l. 3043–3046 -/
+v3: lem:qc-perturb, l. 3144; l. 3177–3180 -/
 def component (E : C) : ObjectProperty C :=
   fun X ↦ ∃ F : Tower C X, P.IsLimitHN F ∧ ∀ i, P.SimI (F.factor i) E
 
@@ -234,7 +235,7 @@ them) with `C^{Eⱼ} = 𝒜ⱼ`. By [HLJR, Lemma 2.20], `Hom(C^{Eⱼ}, C^{Eᵢ}[
 Hom-vanishing of `⟨𝒜₀, …, 𝒜ₘ₋₁⟩`; that `C = ⟨C^E⟩` is a semiorthogonal decomposition is
 Prop. 2.21 itself, which `lem:qc-perturb` does not reprove and this model does not need.
 
-v3: lem:qc-perturb, l. 3010; l. 3018–3020 -/
+v3: lem:qc-perturb, l. 3144; l. 3152–3154 -/
 def InducesSOD {m : ℕ} (𝒜 : Fin m → ObjectProperty C) : Prop :=
   ∃ E : Fin m → C, (∀ i, P.LimitSemistable (E i)) ∧ (∀ i j, i < j → P.PrecI (E i) (E j)) ∧
     (∀ A, P.LimitSemistable A → ∃ i, P.SimI A (E i)) ∧ ∀ i, P.component (E i) = 𝒜 i
@@ -242,7 +243,7 @@ def InducesSOD {m : ℕ} (𝒜 : Fin m → ObjectProperty C) : Prop :=
 /-- Two profiles are **close**: their extreme phases agree up to `o(1)` at every object, and
 their phases and log masses agree up to `o(1)` at the limit semistable objects of the first.
 
-v3: lem:qc-perturb, l. 3010; l. 3031–3032 -/
+v3: lem:qc-perturb, l. 3144; l. 3165–3166 -/
 structure Close (P Q : Profile C) : Prop where
   phiPlus : ∀ X, Tendsto (fun t ↦ P.phiPlus t X - Q.phiPlus t X) atTop (𝓝 0)
   phiMinus : ∀ X, Tendsto (fun t ↦ P.phiMinus t X - Q.phiMinus t X) atTop (𝓝 0)
@@ -277,7 +278,7 @@ private lemma tendsto_atTop_of_sub {f g : ℝ → ℝ} (hd : Tendsto (fun t ↦ 
 
 /-- Limit semistability [HLJR, Def. 2.6] sees the extreme phases only up to `o(1)`.
 
-v3: lem:qc-perturb, l. 3010; l. 3032–3033 -/
+v3: lem:qc-perturb, l. 3144; l. 3166–3167 -/
 theorem limitSemistable_iff_of_phi
     (hp : ∀ X, Tendsto (fun t ↦ P.phiPlus t X - Q.phiPlus t X) atTop (𝓝 0))
     (hm : ∀ X, Tendsto (fun t ↦ P.phiMinus t X - Q.phiMinus t X) atTop (𝓝 0)) {X : C} :
@@ -294,14 +295,14 @@ namespace Profile.Close
 
 /-- Closeness preserves limit semistability.
 
-v3: lem:qc-perturb, l. 3010; l. 3032–3033 -/
+v3: lem:qc-perturb, l. 3144; l. 3166–3167 -/
 theorem limitSemistable_iff (h : Close P Q) {X : C} :
     P.LimitSemistable X ↔ Q.LimitSemistable X :=
   limitSemistable_iff_of_phi h.phiPlus h.phiMinus
 
 /-- Closeness is symmetric.
 
-v3: beyond (cf. lem:qc-perturb, l. 3010) -/
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
 theorem symm (h : Close P Q) : Close Q P where
   phiPlus X := tendsto_neg_sub (h.phiPlus X)
   phiMinus X := tendsto_neg_sub (h.phiMinus X)
@@ -320,7 +321,7 @@ lemma separated_of (h : Close P Q) {A B : C} (hA : P.LimitSemistable A)
 
 /-- Closeness preserves limit HN filtrations [HLJR, Def. 2.8(i)].
 
-v3: lem:qc-perturb, l. 3010; l. 3033–3034 -/
+v3: lem:qc-perturb, l. 3144; l. 3167–3168 -/
 theorem isLimitHN_iff (h : Close P Q) {E : C} (F : Tower C E) :
     P.IsLimitHN F ↔ Q.IsLimitHN F := by
   have key : ∀ {P Q : Profile C}, Close P Q → P.IsLimitHN F → Q.IsLimitHN F :=
@@ -337,7 +338,7 @@ lemma precI_of (h : Close P Q) {E F : C} (hE : P.LimitSemistable E) (hF : P.Limi
 
 /-- Closeness preserves `≺ᵢ` [HLJR, Def. 2.17(1)].
 
-v3: lem:qc-perturb, l. 3010; l. 3034–3035 -/
+v3: lem:qc-perturb, l. 3144; l. 3168–3169 -/
 theorem precI_iff (h : Close P Q) {E F : C} (hE : P.LimitSemistable E)
     (hF : P.LimitSemistable F) : P.PrecI F E ↔ Q.PrecI F E :=
   ⟨h.precI_of hE hF, h.symm.precI_of (h.limitSemistable_iff.1 hE) (h.limitSemistable_iff.1 hF)⟩
@@ -349,7 +350,7 @@ theorem simI_iff (h : Close P Q) {E F : C} (hE : P.LimitSemistable E)
 
 /-- Closeness preserves `≺` [HLJR, Def. 2.17(3)].
 
-v3: lem:qc-perturb, l. 3010; l. 3042–3043 -/
+v3: lem:qc-perturb, l. 3144; l. 3176–3177 -/
 theorem prec_iff (h : Close P Q) {E F : C} (hE : P.LimitSemistable E)
     (hF : P.LimitSemistable F) : P.Prec F E ↔ Q.Prec F E := by
   have hm : ∀ {P Q : Profile C}, Close P Q → P.LimitSemistable E → P.LimitSemistable F →
@@ -400,7 +401,7 @@ lemma massCondition_of (h : Close P Q) (hP : P.MassCondition) : Q.MassCondition 
 /-- **Transfer of quasi-convergence** [HLJR, Def. 2.8]: of two close profiles, one is
 quasi-convergent iff the other is.
 
-v3: lem:qc-perturb, l. 3010; l. 3031–3042 -/
+v3: lem:qc-perturb, l. 3144; l. 3165–3176 -/
 theorem quasiConvergent_iff (h : Close P Q) : P.QuasiConvergent ↔ Q.QuasiConvergent := by
   have key : ∀ {P Q : Profile C}, Close P Q → P.QuasiConvergent → Q.QuasiConvergent :=
     fun h hP ↦ ⟨fun E ↦ (hP.1 E).imp fun F hF ↦ (h.isLimitHN_iff F).1 hF,
@@ -409,7 +410,7 @@ theorem quasiConvergent_iff (h : Close P Q) : P.QuasiConvergent ↔ Q.QuasiConve
 
 /-- Close profiles have the same factor `C^E` at every limit semistable `E` [HLJR, Def. 2.19].
 
-v3: lem:qc-perturb, l. 3010; l. 3043–3046 -/
+v3: lem:qc-perturb, l. 3144; l. 3177–3180 -/
 theorem component_eq (h : Close P Q) {E : C} (hE : P.LimitSemistable E) :
     P.component E = Q.component E := by
   funext X
@@ -433,10 +434,30 @@ lemma inducesSOD_of (h : Close P Q) {m : ℕ} {𝒜 : Fin m → ObjectProperty C
 /-- **Transfer of the induced decomposition** [HLJR, Prop. 2.21]: close profiles induce the same
 decompositions.
 
-v3: lem:qc-perturb, l. 3010; l. 3043–3046 -/
+v3: lem:qc-perturb, l. 3144; l. 3177–3180 -/
 theorem inducesSOD_iff (h : Close P Q) {m : ℕ} (𝒜 : Fin m → ObjectProperty C) :
     P.InducesSOD 𝒜 ↔ Q.InducesSOD 𝒜 :=
   ⟨h.inducesSOD_of, h.symm.inducesSOD_of⟩
+
+/-- Every profile is close to itself.
+
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
+theorem refl (P : Profile C) : Close P P where
+  phiPlus _ := by simp
+  phiMinus _ := by simp
+  phase _ _ := by simp
+  logMass _ _ := by simp
+
+/-- Closeness is transitive (the limit semistable objects of `P` and `Q` agree).
+
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
+theorem trans {R : Profile C} (h₁ : Close P Q) (h₂ : Close Q R) : Close P R where
+  phiPlus X := by simpa using (h₁.phiPlus X).add (h₂.phiPlus X)
+  phiMinus X := by simpa using (h₁.phiMinus X).add (h₂.phiMinus X)
+  phase X hX := by
+    simpa using (h₁.phase X hX).add (h₂.phase X (h₁.limitSemistable_iff.1 hX))
+  logMass X hX := by
+    simpa using (h₁.logMass X hX).add (h₂.logMass X (h₁.limitSemistable_iff.1 hX))
 
 end Profile.Close
 
@@ -452,7 +473,7 @@ variable [EssentiallySmall.{w} C] {Λ : Type*} [AddCommGroup Λ] {v : Triangulat
 `Slicing.phiPlus`, `Slicing.phiMinus`, the phase `φ⁺` (see `close_withPhase`), and the log of
 Tau Ceti's mass `PreStabilityCondition.mass`.
 
-v3: lem:qc-perturb, l. 3010 -/
+v3: lem:qc-perturb, l. 3144 -/
 noncomputable def ofPath (σ : ℝ → StabilityCondition v) : Profile C where
   phiPlus t := (σ t).slicing.phiPlus
   phiMinus t := (σ t).slicing.phiMinus
@@ -468,7 +489,7 @@ noncomputable def withPhase (σ : ℝ → StabilityCondition v) (ψ : ℝ → C 
 `ofPath σ`; so, by the transfer lemma, all the notions of [HLJR, §2] modelled here are the same
 whether they read `φ⁺` or the average phase.
 
-v3: beyond (cf. lem:qc-perturb, l. 3010) -/
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
 theorem close_withPhase (σ : ℝ → StabilityCondition v) (ψ : ℝ → C → ℝ)
     (hψ : ∀ t E, ¬ IsZero E →
       (σ t).slicing.phiMinus E ≤ ψ t E ∧ ψ t E ≤ (σ t).slicing.phiPlus E) :
@@ -489,7 +510,7 @@ private lemma edist_sub_zero (a b : ℝ) : edist (a - b) 0 = edist a b := by
 /-- Slicing distance `→ 0` gives `φ⁺_{σ t}(X) - φ⁺_{τ t}(X) → 0` at every object (Tau Ceti's
 `Slicing.edist_phiPlus_le_edist`, Bridgeland's Lemma 6.1).
 
-v3: lem:qc-perturb, l. 3010; l. 3031–3032 -/
+v3: lem:qc-perturb, l. 3144; l. 3165–3166 -/
 theorem tendsto_phiPlus_sub_of_edist {σ τ : ℝ → StabilityCondition v}
     (h : Tendsto (fun t ↦ edist (σ t).slicing (τ t).slicing) atTop (𝓝 0)) (X : C) :
     Tendsto (fun t ↦ (σ t).slicing.phiPlus X - (τ t).slicing.phiPlus X) atTop (𝓝 0) := by
@@ -501,7 +522,7 @@ theorem tendsto_phiPlus_sub_of_edist {σ τ : ℝ → StabilityCondition v}
 
 /-- Slicing distance `→ 0` gives `φ⁻_{σ t}(X) - φ⁻_{τ t}(X) → 0` at every object.
 
-v3: lem:qc-perturb, l. 3010; l. 3031–3032 -/
+v3: lem:qc-perturb, l. 3144; l. 3165–3166 -/
 theorem tendsto_phiMinus_sub_of_edist {σ τ : ℝ → StabilityCondition v}
     (h : Tendsto (fun t ↦ edist (σ t).slicing (τ t).slicing) atTop (𝓝 0)) (X : C) :
     Tendsto (fun t ↦ (σ t).slicing.phiMinus X - (τ t).slicing.phiMinus X) atTop (𝓝 0) := by
@@ -531,7 +552,7 @@ lemma cos_mul_mass_le_norm_Z (τ : StabilityCondition v) {E : C} (hE : ¬ IsZero
 `log m_t(E) - log |Z_t(E)| → 0`: the log mass is asymptotically the log of the absolute value of
 the central charge.
 
-v3: lem:qc-perturb, l. 3010; l. 3039–3041 -/
+v3: lem:qc-perturb, l. 3144; l. 3173–3175 -/
 theorem tendsto_logMass_sub_log_norm_Z (σ : ℝ → StabilityCondition v) {E : C}
     (hE : (ofPath σ).LimitSemistable E) :
     Tendsto (fun t ↦ Real.log ((σ t).mass E) - Real.log ‖(σ t).Z (v (TriangulatedK0.of E))‖)
@@ -566,7 +587,7 @@ theorem tendsto_logMass_sub_log_norm_Z (σ : ℝ → StabilityCondition v) {E : 
 
 /-- On a limit semistable object, the central charge is eventually nonzero.
 
-v3: beyond (cf. lem:qc-perturb, l. 3010) -/
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
 theorem eventually_Z_ne_zero (σ : ℝ → StabilityCondition v) {E : C}
     (hE : (ofPath σ).LimitSemistable E) :
     ∀ᶠ t in atTop, (σ t).Z (v (TriangulatedK0.of E)) ≠ 0 := by
@@ -580,6 +601,32 @@ theorem eventually_Z_ne_zero (σ : ℝ → StabilityCondition v) {E : C}
     apply Real.cos_pos_of_mem_Ioo
     constructor <;> nlinarith [Real.pi_pos]
   exact norm_pos_iff.1 (lt_of_lt_of_le (mul_pos hcos hm) (cos_mul_mass_le_norm_Z (σ t) hE.1 ht.le))
+
+/-- **Closeness of Tau Ceti paths from slicing distance and central charges**: if
+`d_slice(σ_t, τ_t) → 0` and, on every limit semistable object `X` of `σ`,
+`log |Z_{σ_t}(X)| − log |Z_{τ_t}(X)| → 0`, then the profiles of `σ` and `τ` are close (the
+phase field is the `φ⁺` field; the log masses by [HLJR, Lemma 2.5],
+`tendsto_logMass_sub_log_norm_Z`, on both paths). This is the form in which the proof of
+Lemma `lem:qc-perturb` produces `Close` (`K3Atoms.QcPerturb.Gluing.QcPerturbData.close`).
+
+v3: lem:qc-perturb, l. 3144; l. 3163–3175 -/
+theorem close_ofPath_of_tendsto {σ τ : ℝ → StabilityCondition v}
+    (hd : Tendsto (fun t ↦ edist (σ t).slicing (τ t).slicing) atTop (𝓝 0))
+    (hZ : ∀ X, (ofPath σ).LimitSemistable X →
+      Tendsto (fun t ↦ Real.log ‖(σ t).Z (v (TriangulatedK0.of X))‖ -
+        Real.log ‖(τ t).Z (v (TriangulatedK0.of X))‖) atTop (𝓝 0)) :
+    (ofPath σ).Close (ofPath τ) where
+  phiPlus := tendsto_phiPlus_sub_of_edist hd
+  phiMinus := tendsto_phiMinus_sub_of_edist hd
+  phase X _ := tendsto_phiPlus_sub_of_edist hd X
+  logMass X hX := by
+    have hXτ : (ofPath τ).LimitSemistable X :=
+      (limitSemistable_iff_of_phi (tendsto_phiPlus_sub_of_edist hd)
+        (tendsto_phiMinus_sub_of_edist hd)).1 hX
+    have := ((tendsto_logMass_sub_log_norm_Z σ hX).sub
+      (tendsto_logMass_sub_log_norm_Z τ hXτ)).add (hZ X hX)
+    rw [sub_zero, zero_add] at this
+    exact this.congr fun t ↦ by simp only [ofPath]; ring
 
 end Paths
 

@@ -4,7 +4,7 @@ import K3Atoms.PhaseAlignment
 /-!
 # Sectoriality and split sectoriality: the order-theoretic core
 
-Supports Def. `def:sectorial` of arXiv:2608.12191 (v3: def:sectorial, l. 1050), which has two
+Supports Def. `def:sectorial` of arXiv:2608.12191 (v3: def:sectorial, l. 1184), which has two
 conditions:
 
 * (i) *sectorial*: every `σ`-stable object lies in a single factor `𝒟_i` up to shift;
@@ -12,7 +12,7 @@ conditions:
   each lying in a single factor up to shift.
 
 One cannot ask instead for (ii): the Jordan–Hölder factors of every semistable object lie in a
-single factor. By Lemma `lem:orth` (v3: lem:orth, l. 1154) a direct sum of stables of equal phase
+single factor. By Lemma `lem:orth` (v3: lem:orth, l. 1288) a direct sum of stables of equal phase
 from two factors is semistable.
 
 ## Main definitions
@@ -27,7 +27,7 @@ from two factors is semistable.
 * `sectorial_of_splitSectorial`: (ii′) implies (i) once stable objects are
   indecomposable;
 * `exists_shifts_semistable_sum_iff`: a mixed sum `E₁[j] ⊕ E₂[k]` of stables can be
-  made semistable iff `φ(E₂) − φ(E₁) ∈ ℤ` (not `2ℤ`) (v3: l. 1060–1064);
+  made semistable iff `φ(E₂) − φ(E₁) ∈ ℤ` (not `2ℤ`) (v3: l. 1194–1198);
 * `not_oldSectorial_of_aligned`: condition (ii) fails as soon as two factors carry
   stables whose phases differ by an integer (ℙ¹ at integer `g ≥ 2`; ℙ¹ × ℙ¹ at `ε = 0`
   by Lemma `lem:swap`);
@@ -52,7 +52,7 @@ universe u
 
 /-- Abstract stability data relative to a decomposition indexed by `ι`.
 
-v3: l. 1065–1070 -/
+v3: l. 1199–1204 -/
 structure Model (ι : Type*) where
   /-- Objects (of the derived category, up to isomorphism). -/
   Obj : Type u
@@ -97,20 +97,20 @@ def Model.bigSum (Fs : List M.Obj) : M.Obj := Fs.foldr M.sum M.zero
 
 /-- (i) *Sectorial*: every stable object lies in a single factor up to shift.
 
-v3: def:sectorial, l. 1050 -/
+v3: def:sectorial, l. 1184 -/
 def Sectorial : Prop := ∀ E, M.stable E → ∃ i, M.inFactor E i
 
 /-- The stronger variant of Def. `def:sectorial`: (i), and (ii) all JH factors of a semistable
 object lie in one factor.
 
-v3: l. 1066–1070 -/
+v3: l. 1200–1204 -/
 def OldSectorial : Prop :=
   Sectorial M ∧ ∀ E, M.semistable E → ∃ i, ∀ F ∈ M.jh E, M.inFactor F i
 
 /-- (ii′) *Split sectorial*: every semistable object is a direct sum of semistable objects of
 the same phase, each in a single factor up to shift.
 
-v3: def:sectorial, l. 1050 -/
+v3: def:sectorial, l. 1184 -/
 def SplitSectorial : Prop :=
   ∀ E, M.semistable E → ∃ Fs : List M.Obj, E = M.bigSum Fs ∧
     ∀ F ∈ Fs, M.semistable F ∧ M.phase F = M.phase E ∧ ∃ i, M.inFactor F i
@@ -137,7 +137,7 @@ theorem mem_of_stable_eq_bigSum (hind : StableIndecomposable M) :
 
 /-- **Split sectoriality implies sectoriality** (for indecomposable stables).
 
-v3: def:sectorial, l. 1050; l. 1065–1066 -/
+v3: def:sectorial, l. 1184; l. 1199–1200 -/
 theorem sectorial_of_splitSectorial (hind : StableIndecomposable M) (h : SplitSectorial M) :
     Sectorial M := by
   intro E hE
@@ -157,7 +157,7 @@ v3-note: Repackages the model axiom `semistable_sum` (a sum of semistables is se
 phases agree). The Lean statement shifts the two summands separately (`E₁[j] ⊕ E₂[k]`); a common
 shift of `E₁ ⊕ E₂` would not suffice.
 
-v3: l. 1060–1064 -/
+v3: l. 1194–1198 -/
 theorem exists_shifts_semistable_sum_iff {E₁ E₂ : M.Obj} (h₁ : M.stable E₁) (h₂ : M.stable E₂) :
     (∃ j k : ℤ, M.semistable (M.sum (M.shift E₁ j) (M.shift E₂ k)))
       ↔ ∃ n : ℤ, M.phase E₂ - M.phase E₁ = n := by
@@ -170,7 +170,7 @@ theorem exists_shifts_semistable_sum_iff {E₁ E₂ : M.Obj} (h₁ : M.stable E�
 /-- **Condition (ii) fails** as soon as two different factors carry stables, each in
 only its own factor, whose phases differ by an integer.
 
-v3: l. 1066–1070 -/
+v3: l. 1200–1204 -/
 theorem not_oldSectorial_of_aligned {E₁ E₂ : M.Obj} {i j : ι} (hij : i ≠ j)
     (h₁ : M.stable E₁) (h₂ : M.stable E₂)
     (hE₁ : ∀ l, M.inFactor E₁ l → l = i) (hE₂ : ∀ l, M.inFactor E₂ l → l = j)
@@ -201,7 +201,7 @@ def toyPhase {ι : Type*} : List (ι × ℝ) → ℝ
 
 /-- The toy model over the factor set `ι`.
 
-v3: beyond (cf. l. 1065–1070) -/
+v3: beyond (cf. l. 1199–1204) -/
 abbrev toyModel (ι : Type) : Model.{0} ι where
   Obj := List (ι × ℝ)
   zero := []
@@ -263,7 +263,7 @@ theorem toy_bigSum {ι : Type} (E : List (ι × ℝ)) :
 /-- In the toy model every semistable object splits into stable summands: it is split
 sectorial.
 
-v3: beyond (cf. def:sectorial, l. 1050) -/
+v3: beyond (cf. def:sectorial, l. 1184) -/
 theorem toyModel_splitSectorial (ι : Type) : SplitSectorial (toyModel ι) := by
   rintro E ⟨-, hph⟩
   refine ⟨E.map fun x ↦ [x], (toy_bigSum E).symm, ?_⟩
@@ -285,7 +285,7 @@ theorem toyModel_stableIndecomposable (ι : Type) : StableIndecomposable (toyMod
 
 /-- The toy model is sectorial (as split sectoriality predicts).
 
-v3: beyond (cf. def:sectorial, l. 1050) -/
+v3: beyond (cf. def:sectorial, l. 1184) -/
 theorem toyModel_sectorial (ι : Type) : Sectorial (toyModel ι) :=
   sectorial_of_splitSectorial _ (toyModel_stableIndecomposable ι) (toyModel_splitSectorial ι)
 
@@ -293,7 +293,7 @@ theorem toyModel_sectorial (ι : Type) : Sectorial (toyModel ι) :=
 objects on ℙ¹ at `g = 2`): condition (ii) fails although the model is split
 sectorial.
 
-v3: beyond (cf. l. 1066–1070) -/
+v3: beyond (cf. l. 1200–1204) -/
 theorem toyModel_not_oldSectorial : ¬ OldSectorial (toyModel Bool) := by
   refine not_oldSectorial_of_aligned (toyModel Bool) (E₁ := [(false, 0)]) (E₂ := [(true, 1)])
     (i := false) (j := true) (n := 1) Bool.false_ne_true ⟨_, rfl⟩ ⟨_, rfl⟩ ?_ ?_ ?_

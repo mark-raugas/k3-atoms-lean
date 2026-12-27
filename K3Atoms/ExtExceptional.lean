@@ -15,20 +15,20 @@ Supports, in arXiv:2608.12191 (v3), the shift bookkeeping of Ext-exceptional col
 
 ## Main results
 
-* §`subsec:background` (v3: l. 914–926): for a strong exceptional
+* §`subsec:background` (v3: l. 1048–1060): for a strong exceptional
   collection, the shifts `E_1[a_1], …, E_n[a_n]` form an Ext-exceptional collection exactly when
   `a_i − a_j ≥ 1` for every `i < j` with `Hom(E_i, E_j) ≠ 0` (`extExceptional_shift_iff`). With
   the heart shifts `k_j = 1 − ⌈φ_j⌉` this reads `⌈φ_j⌉ − ⌈φ_i⌉ ≥ 1`
   (`extExceptional_heartShift_iff`), and the shifts into the window `(ψ, ψ + 1]` are
   Ext-exceptional for **every** `ψ` iff `φ_j − φ_i ≥ 1` on every forward morphism
   (`extExceptional_all_windows_iff`): the source of the paper's "gap" inequalities.
-* Prop. `prop:twisted-path`(b) (v3: l. 2929–2940): the shift bookkeeping. If the phases
+* Prop. `prop:twisted-path`(b) (v3: l. 3063–3074): the shift bookkeeping. If the phases
   `a_t`, `b_t` of `O(1)`, `O(2)` satisfy `a_t ≥ a_{t₀}`, `b_t − ϱ a_t ≥ b_{t₀} − ϱ a_{t₀}` and
   `ϱ ≥ (1 − b)/(1 − (a + 1))` with `0 < b < a + 1 < 1` at `t₀`, then `k₁ ≤ 1` and `k₂ ≤ k₁ − 1`
   for all `t ≥ t₀` (`twisted_shifts`); from derivative bounds (`twisted_shifts_of_deriv`). With
   `k₀ = 2` the three shifts satisfy the gluing condition of the strong collection `O, O(1), O(2)`
   (`twisted_extExceptional`). The step `Hom^{≤0}(F[n], G[−k]) = 0` is `homLeZero_shift`.
-* Lemma `lem:prod-path`(3) (v3: lem:prod-path, l. 1690) and its proof (v3: l. 1739–1752):
+* Lemma `lem:prod-path`(3) (v3: lem:prod-path, l. 1824) and its proof (v3: l. 1873–1886):
   the exact glued set.
   For `O, O(1,0), O(0,1), O(1,1)` (middle pair orthogonal, all other forward Homs nonzero) with
   phases `0, g₁, g₂, g₁ + g₂`, some Ext-exceptional shift has all its phases in one half-open
@@ -62,18 +62,18 @@ variable {n : ℕ}
 
 /-- Exceptional: `RHom(E_i, E_i) = ℂ` and `RHom(E_j, E_i) = 0` for `j > i`.
 
-v3: l. 914–915 -/
+v3: l. 1048–1049 -/
 def Exceptional (h : GHom n) : Prop :=
   (∀ i d, h i i d = if d = 0 then 1 else 0) ∧ ∀ i j d, i < j → h j i d = 0
 
 /-- Strong: all morphisms are in degree `0`.
 
-v3: l. 921–922 -/
+v3: l. 1055–1056 -/
 def Strong (h : GHom n) : Prop := ∀ i j d, d ≠ 0 → h i j d = 0
 
 /-- Ext-exceptional: exceptional and `Hom^{≤0}(E_i, E_j) = 0` for `i < j`.
 
-v3: l. 914–917 -/
+v3: l. 1048–1051 -/
 def ExtExc (h : GHom n) : Prop := Exceptional h ∧ ∀ i j, i < j → ∀ d ≤ 0, h i j d = 0
 
 /-- The graded Homs of the shifted collection `E_i[a_i]`. -/
@@ -87,7 +87,7 @@ theorem exceptional_shift {h : GHom n} (he : Exceptional h) (a : Fin n → ℤ) 
 form an Ext-exceptional collection iff `a_i − a_j ≥ 1` whenever `i < j` and
 `Hom(E_i, E_j) ≠ 0`.
 
-v3: l. 921–926 -/
+v3: l. 1055–1060 -/
 theorem extExceptional_shift_iff {h : GHom n} (he : Exceptional h) (hs : Strong h)
     (a : Fin n → ℤ) :
     ExtExc (shiftHom h a) ↔ ∀ i j, i < j → h i j 0 ≠ 0 → 1 ≤ a i - a j := by
@@ -107,7 +107,7 @@ theorem extExceptional_shift_iff {h : GHom n} (he : Exceptional h) (hs : Strong 
 /-- With the heart shifts `k_j = 1 − ⌈φ_j⌉` (`MirrorModels.heartShift`), the rule reads
 `⌈φ_j⌉ − ⌈φ_i⌉ ≥ 1` on every forward morphism.
 
-v3: beyond (cf. l. 921–926) -/
+v3: beyond (cf. l. 1055–1060) -/
 theorem extExceptional_heartShift_iff {h : GHom n} (he : Exceptional h) (hs : Strong h)
     (φ : Fin n → ℝ) :
     ExtExc (shiftHom h fun j ↦ heartShift (φ j)) ↔
@@ -135,7 +135,7 @@ theorem ceil_add_one_le_of_gap {x y : ℝ} (hxy : 1 ≤ y - x) : ⌈x⌉ + 1 ≤
 `(ψ, ψ + 1]` are Ext-exceptional for every `ψ` iff `φ_j − φ_i ≥ 1` whenever `i < j` and
 `Hom(E_i, E_j) ≠ 0`.
 
-v3: beyond (cf. l. 921–926) -/
+v3: beyond (cf. l. 1055–1060) -/
 theorem extExceptional_all_windows_iff {h : GHom n} (he : Exceptional h) (hs : Strong h)
     (φ : Fin n → ℝ) :
     (∀ ψ : ℝ, ExtExc (shiftHom h fun j ↦ winShift ψ (φ j))) ↔
@@ -161,7 +161,7 @@ theorem extExceptional_all_windows_iff {h : GHom n} (he : Exceptional h) (hs : S
 /-- `Hom^{≤0}(F[n], G[−k]) = 0` whenever `Hom^{≤0}(F, G) = 0` and `n, k ≥ 0`
 (`Hom^d(F[n], G[−k]) = Hom^{d−n−k}(F, G)`; proof of Prop. `prop:twisted-path`(b)).
 
-v3: l. 2953–2956 -/
+v3: l. 3087–3090 -/
 theorem homLeZero_shift (H : ℤ → ℕ) (hH : ∀ d ≤ 0, H d = 0) {m k : ℤ} (hm : 0 ≤ m) (hk : 0 ≤ k) :
     ∀ d ≤ 0, H (d - m - k) = 0 :=
   fun d hd ↦ hH _ (by omega)
@@ -178,7 +178,7 @@ The paper argues through the first time `t_*` with `b = 1`; the proof here needs
 (and no continuity): if `a_t ≤ 0` then `⌈a_t⌉ = 0 < ⌈b_t⌉`, and if `a_t > 0` then
 `b_t − a_t ≥ 1`.
 
-v3: eq:nu-phases, l. 2836; l. 2934–2940 -/
+v3: eq:nu-phases, l. 2970; l. 3068–3074 -/
 theorem twisted_shifts {a₀ b₀ ϱ a b : ℝ} (hb₀ : 0 < b₀) (hab₀ : b₀ < a₀ + 1) (ha₀ : a₀ + 1 < 1)
     (hϱ : (1 - b₀) / (1 - (a₀ + 1)) ≤ ϱ) (ha : a₀ ≤ a) (hb : b₀ - ϱ * a₀ ≤ b - ϱ * a) :
     heartShift a ≤ 1 ∧ heartShift b ≤ heartShift a - 1 := by
@@ -202,7 +202,7 @@ theorem twisted_shifts {a₀ b₀ ϱ a b : ℝ} (hb₀ : 0 < b₀) (hab₀ : b�
 
 /-- The same from the derivative bounds of the proof: `a′ ≥ 0` and `b′ ≥ ϱ a′` on `[t₀, ∞)`.
 
-v3: l. 2934–2940 -/
+v3: l. 3068–3074 -/
 theorem twisted_shifts_of_deriv {t₀ ϱ : ℝ} {a b a' b' : ℝ → ℝ}
     (hda : ∀ t, t₀ ≤ t → HasDerivAt a (a' t) t) (hdb : ∀ t, t₀ ≤ t → HasDerivAt b (b' t) t)
     (ha' : ∀ t, t₀ ≤ t → 0 ≤ a' t) (hb' : ∀ t, t₀ ≤ t → ϱ * a' t ≤ b' t)
@@ -232,7 +232,7 @@ theorem twisted_shifts_of_deriv {t₀ ϱ : ℝ} {a b a' b' : ℝ → ℝ}
 
 /-- `ϱ` as in the proof exists by eq. `eq:nu-phases`, and `ϱ > 1`.
 
-v3: l. 2915–2916 -/
+v3: l. 3049–3050 -/
 theorem twisted_rho_exists {a b R : ℝ} (_hb : 0 < b) (hab : b < a + 1) (ha : a + 1 < 1)
     (hR : 1 - b < R * (1 - (a + 1))) :
     ∃ ϱ, (1 - b) / (1 - (a + 1)) ≤ ϱ ∧ ϱ < R ∧ 1 < ϱ := by
@@ -244,7 +244,7 @@ theorem twisted_rho_exists {a b R : ℝ} (_hb : 0 < b) (hab : b < a + 1) (ha : a
 `Hom(O(i), O(j)) ≠ 0` for `i ≤ j`, nothing in other degrees or backwards. Only the vanishing
 pattern matters, so the dimensions `h⁰(O(j − i))` are recorded as `1`.
 
-v3: l. 2940–2941 -/
+v3: l. 3074–3075 -/
 def homO3 : GHom 3 := fun i j d ↦ if d = 0 ∧ i ≤ j then 1 else 0
 
 theorem homO3_exceptional : Exceptional homO3 := by
@@ -257,7 +257,7 @@ theorem homO3_strong : Strong homO3 := fun i j d hd ↦ by simp [homO3, hd]
 /-- **Prop. `prop:twisted-path`(b), the gluing condition for `η_t`.** With `k₀ = 2` and the shifts
 of `twisted_shifts`, `O[k₀], O(1)[k₁], O(2)[k₂]` is Ext-exceptional for all `t ≥ t₀`.
 
-v3: prop:twisted-path, l. 2793; l. 2940–2943 -/
+v3: prop:twisted-path, l. 2927; l. 3074–3077 -/
 theorem twisted_extExceptional {t₀ ϱ : ℝ} {a b a' b' : ℝ → ℝ}
     (hda : ∀ t, t₀ ≤ t → HasDerivAt a (a' t) t) (hdb : ∀ t, t₀ ≤ t → HasDerivAt b (b' t) t)
     (ha' : ∀ t, t₀ ≤ t → 0 ≤ a' t) (hb' : ∀ t, t₀ ≤ t → ϱ * a' t ≤ b' t)
@@ -276,13 +276,13 @@ theorem twisted_extExceptional {t₀ ϱ : ℝ} {a b a' b' : ℝ → ℝ}
 middle pair orthogonal (Lemma `lem:ext`), every other forward Hom nonzero. Only the vanishing
 pattern matters, so nonzero dimensions are recorded as `1` (the true ones are in `KunnethTables`).
 
-v3: lem:ext, l. 1629 -/
+v3: lem:ext, l. 1763 -/
 def homP1P1 : GHom 4 := fun i j d ↦
   if d = 0 ∧ i ≤ j ∧ ¬ (i = 1 ∧ j = 2) then 1 else 0
 
 /-- `O, O(1,0), O(0,1), O(1,1)` is exceptional.
 
-v3: lem:ext, l. 1629 -/
+v3: lem:ext, l. 1763 -/
 theorem homP1P1_exceptional : Exceptional homP1P1 := by
   refine ⟨fun i d ↦ ?_, fun i j d hij ↦ ?_⟩
   · by_cases hd : d = 0 <;> fin_cases i <;> simp [homP1P1, hd]
@@ -290,25 +290,25 @@ theorem homP1P1_exceptional : Exceptional homP1P1 := by
 
 /-- `O, O(1,0), O(0,1), O(1,1)` is strong.
 
-v3: lem:ext, l. 1629 -/
+v3: lem:ext, l. 1763 -/
 theorem homP1P1_strong : Strong homP1P1 := fun i j d hd ↦ by simp [homP1P1, hd]
 
 /-- A stability condition with these phases is glued from the collection: some shift is
 Ext-exceptional and has all its phases in one half-open window `(ψ, ψ + 1]` (Macrì, Lemmas 3.14,
 3.16; Collins–Polishchuk, Prop. 2.2; the paper's cited input).
 
-v3: l. 1742–1746 -/
+v3: l. 1876–1880 -/
 def GluedFromShifts {n : ℕ} (h : GHom n) (φ : Fin n → ℝ) : Prop :=
   ∃ a : Fin n → ℤ, ExtExc (shiftHom h a) ∧ ∃ ψ : ℝ, ∀ i, ψ < φ i + a i ∧ φ i + a i ≤ ψ + 1
 
 /-- The phases `φ(O) = 0`, `φ(O(1,0)) = g₁`, `φ(O(0,1)) = g₂`, `φ(O(1,1)) = g₁ + g₂`.
 
-v3: l. 1685–1688 -/
+v3: l. 1819–1822 -/
 def prodPhases (g₁ g₂ : ℝ) : Fin 4 → ℝ := ![0, g₁, g₂, g₁ + g₂]
 
 /-- The case condition of Lemma `lem:prod-path`(3).
 
-v3: lem:prod-path, l. 1690; l. 1702–1709 -/
+v3: lem:prod-path, l. 1824; l. 1836–1843 -/
 def ProdCase (g₁ g₂ : ℝ) : Prop :=
   0 < g₁ ∧ 0 < g₂ ∧
     (g₁ < 1 → g₂ < 1 → 1 < g₁ + g₂) ∧
@@ -327,7 +327,7 @@ theorem exists_window4 (p : Fin 4 → ℝ) (hp : ∀ i j, p i - p j < 1) :
 `|g_a − d| < 1`, `|g_a + g_b − 1 − d| < 1`, `|(g_a − d) − (g_b − 1)| < 1` exists iff
 `{g_a} < g_b` or `{g_a} > 1 − g_b`.
 
-v3: l. 6150–6152 -/
+v3: l. 6590–6592 -/
 theorem mixed_iff {ga gb : ℝ} (hga : 1 ≤ ga) (hgb0 : 0 < gb) (hgb : gb < 1) :
     (∃ d : ℤ, 1 ≤ d ∧ |ga - d| < 1 ∧ |ga + gb - 1 - d| < 1 ∧ |ga - d - (gb - 1)| < 1) ↔
       Int.fract ga < gb ∨ 1 - gb < Int.fract ga := by
@@ -357,7 +357,7 @@ theorem mixed_iff {ga gb : ℝ} (hga : 1 ≤ ga) (hgb0 : 0 < gb) (hgb : gb < 1) 
 `d₁, d₂ ≥ 1`, `d₃ − d₁ ≥ 1`, `d₃ − d₂ ≥ 1` (`O(1,0) → O(1,1)`, `O(0,1) → O(1,1)`; the middle pair
 is orthogonal), and the shifted phases `0, g₁ − d₁, g₂ − d₂, g₁ + g₂ − d₃` in one window.
 
-v3: l. 6140–6143 -/
+v3: l. 6580–6583 -/
 theorem prodGlued_iff_shifts (g₁ g₂ : ℝ) :
     GluedFromShifts homP1P1 (prodPhases g₁ g₂) ↔
       ∃ d₁ d₂ d₃ : ℤ, 1 ≤ d₁ ∧ 1 ≤ d₂ ∧ 1 ≤ d₃ - d₁ ∧ 1 ≤ d₃ - d₂ ∧
@@ -393,7 +393,7 @@ theorem prodGlued_iff_shifts (g₁ g₂ : ℝ) :
 collection iff `g₁, g₂ > 0` and: `g₁ + g₂ > 1` when `g₁, g₂ < 1`; nothing more when
 `g₁, g₂ ≥ 1`; `{g_a} < g_b` or `{g_a} > 1 − g_b` when `g_a ≥ 1 > g_b`.
 
-v3: lem:prod-path, l. 1690; l. 6137–6155 -/
+v3: lem:prod-path, l. 1824; l. 6577–6595 -/
 theorem prodGlued_iff (g₁ g₂ : ℝ) :
     GluedFromShifts homP1P1 (prodPhases g₁ g₂) ↔ ProdCase g₁ g₂ := by
   rw [prodGlued_iff_shifts]
@@ -460,7 +460,7 @@ theorem prodGlued_iff (g₁ g₂ : ℝ) :
 
 /-- **On the diagonal `q₁ = q₂`** (`g₁ = g₂ = g`) the glued set is `g > 1/2`.
 
-v3: l. 1708–1709; l. 6154–6155 -/
+v3: l. 1842–1843; l. 6594–6595 -/
 theorem prodGlued_diag_iff (g : ℝ) : GluedFromShifts homP1P1 (prodPhases g g) ↔ 1 / 2 < g := by
   rw [prodGlued_iff]
   constructor

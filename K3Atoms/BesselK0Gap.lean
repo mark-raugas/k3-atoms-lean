@@ -64,7 +64,7 @@ open scoped Real Interval
 /-- `ρ(w) = 1 + iπ I₀(w)/K₀(w)`; on the upper half-plane `ρ = K₀(we^{−iπ})/K₀(w)`
 (`gapRho_eq`), on the positive axis it is the boundary value.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 noncomputable def gapRho (w : ℂ) : ℂ := 1 + π * I * besselI 0 w / besselK₀ w
 
 theorem gapRho_eq {w : ℂ} (hw : 0 < w.im) : gapRho w = besselK₀ (-w) / besselK₀ w := by
@@ -143,7 +143,7 @@ theorem tendsto_gapRho : Tendsto gapRho (𝓝[≠] 0) (𝓝 1) := by
 /-- **Normalising a continuous angle.** If `θ` is continuous on `(0, ∞)` and `e^{iθ} → 1` at
 `0⁺`, then `θ − 2πn → 0` at `0⁺` for some integer `n`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem exists_tendsto_sub_of_tendsto_exp {θ : ℝ → ℝ} (hθ : ContinuousOn θ (Ioi 0))
     (h : Tendsto (fun τ ↦ exp (θ τ * I)) (𝓝[>] 0) (𝓝 1)) :
     ∃ n : ℤ, Tendsto (fun τ ↦ θ τ - n * (2 * π)) (𝓝[>] 0) (𝓝 0) := by
@@ -193,7 +193,7 @@ theorem exists_tendsto_sub_of_tendsto_exp {θ : ℝ → ℝ} (hθ : ContinuousOn
 logarithmic derivative `ℓ` and `ρ → 1` at `0⁺`, then `ρ = |ρ| e^{iθ}` for a continuous `θ` with
 `θ → 0` at `0⁺` and `θ′ = Im ℓ`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem exists_lift {ρ ℓ : ℝ → ℂ} (hℓ : ContinuousOn ℓ (Ioi 0))
     (hρ : ∀ τ, 0 < τ → HasDerivAt ρ (ρ τ * ℓ τ) τ) (hρ0 : ∀ τ, 0 < τ → ρ τ ≠ 0)
     (hlim : Tendsto ρ (𝓝[>] 0) (𝓝 1)) :
@@ -296,7 +296,7 @@ theorem tendsto_ray_zero (ψ : ℝ) : Tendsto (ray ψ) (𝓝[>] 0) (𝓝[≠] 0)
 /-- **The gap along a ray** of angle `ψ ∈ [0, π)`: a continuous `g` on `(0, ∞)` with `g → 0` at
 `0⁺`, `ρ(τe^{iψ}) = |ρ| e^{iπ g(τ)}` and `g′ = Re F(τe^{iψ})/τ`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem exists_gap {ψ : ℝ} (hψ0 : 0 ≤ ψ) (hψπ : ψ < π) :
     ∃ g : ℝ → ℝ, ContinuousOn g (Ioi 0) ∧ Tendsto g (𝓝[>] 0) (𝓝 0) ∧
       (∀ τ, 0 < τ → gapRho (ray ψ τ) = ‖gapRho (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I)) ∧
@@ -341,7 +341,7 @@ theorem exists_gap {ψ : ℝ} (hψ0 : 0 ≤ ψ) (hψπ : ψ < π) :
 continuous lift `g` of `(1/π) arg (K₀(we^{−iπ})/K₀(w))` along the ray with `g → 0` at `0⁺` (the
 three ray-specific fields of `K0Input`).
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem exists_gap_lift {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π) :
     ∃ g : ℝ → ℝ, (∀ τ : ℝ, 0 < τ → besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ) =
       ‖besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I)) ∧
@@ -367,7 +367,7 @@ along the ray `w = τe^{iψ}`, `0 < ψ < π`, is real-analytic on `(0, ∞)`. Ne
 `π g(τ) = π g(τ₁) + Im log (ρ(τ)/ρ(τ₁))` with `ρ = K₀(−w)/K₀(w)` holomorphic and nonvanishing on the
 upper half-plane.
 
-v3: lem:gap-monotone, l. 1378; l. 1415 -/
+v3: lem:gap-monotone, l. 1512; l. 1549 -/
 theorem analyticOnNhd_gap {g : ℝ → ℝ} {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π)
     (lift : ∀ τ : ℝ, 0 < τ → besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ) =
       ‖besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I))
@@ -464,7 +464,7 @@ theorem intervalIntegrable_arc {ψ R : ℝ} (hψ0 : 0 ≤ ψ) (hψπ : ψ ≤ π
 integrand on the ray, the boundary integrand on the positive axis and the arcs at radii `r`,
 `R`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem rect_relation {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π) {r R : ℝ} (hr : 0 < r) (hR : 0 < R) :
     (∫ x in Real.log r..Real.log R, (gapF (Real.exp x)).re) -
       (∫ x in Real.log r..Real.log R, (gapF (ray ψ (Real.exp x))).re) -
@@ -543,7 +543,7 @@ theorem rect_relation {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π) {r R : ℝ} (
 /-- `S(w) = −i e^{−2w} ρ(w)`, so that `ρ = i e^{2w} S`; on the upper half-plane
 `S = Q(−w)/Q(w)` with `Q(z) = z^{1/2} e^z K₀(z)` (`gapS_eq`).
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 noncomputable def gapS (w : ℂ) : ℂ := -I * gapRho w * exp (-2 * w)
 
 theorem cpow_half_mul_self {w : ℂ} (hw : w ≠ 0) : w ^ (1 / 2 : ℂ) * w ^ (1 / 2 : ℂ) = w := by
@@ -574,7 +574,7 @@ theorem gapS_eq {w : ℂ} (hw : 0 < w.im) : gapS w = besselK₀Q (-w) / besselK�
 /-- `S → 1` uniformly at infinity in the upper half-plane:
 `|S(w) − 1| ≤ C/|w|`, from `BesselK0Uniform.norm_besselK₀Q_sub_le`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem exists_norm_gapS_sub_one_le :
     ∃ C R₀ : ℝ, 0 < R₀ ∧ ∀ w : ℂ, 0 < w.im → R₀ ≤ ‖w‖ → ‖gapS w - 1‖ ≤ C / ‖w‖ := by
   set K : ℝ := 15 * √2 * rotConst with hKdef
@@ -661,7 +661,7 @@ theorem arg_gapS_ofReal {x : ℝ} (hx : 0 < x) :
 `0 < y ≤ ψ`, then `2w + log S(w)` is a primitive of `−πF(Re^{iy})` along the arc, and
 `−π ∫₀^ψ Im F(Re^{iy}) dy = 2R sin ψ + arg S(Re^{iψ}) − arg S(R)`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem arc_integral {ψ R : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π) (hR : 0 < R)
     (hS : ∀ y ∈ Ioc 0 ψ, gapS (ray y R) ∈ slitPlane) :
     -π * ∫ y in (0 : ℝ)..ψ, (gapF (ray y R)).im =
@@ -747,7 +747,7 @@ theorem tendsto_arc_zero {ψ : ℝ} (hψ0 : 0 < ψ) :
 `g(R) − (2/π) R sin ψ = 1/2 + (1/π) arg S(Re^{iψ})` for all large `R`, where
 `S = Q(−w)/Q(w)` satisfies `|S − 1| ≤ C/R ≤ 1/2`.
 
-v3: beyond (cf. lem:gap-monotone, l. 1378) -/
+v3: beyond (cf. lem:gap-monotone, l. 1512) -/
 theorem gap_sub_eq_besselK₀ {g : ℝ → ℝ} {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π)
     (lift : ∀ τ : ℝ, 0 < τ → besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ) =
       ‖besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I))
@@ -847,7 +847,7 @@ on an annular sector reduces the constant to the positive axis, where `arg S = a
 exactly, `ρ = i e^{2w} S`, `S = Q(−w)/Q(w)`; only the first-order uniform asymptotics of `K₀`
 are used.
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 theorem abs_gap_sub_le_besselK₀ {g : ℝ → ℝ} {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π)
     (lift : ∀ τ : ℝ, 0 < τ → besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ) =
       ‖besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I))
@@ -869,7 +869,7 @@ theorem abs_gap_sub_le_besselK₀ {g : ℝ → ℝ} {ψ : ℝ} (hψ0 : 0 < ψ) (
 
 /-- **The constant `1/2` of Lemma `lem:gap-monotone`**: `g(τ) − (2/π) τ sin ψ → 1/2`.
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 theorem tendsto_gap_sub_besselK₀ {g : ℝ → ℝ} {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π)
     (lift : ∀ τ : ℝ, 0 < τ → besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ) =
       ‖besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I))
@@ -898,7 +898,7 @@ gap `g`, a continuous lift of `(1/π) arg (K₀(we^{−iπ})/K₀(w))` along the
 v3-note: `K₀ := Complex.besselK₀`, `I₀ := Complex.besselI 0`; no hypotheses remain. The
 symmetry `τ₀(π − ψ) = τ₀(ψ)` is `K0Input.τ₀_reflect`; real-analyticity is `analyticOnNhd_gap`.
 
-v3: lem:gap-monotone, l. 1378; l. 1415 -/
+v3: lem:gap-monotone, l. 1512; l. 1549 -/
 theorem gap_monotone_besselK₀' {ψ : ℝ} (hψ0 : 0 < ψ) (hψπ : ψ < π) :
     ∃ g : ℝ → ℝ, (∀ τ : ℝ, 0 < τ → besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ) =
       ‖besselK₀ (-ray ψ τ) / besselK₀ (ray ψ τ)‖ * exp ((π * g τ : ℝ) * I)) ∧

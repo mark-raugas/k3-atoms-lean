@@ -4,7 +4,7 @@ import Mathlib
 # Linear-algebra core of the conjugation argument
 
 Supports, in arXiv:2608.12191 (v3), the statement that `D` has no zero at real `(a, b)`
-(v3: l. 5159–5161). For real `(a, b)`, `y₃(x) = conj y₂(x̄)` and
+(v3: l. 5426–5428). For real `(a, b)`, `y₃(x) = conj y₂(x̄)` and
 `W[y₀, y₂] = conj W[y₀, y₃]`; both vanishing would make `y₂`, `y₃` proportional to `y₀`,
 hence `W[y₂, y₃] = 0`, contradicting `|W[y_k, y_{k+1}]| = 2` (Sibuya).
 
@@ -51,7 +51,7 @@ theorem wr_eq_zero_of_dep {K : Type*} [Field K] (y₀ y₂ y₃ : K × K) (h₀ 
 /-- Contrapositive form: if the adjacent Wronskian `W[y₂, y₃]` is nonzero, the two
 skip-Wronskians `W[y₀, y₂]`, `W[y₀, y₃]` cannot both vanish.
 
-v3: l. 5159–5161; l. 5181–5183 -/
+v3: l. 5426–5428; l. 5448–5450 -/
 theorem not_both_zero {K : Type*} [Field K] (y₀ y₂ y₃ : K × K) (h₀ : y₀ ≠ 0)
     (hadj : wr y₂ y₃ ≠ 0) : ¬ (wr y₀ y₂ = 0 ∧ wr y₀ y₃ = 0) :=
   fun h ↦ hadj (wr_eq_zero_of_dep y₀ y₂ y₃ h₀ h.1 h.2)
@@ -59,7 +59,7 @@ theorem not_both_zero {K : Type*} [Field K] (y₀ y₂ y₃ : K × K) (h₀ : y�
 /-- Over `ℂ` with conjugate-symmetric data: if `W[y₀, y₃] = conj W[y₀, y₂]` then one vanishes
 iff the other does, so with `W[y₂, y₃] ≠ 0` neither vanishes.
 
-v3: l. 5159–5161; l. 5181–5183 -/
+v3: l. 5426–5428; l. 5448–5450 -/
 theorem conj_pair_ne_zero (y₀ y₂ y₃ : ℂ × ℂ) (h₀ : y₀ ≠ 0) (hadj : wr y₂ y₃ ≠ 0)
     (hconj : wr y₀ y₃ = (starRingEnd ℂ) (wr y₀ y₂)) : wr y₀ y₂ ≠ 0 := by
   intro h2

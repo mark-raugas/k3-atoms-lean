@@ -6,16 +6,18 @@ import K3Atoms.DetHadamard
 /-!
 # Results conditional on the hypothesis `(H_WKB)`
 
-Supports, in arXiv:2608.12191 (v3), §`subsec:det-zeta` and the results tagged "under (H_WKB)":
-eq. `eq:det-zeta0`, Prop. `prop:det-log2` and Cor. `cor:det-golden`, together with
-eq. `eq:det-zeta-real`.
+Supports, in arXiv:2608.12191 (v3), §`subsec:det-zeta`: eq. `eq:det-zeta0`, Prop.
+`prop:det-log2` and Cor. `cor:det-golden`, together with eq. `eq:det-zeta-real`.
 
-`(H_WKB)` is the uniform all-orders WKB hypothesis of Prop. `prop:det-log2`: on the symmetric
-slice `b = 0`, `ħ = 1`, the WKB expansion of the Sibuya-normalised subdominant solutions
-`y₀`, `y₂` holds to all orders at the points of the strip `Σ` of Lemma `lem:det-strip`, with
-actions regularised at infinity in `S₀` and `S₂`. The paper uses it through three
-consequences for the canonical large-`a` expansion of `log D` along the positive axis, which
-are the fields of `HWKB.Hyp` (proof of Prop. `prop:det-log2`, steps (i)–(iii)):
+`(H_WKB)` is the uniform all-orders WKB hypothesis under which the first upload of v3 stated
+these results: on the symmetric slice `b = 0`, `ħ = 1`, the WKB expansion of the
+Sibuya-normalised subdominant solutions `y₀`, `y₂` holds to all orders at the points of the strip
+`Σ` of Lemma `lem:det-strip`, with actions regularised at infinity in `S₀` and `S₂`. In v3 as
+replaced (the text the `v3:` tags cite) it is Theorem `thm:det-lg` (App. `app:det-lg`), and the
+results above are unconditional; here it stays a hypothesis, whose leading-order form `WKBLead`
+is derived in `K3Atoms.DetLG` and `K3Atoms.DetLGMain`. It is used through three consequences
+for the canonical large-`a` expansion of `log D` along the positive axis, which are the fields of
+`HWKB.Hyp` (the conclusions `ζ_D(0) = 0`, `κ₁ = 0` and `|e^{κ₀}| = 2` of Prop. `prop:det-log2`):
 
 * `no_log`: no `log a` term (every term of the quantum period is `a`-homogeneous of exponent
   `5/4 − 5k/2`; `κ_log = 0`);
@@ -39,8 +41,12 @@ Under these, with all algebra proved here:
 * `det_zeta0`: `ζ_D(0) = 0` (eq. `eq:det-zeta0`);
 * `det_log2`: `κ₁ = 0`, `Re κ₀ = log 2`, and `|D(a)| = 2|Δ_ζ(a)|` (Prop. `prop:det-log2`);
 * `zeta_deriv_real`: `ζ_D′(0) ∈ ℝ` (eq. `eq:det-zeta-real`);
+* `det_golden_re`: the unconditional part (i) of Cor. `cor:det-golden`, on `DetDataCore` under
+  `HypBase` (no reflection): `Re ζ_D′(0) = −log φ`, `e^{κ₀ − ζ_D′(0)} = 2φ e^{iπ/10}`;
+  `WKBLead.det_golden_re_wkb` from `(H_WKB)` at leading order over `DetAsympCore`;
 * `det_golden`: `ζ_D′(0) = −log φ`, `e^{κ₀} = 2e^{iπ/10}`, `κ₀ ≡ log 2 + iπ/10 (mod 2πi)`
-  (Cor. `cor:det-golden`);
+  (Cor. `cor:det-golden`, part (ii), with the reflection: `det_golden_re` plus
+  `Im ζ_D′(0) = 0`, `det_golden_of_im`);
 * `det_anomaly`, `det_anomaly_vanishes`: the scaling anomaly `(4/5) ζ_D(0) log ħ` of
   eq. `eq:det-anomaly`, and its vanishing under `(H_WKB)`.
 
@@ -122,7 +128,7 @@ open scoped goldenRatio
 the Hadamard factorisation and the normalisation of `Δ_ζ` (see `DetDataCore`) and the
 reflection of `ζ_D` (see `DetData`).
 
-v3: eq:det-kappa, l. 4862; eq:det-D0, l. 5379 -/
+v3: eq:det-kappa, l. 5034; eq:det-D0, l. 5658 -/
 structure DetDataBase where
   /-- `D(a) = W[y₀, y₂](a, 0)`. -/
   D : ℂ → ℂ
@@ -160,7 +166,7 @@ structure DetDataBase where
 /-- `DetDataBase` with the Hadamard factorisation and the normalisation of `Δ_ζ`; both are derived
 from the zeros by `DetDataBase.ofZeroData`.
 
-v3: eq:det-kappa, l. 4862; eq:det-zetanorm, l. 4850 -/
+v3: eq:det-kappa, l. 5034; eq:det-zetanorm, l. 5022 -/
 structure DetDataCore extends DetDataBase where
   /-- Hadamard factorisation `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)` (eq. `eq:det-kappa`). -/
   hadamard : ∀ a, D a = exp (κ₀ + κ₁ * a) * Δζ a
@@ -173,7 +179,7 @@ structure DetDataCore extends DetDataBase where
 multiplicity), and `κ₀`, `κ₁` are the paper's `log D(0) + ζ_D′(0)` and `D′(0)/D(0) − ζ_D(1)`, then
 both `hadamard` and `zetanorm_zero` hold, by `K3Atoms.DetHadamard.hadamard_of_zeroData`.
 
-v3: eq:det-kappa, l. 4862; eq:det-zetanorm, l. 4850 -/
+v3: eq:det-kappa, l. 5034; eq:det-zetanorm, l. 5022 -/
 def DetDataBase.ofZeroData (B : DetDataBase) {ι : Type*} (Z : ZetaReflection.ZeroData ι)
     (hσ : Z.σ₀ < 2) (hD : Differentiable ℂ B.D) {ρ : ℝ} (hρ : ρ < 2)
     (hDo : TauCeti.OrderLE B.D ρ)
@@ -191,7 +197,7 @@ def DetDataBase.ofZeroData (B : DetDataBase) {ι : Type*} (Z : ZetaReflection.Ze
 
 /-- The determinant data on the symmetric slice and the classical (cited) facts about them.
 
-v3: eq:det-kappa, l. 4862; eq:det-D0, l. 5379; eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-kappa, l. 5034; eq:det-D0, l. 5658; eq:det-zeta-refl, l. 5687 -/
 structure DetData extends DetDataCore where
   /-- `ζ_D` is differentiable at `0`, with derivative `ζ_D′(0)`; derived from the continuation by
   `DetDataCore.ofZeros`. -/
@@ -209,7 +215,7 @@ branch condition `arg λ < 3π/5`) satisfy both reflection fields, by
 `ζ'₀ = ζ_D′(0)`, the regularity of `ζ_D` at `0` also follows, since the continuation is
 holomorphic on an open set containing `0`.
 
-v3: eq:det-zeta-refl, l. 5408; lem:det-reflection, l. 5165 -/
+v3: eq:det-zeta-refl, l. 5687; lem:det-reflection, l. 5432 -/
 def DetDataCore.ofZeros (X : DetDataCore) {ι : Type*} (Z : ZetaReflection.ZeroData ι)
     (C : ZetaReflection.ZetaContinuation Z X.ζ) (hζ'₀ : X.ζ'₀ = deriv X.ζ 0) :
     DetData where
@@ -225,7 +231,7 @@ def DetDataCore.ofZeros (X : DetDataCore) {ι : Type*} (Z : ZetaReflection.ZeroD
 product over a zero family `Z` with `σ₀ < 2`, `ζ_D` the continuation of the zeta function of `Z`,
 `ζ'₀ = ζ_D′(0)`, the paper's `κ₀`, `κ₁`, and `D` entire of order `< 2` with zeros the `−λ_i`.
 
-v3: eq:det-kappa, l. 4862; eq:det-zetanorm, l. 4850; eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-kappa, l. 5034; eq:det-zetanorm, l. 5022; eq:det-zeta-refl, l. 5687 -/
 def DetDataBase.ofZeroFamily (B : DetDataBase) {ι : Type*} (Z : ZetaReflection.ZeroData ι)
     (C : ZetaReflection.ZetaContinuation Z B.ζ) (hσ : Z.σ₀ < 2) (hD : Differentiable ℂ B.D)
     {ρ : ℝ} (hρ : ρ < 2) (hDo : TauCeti.OrderLE B.D ρ)
@@ -235,9 +241,10 @@ def DetDataBase.ofZeroFamily (B : DetDataBase) {ι : Type*} (Z : ZetaReflection.
     (hκ₁ : B.κ₁ = DetHadamard.kappa1 B.D (B.ζ 1)) (hζ'₀ : B.ζ'₀ = deriv B.ζ 0) : DetData :=
   (B.ofZeroData Z hσ hD hρ hDo hzeros hΔ hκ₀ hκ₁).ofZeros Z C hζ'₀
 
-/-- **`(H_WKB)`**, through the three consequences the paper uses (see the module docstring).
+/-- **`(H_WKB)`**, through its three consequences, the conclusions `ζ_D(0) = 0`, `κ₁ = 0` and
+`|e^{κ₀}| = 2` of Prop. `prop:det-log2` (see the module docstring).
 
-v3: l. 5530–5540 -/
+v3: prop:det-log2, l. 5791 -/
 structure Hyp (X : DetData) : Prop where
   /-- No `log a` term in the expansion of `log D`. -/
   no_log : X.cLogD = 0
@@ -246,6 +253,82 @@ structure Hyp (X : DetData) : Prop where
   /-- The constant term has real part `log 2`. -/
   const_re : X.c0D.re = Real.log 2
 
+/-- **`(H_WKB)` through its three consequences, over `DetDataBase`**: the fields of `Hyp`, stated
+for data without the Hadamard factorisation and without the reflection of `ζ_D` (`Hyp.toHypBase`).
+The unconditional part of Cor. `cor:det-golden` (`det_golden_re`) is proved from it.
+
+v3: prop:det-log2, l. 5791 -/
+structure HypBase (X : DetDataBase) : Prop where
+  /-- No `log a` term in the expansion of `log D`. -/
+  no_log : X.cLogD = 0
+  /-- No `a¹` term in the expansion of `log D`. -/
+  no_linear : X.c1D = 0
+  /-- The constant term has real part `log 2`. -/
+  const_re : X.c0D.re = Real.log 2
+
+/-- `Hyp` restricted to the base data. -/
+theorem Hyp.toHypBase {X : DetData} (H : Hyp X) : HypBase X.toDetDataBase :=
+  ⟨H.no_log, H.no_linear, H.const_re⟩
+
+/-- **eq. `eq:det-zeta0` from `HypBase`**: `ζ_D(0) = 0`, using only `expansion_kappa` and
+`voros_log` (no Hadamard factorisation, no reflection).
+
+v3: eq:det-zeta0, l. 4994 -/
+theorem det_zeta0_base {B : DetDataBase} (H : HypBase B) : B.ζ 0 = 0 := by
+  rw [← B.voros_log, ← B.expansion_kappa.1, H.no_log]
+
+/-- **Prop. `prop:det-log2` from `HypBase`**: `κ₁ = 0`, `Re κ₀ = log 2`, and
+`|D(a)| = 2|Δ_ζ(a)|`, on `DetDataCore` (Hadamard factorisation, no reflection).
+
+v3: prop:det-log2, l. 5791 -/
+theorem det_log2_core {Y : DetDataCore} (H : HypBase Y.toDetDataBase) :
+    Y.κ₁ = 0 ∧ Y.κ₀.re = Real.log 2 ∧ ∀ a, ‖Y.D a‖ = 2 * ‖Y.Δζ a‖ := by
+  obtain ⟨h0, h1⟩ := Y.voros_canonical (det_zeta0_base H)
+  obtain ⟨-, hc0, hc1⟩ := Y.expansion_kappa
+  have hk1 : Y.κ₁ = 0 := by linear_combination H.no_linear - hc1 - h1
+  have hk0 : Y.κ₀.re = Real.log 2 := by
+    rw [← H.const_re, hc0, h0, add_zero]
+  refine ⟨hk1, hk0, fun a ↦ ?_⟩
+  rw [Y.hadamard, hk1, zero_mul, add_zero, norm_mul, norm_exp, hk0, Real.exp_log (by norm_num)]
+
+/-- **Cor. `cor:det-golden`, part (i), without the reflection**: on `DetDataCore` (Sibuya's
+`D(0)`, the Hadamard factorisation, `Δ_ζ(0) = e^{−ζ_D′(0)}`, the Voros fields; no `zeta_refl`,
+`zeta_refl_one`, `zeta_hasDerivAt`) under `HypBase`: `Re ζ_D′(0) = −log φ`,
+`e^{κ₀ − ζ_D′(0)} = D(0) = 2φ e^{iπ/10}`, and
+`κ₀ − ζ_D′(0) = log 2 + log φ + iπ/10 + 2πik` for some `k ∈ ℤ`. From `|e^{κ₀}| = 2` and
+`κ₁ = 0` (`det_log2_core`), `D(0) = e^{κ₀} e^{−ζ_D′(0)}` and `|D(0)| = |1 + ω|·2 = 2φ`
+(`golden_algebra_re`).
+
+v3-note: v3 splits Cor. `cor:det-golden` into (i) this unconditional part and
+(ii) the part needing the zero sectors (`det_golden_of_im`, `det_golden`).
+
+v3: cor:det-golden, l. 5824 -/
+theorem det_golden_re {Y : DetDataCore} (H : HypBase Y.toDetDataBase) :
+    Y.ζ'₀.re = -Real.log φ ∧ exp (Y.κ₀ - Y.ζ'₀) = 2 * φ * e10 ∧
+      ∃ k : ℤ, Y.κ₀ - Y.ζ'₀ =
+        Real.log 2 + Real.log φ + Real.pi * I / 10 + k * (2 * Real.pi * I) := by
+  obtain ⟨hk1, hk0, -⟩ := det_log2_core H
+  have hnorm : ‖exp Y.κ₀‖ = 2 := by rw [norm_exp, hk0, Real.exp_log (by norm_num)]
+  have hD : D00 = exp Y.κ₀ * exp (-Y.ζ'₀) := by
+    rw [← one_add_omega_mul_wronskian, ← Y.sibuya, Y.hadamard, hk1, zero_mul, add_zero,
+      Y.zetanorm_zero]
+  exact golden_algebra_re hnorm hD
+
+/-- **Cor. `cor:det-golden`, part (ii), given `Im ζ_D′(0) = 0`**: on `DetDataCore` under
+`HypBase`, if `ζ_D′(0) ∈ ℝ` then `ζ_D′(0) = −log φ`, `e^{κ₀} = 2e^{iπ/10}`, and
+`κ₀ = log 2 + iπ/10 + 2πik` for some `k ∈ ℤ` (`det_golden_re` and `golden_algebra_of_im`). The
+reality of `ζ_D′(0)` is where the reflection, i.e. the zero sectors, enters (`det_golden`).
+
+v3-note: v3 splits Cor. `cor:det-golden`; this is part (ii) with the input
+`Im ζ_D′(0) = 0` (from the zero sectors) made explicit.
+
+v3: cor:det-golden, l. 5824; eq:det-golden, l. 5832 -/
+theorem det_golden_of_im {Y : DetDataCore} (H : HypBase Y.toDetDataBase) (him : Y.ζ'₀.im = 0) :
+    Y.ζ'₀ = -(Real.log φ : ℂ) ∧ exp Y.κ₀ = 2 * e10 ∧
+      ∃ k : ℤ, Y.κ₀ = Real.log 2 + Real.pi * I / 10 + k * (2 * Real.pi * I) := by
+  obtain ⟨hre, -, hk⟩ := det_golden_re H
+  exact golden_algebra_of_im hre him hk
+
 variable {X : DetData}
 
 /-- **eq. `eq:det-zeta0` under `(H_WKB)`**: `ζ_D(0) = 0`.
@@ -253,9 +336,8 @@ variable {X : DetData}
 v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
 `HypWKB.det_zeta0_wkb`.
 
-v3: eq:det-zeta0, l. 4835 -/
-theorem det_zeta0 (H : Hyp X) : X.ζ 0 = 0 := by
-  rw [← X.voros_log, ← X.expansion_kappa.1, H.no_log]
+v3: eq:det-zeta0, l. 4994 -/
+theorem det_zeta0 (H : Hyp X) : X.ζ 0 = 0 := det_zeta0_base H.toHypBase
 
 /-- **Prop. `prop:det-log2` under `(H_WKB)`**: `κ₁ = 0`, `Re κ₀ = log 2`, and
 `|D(a)| = 2|Δ_ζ(a)|` for all `a`.
@@ -263,16 +345,10 @@ theorem det_zeta0 (H : Hyp X) : X.ζ 0 = 0 := by
 v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
 `HypWKB.det_log2_wkb`.
 
-v3: prop:det-log2, l. 5496 -/
+v3: prop:det-log2, l. 5791 -/
 theorem det_log2 (H : Hyp X) :
-    X.κ₁ = 0 ∧ X.κ₀.re = Real.log 2 ∧ ∀ a, ‖X.D a‖ = 2 * ‖X.Δζ a‖ := by
-  obtain ⟨h0, h1⟩ := X.voros_canonical (det_zeta0 H)
-  obtain ⟨-, hc0, hc1⟩ := X.expansion_kappa
-  have hk1 : X.κ₁ = 0 := by linear_combination H.no_linear - hc1 - h1
-  have hk0 : X.κ₀.re = Real.log 2 := by
-    rw [← H.const_re, hc0, h0, add_zero]
-  refine ⟨hk1, hk0, fun a ↦ ?_⟩
-  rw [X.hadamard, hk1, zero_mul, add_zero, norm_mul, norm_exp, hk0, Real.exp_log (by norm_num)]
+    X.κ₁ = 0 ∧ X.κ₀.re = Real.log 2 ∧ ∀ a, ‖X.D a‖ = 2 * ‖X.Δζ a‖ :=
+  det_log2_core H.toHypBase
 
 /-- **eq. `eq:det-zeta-real` under `(H_WKB)`**: `ζ_D′(0) ∈ ℝ`; unconditionally,
 `ζ_D(1) ∈ e^{iπ/5} ℝ`.
@@ -280,7 +356,7 @@ theorem det_log2 (H : Hyp X) :
 v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
 `HypWKB.zeta_deriv_real_wkb`.
 
-v3: eq:det-zeta-real, l. 5417 -/
+v3: eq:det-zeta-real, l. 5708 -/
 theorem zeta_deriv_real (H : Hyp X) :
     X.ζ'₀.im = 0 ∧ ∃ r : ℝ, X.ζ 1 = r * e10 ^ 2 := by
   obtain ⟨-, -, h3, h4⟩ :=
@@ -291,36 +367,29 @@ theorem zeta_deriv_real (H : Hyp X) :
 `κ₀ = log 2 + iπ/10 + 2πik` for some `k ∈ ℤ`.
 
 v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
-`HypWKB.det_golden_wkb`.
+`HypWKB.det_golden_wkb`. v3 splits Cor. `cor:det-golden` into (i) an
+unconditional part (`det_golden_re`) and (ii) the part needing the zero sectors; this is (ii),
+derived as (i) plus `Im ζ_D′(0) = 0` from the reflection (`zeta_deriv_real`,
+`det_golden_of_im`).
 
-v3: cor:det-golden, l. 5543; eq:det-golden, l. 5545 -/
+v3: cor:det-golden, l. 5824; eq:det-golden, l. 5832 -/
 theorem det_golden (H : Hyp X) :
     X.ζ'₀ = -(Real.log φ : ℂ) ∧ exp X.κ₀ = 2 * e10 ∧
-      ∃ k : ℤ, X.κ₀ = Real.log 2 + Real.pi * I / 10 + k * (2 * Real.pi * I) := by
-  obtain ⟨hk1, hk0, -⟩ := det_log2 H
-  have him := (zeta_deriv_real H).1
-  set z : ℝ := X.ζ'₀.re
-  have hz : X.ζ'₀ = (z : ℂ) := Complex.ext (by simp [z]) (by simp [him])
-  have hnorm : ‖exp X.κ₀‖ = 2 := by rw [norm_exp, hk0, Real.exp_log (by norm_num)]
-  have hD : D00 = exp X.κ₀ * (Real.exp (-z) : ℂ) := by
-    rw [← one_add_omega_mul_wronskian, ← X.sibuya, X.hadamard, hk1, zero_mul, add_zero,
-      X.zetanorm_zero, hz, ofReal_exp]
-    push_cast; ring_nf
-  obtain ⟨hz', hexp, hκ⟩ := golden_algebra hnorm hD
-  exact ⟨by rw [hz, hz']; push_cast; ring, hexp, hκ⟩
+      ∃ k : ℤ, X.κ₀ = Real.log 2 + Real.pi * I / 10 + k * (2 * Real.pi * I) :=
+  det_golden_of_im H.toHypBase (zeta_deriv_real H).1
 
 /-! ### eq. `eq:det-anomaly`: the scaling anomaly -/
 
 /-- `ζ_{D,ħ}(s) = ħ^{−4s/5} ζ_{D,1}(s)` for `ħ > 0` (principal branch, `ħ^{w} = e^{w log ħ}`).
 
-v3: l. 4871–4873 -/
+v3: l. 5043–5045 -/
 noncomputable def zetaScaled (ħ : ℝ) (ζ₁ : ℂ → ℂ) (s : ℂ) : ℂ :=
   exp (-(4 * s / 5) * (Real.log ħ : ℂ)) * ζ₁ s
 
 /-- **eq. `eq:det-anomaly`.** `ζ_{D,ħ}′(0) = ζ_{D,1}′(0) − (4/5) ζ_{D,1}(0) log ħ` and
 `ζ_{D,ħ}(1) = ħ^{−4/5} ζ_{D,1}(1)`; so the anomaly vanishes iff `ζ_{D,1}(0) = 0`.
 
-v3: eq:det-anomaly, l. 4875 -/
+v3: eq:det-anomaly, l. 5047 -/
 theorem det_anomaly {ħ : ℝ} (hħ : 0 < ħ) (ζ₁ : ℂ → ℂ) {d : ℂ} (hd : HasDerivAt ζ₁ d 0) :
     HasDerivAt (zetaScaled ħ ζ₁) (d - 4 / 5 * ζ₁ 0 * (Real.log ħ : ℂ)) 0 ∧
       zetaScaled ħ ζ₁ 1 = ((ħ ^ (-(4 / 5 : ℝ)) : ℝ) : ℂ) * ζ₁ 1 := by
@@ -343,7 +412,7 @@ theorem det_anomaly {ħ : ℝ} (hħ : 0 < ħ) (ζ₁ : ℂ → ℂ) {d : ℂ} (h
 v3-note: Given the abstract `Hyp` (near repackaging); the faithful version from `HypWKB` is
 `HypWKB.det_anomaly_vanishes_wkb`.
 
-v3: eq:det-anomaly, l. 4875 -/
+v3: eq:det-anomaly, l. 5047 -/
 theorem det_anomaly_vanishes (H : Hyp X) {ħ : ℝ} (hħ : 0 < ħ) :
     HasDerivAt (zetaScaled ħ X.ζ) X.ζ'₀ 0 := by
   have := (det_anomaly hħ X.ζ X.zeta_hasDerivAt).1
@@ -579,7 +648,7 @@ theorem eq_of_exp_eq_one {h : ℝ → ℂ} (hc : ContinuousOn h (Set.Ioi 0))
 Hadamard factorisation and the normalisation of `Δ_ζ` (see `DetAsympCore`) and the reflection
 of `ζ_D` (see `DetAsymp`).
 
-v3: eq:det-kappa, l. 4862; eq:det-D0, l. 5379 -/
+v3: eq:det-kappa, l. 5034; eq:det-D0, l. 5658 -/
 structure DetAsympBase where
   /-- The determinant `D(a) = W[y₀, y₂](a, 0)`. -/
   D : ℂ → ℂ
@@ -625,7 +694,7 @@ structure DetAsympBase where
 /-- `DetAsympBase` with the Hadamard factorisation and the normalisation of `Δ_ζ`; both are derived
 from the zeros by `DetAsympBase.ofZeroData`.
 
-v3: eq:det-kappa, l. 4862; eq:det-zetanorm, l. 4850 -/
+v3: eq:det-kappa, l. 5034; eq:det-zetanorm, l. 5022 -/
 structure DetAsympCore extends DetAsympBase where
   /-- Hadamard factorisation `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)` (eq. `eq:det-kappa`). -/
   hadamard : ∀ a, D a = exp (κ₀ + κ₁ * a) * Δζ a
@@ -638,7 +707,7 @@ structure DetAsympCore extends DetAsympBase where
 multiplicity), and `κ₀`, `κ₁` are the paper's `log D(0) + ζ_D′(0)` and `D′(0)/D(0) − ζ_D(1)`, then
 both `hadamard` and `zetanorm_zero` hold, by `K3Atoms.DetHadamard.hadamard_of_zeroData`.
 
-v3: eq:det-kappa, l. 4862; eq:det-zetanorm, l. 4850 -/
+v3: eq:det-kappa, l. 5034; eq:det-zetanorm, l. 5022 -/
 def DetAsympBase.ofZeroData (B : DetAsympBase) {ι : Type*} (Z : ZetaReflection.ZeroData ι)
     (hσ : Z.σ₀ < 2) (hD : Differentiable ℂ B.D) {ρ : ℝ} (hρ : ρ < 2)
     (hDo : TauCeti.OrderLE B.D ρ)
@@ -658,7 +727,7 @@ def DetAsympBase.ofZeroData (B : DetAsympBase) {ι : Type*} (Z : ZetaReflection.
 the coefficients of `log D` are no longer fields, and the expansion of `log Δ_ζ` is an actual
 asymptotic statement about a continuous logarithm `LΔ` of `Δ_ζ`.
 
-v3: eq:det-kappa, l. 4862; eq:det-D0, l. 5379; eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-kappa, l. 5034; eq:det-D0, l. 5658; eq:det-zeta-refl, l. 5687 -/
 structure DetAsymp extends DetAsympCore where
   /-- `ζ_D` is differentiable at `0`, with derivative `ζ_D′(0)`; derived from the continuation by
   `DetAsympCore.ofZeros`. -/
@@ -672,7 +741,7 @@ structure DetAsymp extends DetAsympCore where
 /-- **The reflection of `ζ_D` and its regularity at `0` are not inputs** (as
 `DetDataCore.ofZeros`): `DetAsymp` from the zero family and the continuation of its zeta function.
 
-v3: eq:det-zeta-refl, l. 5408; lem:det-reflection, l. 5165 -/
+v3: eq:det-zeta-refl, l. 5687; lem:det-reflection, l. 5432 -/
 def DetAsympCore.ofZeros (X : DetAsympCore) {ι : Type*} (Z : ZetaReflection.ZeroData ι)
     (C : ZetaReflection.ZetaContinuation Z X.ζ) (hζ'₀ : X.ζ'₀ = deriv X.ζ 0) :
     DetAsymp where
@@ -688,7 +757,7 @@ def DetAsympCore.ofZeros (X : DetAsympCore) {ι : Type*} (Z : ZetaReflection.Zer
 product over a zero family `Z` with `σ₀ < 2`, `ζ_D` the continuation of the zeta function of `Z`,
 `ζ'₀ = ζ_D′(0)`, the paper's `κ₀`, `κ₁`, and `D` entire of order `< 2` with zeros the `−λ_i`.
 
-v3: eq:det-kappa, l. 4862; eq:det-zetanorm, l. 4850; eq:det-zeta-refl, l. 5408 -/
+v3: eq:det-kappa, l. 5034; eq:det-zetanorm, l. 5022; eq:det-zeta-refl, l. 5687 -/
 def DetAsympBase.ofZeroFamily (B : DetAsympBase) {ι : Type*} (Z : ZetaReflection.ZeroData ι)
     (C : ZetaReflection.ZetaContinuation Z B.ζ) (hσ : Z.σ₀ < 2) (hD : Differentiable ℂ B.D)
     {ρ : ℝ} (hρ : ρ < 2) (hDo : TauCeti.OrderLE B.D ρ)
@@ -716,11 +785,11 @@ Ch. 10 §§4–5) gives `log D(a) = Z₀(γ₋)(a) + log 2 + iπ/10 + O(|a|^{−
 `|e^w| = 2` is assumed; the phase `e^w = 2e^{iπ/10}` is derived (`WKBLead.wronskian_eq`), and
 `WKBLead.ofExact` builds the structure from the exact constant.
 
-v3-note: weaker than v3's (H_WKB) (all orders, uniformly in a closed sector): leading order on
-the positive axis only. v3 proves Prop. `prop:det-log2` from the all-orders form; the
-leading-order form suffices.
+v3-note: taken as a hypothesis; v3 proves it (Theorem `thm:det-lg`(i), on `|arg a| < 2π/5`), and
+its proof of Prop. `prop:det-log2` uses only this leading-order form (Lemma `lem:det-mellin` with
+`N = 1`). `WKBLead.ofLG` (`K3Atoms.DetLG`) derives it.
 
-v3: beyond (cf. l. 4534–4544; prop:det-log2, l. 5496) -/
+v3: beyond (cf. thm:det-lg, l. 6978; prop:det-log2, l. 5791) -/
 structure WKBLead (D : ℂ → ℂ) where
   /-- A logarithm of the constant `D(a) e^{−F(a)}` (the Wronskian of the normalised pair). -/
   w : ℂ
@@ -778,29 +847,34 @@ theorem tendsto_F {D : ℂ → ℂ} (W : WKBLead D) :
     Tendsto (fun a : ℝ ↦ W.F a - W.Z₀ * ((a ^ (5 / 4 : ℝ) : ℝ) : ℂ)) atTop (𝓝 0) :=
   W.isBigO_F.trans_tendsto (tendsto_rpow_neg_atTop W.η_pos)
 
-variable {X : DetAsymp} (H : WKBLead X.D)
-include H
+section Core
 
-/-- **The coefficients of the canonical expansion under `(H_WKB)` at leading order**: no `log a`
-and no `a log a` term, `κ₁ + c1Δ = 0`, and `κ₀ + c0Δ = w − c` with `e^c = 1`.
+/-! ### Without the reflection: `WKBLead` over `DetAsympCore` -/
 
-v3: l. 5530–5540 -/
-theorem coeffs : X.cLogΔ = 0 ∧ X.dΔ = 0 ∧ X.κ₁ + X.c1Δ = 0 ∧
-    ∃ c : ℂ, exp c = 1 ∧ X.κ₀ + X.c0Δ = H.w - c := by
-  set h : ℝ → ℂ := fun a ↦ H.F a + H.w - (X.κ₀ + X.κ₁ * a + X.LΔ a) with hh
+variable {Y : DetAsympCore} (W : WKBLead Y.D)
+include W
+
+/-- **The coefficients of the canonical expansion under `(H_WKB)` at leading order**, over
+`DetAsympCore` (no reflection of `ζ_D`): no `log a` and no `a log a` term, `κ₁ + c1Δ = 0`, and
+`κ₀ + c0Δ = w − c` with `e^c = 1`.
+
+v3: lem:det-mellin, l. 7271 -/
+theorem coeffs_core : Y.cLogΔ = 0 ∧ Y.dΔ = 0 ∧ Y.κ₁ + Y.c1Δ = 0 ∧
+    ∃ c : ℂ, exp c = 1 ∧ Y.κ₀ + Y.c0Δ = W.w - c := by
+  set h : ℝ → ℂ := fun a ↦ W.F a + W.w - (Y.κ₀ + Y.κ₁ * a + Y.LΔ a) with hh
   have hcont : ContinuousOn h (Set.Ioi 0) :=
-    ((H.F_cont.add continuousOn_const).sub ((continuousOn_const.add
-      (continuousOn_const.mul (continuous_ofReal.continuousOn))).add X.LΔ_cont))
+    ((W.F_cont.add continuousOn_const).sub ((continuousOn_const.add
+      (continuousOn_const.mul (continuous_ofReal.continuousOn))).add Y.LΔ_cont))
   have hexp : ∀ a : ℝ, 0 < a → exp (h a) = 1 := by
     intro a ha
-    have h1 := H.wronskian_split a ha
-    rw [X.hadamard, ← X.exp_LΔ a ha, ← Complex.exp_add] at h1
+    have h1 := W.wronskian_split a ha
+    rw [Y.hadamard, ← Y.exp_LΔ a ha, ← Complex.exp_add] at h1
     simp only [hh, Complex.exp_sub, ← h1, div_self (Complex.exp_ne_zero _)]
   set c := h 1
   have hconst : ∀ a : ℝ, 0 < a → h a = c := fun a ha ↦ eq_of_exp_eq_one hcont hexp ha one_pos
-  have key : Tendsto (canonTerms (H.Z₀ - X.bΔ) (-X.dΔ) (-(X.κ₁ + X.c1Δ)) (-X.cLogΔ)
-      (H.w - X.κ₀ - c - X.c0Δ)) atTop (𝓝 0) := by
-    have := X.voros_expansion.sub H.tendsto_F
+  have key : Tendsto (canonTerms (W.Z₀ - Y.bΔ) (-Y.dΔ) (-(Y.κ₁ + Y.c1Δ)) (-Y.cLogΔ)
+      (W.w - Y.κ₀ - c - Y.c0Δ)) atTop (𝓝 0) := by
+    have := Y.voros_expansion.sub W.tendsto_F
     rw [sub_zero] at this
     refine this.congr' ?_
     filter_upwards [eventually_gt_atTop 0] with a ha
@@ -811,6 +885,75 @@ theorem coeffs : X.cLogΔ = 0 ∧ X.dΔ = 0 ∧ X.κ₁ + X.c1Δ = 0 ∧
   obtain ⟨-, hd, h1, hl, h0⟩ := canonTerms_unique key
   refine ⟨neg_eq_zero.mp hl, neg_eq_zero.mp hd, neg_eq_zero.mp h1, c, hexp 1 one_pos, ?_⟩
   linear_combination -h0
+
+/-- The determinant data of `DetDataCore` obtained from `DetAsympCore` under `(H_WKB)` at leading
+order (as `WKBLead.toDetData`, without the reflection fields). -/
+def toDetDataCore : DetDataCore where
+  D := Y.D
+  Δζ := Y.Δζ
+  ζ := Y.ζ
+  ζ'₀ := Y.ζ'₀
+  κ₀ := Y.κ₀
+  κ₁ := Y.κ₁
+  cLogD := Y.cLogΔ
+  c0D := Y.κ₀ + Y.c0Δ
+  c1D := Y.κ₁ + Y.c1Δ
+  cLogΔ := Y.cLogΔ
+  c0Δ := Y.c0Δ
+  c1Δ := Y.c1Δ
+  sibuya := Y.sibuya
+  hadamard := Y.hadamard
+  zetanorm_zero := Y.zetanorm_zero
+  expansion_kappa := ⟨rfl, rfl, rfl⟩
+  voros_log := Y.voros_log
+  voros_canonical h := Y.voros_canonical h W.coeffs_core.2.1
+
+/-- **`(H_WKB)` at leading order implies `HypBase`**, over `DetAsympCore` (no reflection).
+
+v3: l. 5804–5809; lem:det-mellin, l. 7271 -/
+theorem toHypBase : HypBase W.toDetDataCore.toDetDataBase where
+  no_log := W.coeffs_core.1
+  no_linear := W.coeffs_core.2.2.1
+  const_re := by
+    obtain ⟨c, hc, h⟩ := W.coeffs_core.2.2.2
+    change (Y.κ₀ + Y.c0Δ).re = Real.log 2
+    have hw : W.w.re = Real.log 2 := by
+      have := W.wronskian_norm
+      rw [Complex.norm_exp] at this
+      rw [← this, Real.log_exp]
+    have hcr : c.re = 0 := by
+      have := congrArg (‖·‖) hc
+      simp only [Complex.norm_exp, norm_one, Real.exp_eq_one_iff] at this
+      exact this
+    rw [h, sub_re, hw, hcr, sub_zero]
+
+/-- **Cor. `cor:det-golden`, part (i), from `(H_WKB)` at leading order, without the
+reflection**: for `Y : DetAsympCore` (Sibuya's `D(0)`, Hadamard factorisation,
+`Δ_ζ(0) = e^{−ζ_D′(0)}`, the Voros fields; no reflection of `ζ_D`) and `W : WKBLead Y.D`:
+`Re ζ_D′(0) = −log φ`, `e^{κ₀ − ζ_D′(0)} = 2φ e^{iπ/10}`, and
+`κ₀ − ζ_D′(0) = log 2 + log φ + iπ/10 + 2πik` for some `k ∈ ℤ` (`det_golden_re`).
+
+v3-note: v3 splits Cor. `cor:det-golden` into (i) this unconditional part and
+(ii) the part needing the zero sectors (`WKBLead.det_golden_wkb`).
+
+v3: cor:det-golden, l. 5824 -/
+theorem det_golden_re_wkb : Y.ζ'₀.re = -Real.log φ ∧ exp (Y.κ₀ - Y.ζ'₀) = 2 * φ * e10 ∧
+    ∃ k : ℤ, Y.κ₀ - Y.ζ'₀ =
+      Real.log 2 + Real.log φ + Real.pi * I / 10 + k * (2 * Real.pi * I) :=
+  det_golden_re W.toHypBase
+
+end Core
+
+variable {X : DetAsymp} (H : WKBLead X.D)
+include H
+
+/-- **The coefficients of the canonical expansion under `(H_WKB)` at leading order**: no `log a`
+and no `a log a` term, `κ₁ + c1Δ = 0`, and `κ₀ + c0Δ = w − c` with `e^c = 1` (`coeffs_core`).
+
+v3: lem:det-mellin, l. 7271 -/
+theorem coeffs : X.cLogΔ = 0 ∧ X.dΔ = 0 ∧ X.κ₁ + X.c1Δ = 0 ∧
+    ∃ c : ℂ, exp c = 1 ∧ X.κ₀ + X.c0Δ = H.w - c :=
+  coeffs_core (Y := X.toDetAsympCore) H
 
 theorem dΔ_eq_zero : X.dΔ = 0 := H.coeffs.2.1
 
@@ -843,7 +986,7 @@ def toDetData : DetData where
 /-- **`(H_WKB)` at leading order implies its three consequences** `Hyp`: no `log a` term, no
 `a¹` term, and constant term of real part `log 2`.
 
-v3: l. 5519–5529; l. 5530–5540 -/
+v3: l. 5804–5809; lem:det-mellin, l. 7271 -/
 theorem toHyp : Hyp H.toDetData where
   no_log := H.coeffs.1
   no_linear := H.coeffs.2.2.1
@@ -862,49 +1005,54 @@ theorem toHyp : Hyp H.toDetData where
 
 /-- **eq. `eq:det-zeta0` from `(H_WKB)` at leading order**.
 
-v3: eq:det-zeta0, l. 4835 -/
+v3: eq:det-zeta0, l. 4994 -/
 theorem det_zeta0_wkb : X.ζ 0 = 0 := det_zeta0 H.toHyp
 
 /-- **Prop. `prop:det-log2` from `(H_WKB)` at leading order**: `κ₁ = 0`, `Re κ₀ = log 2`,
 `|D(a)| = 2|Δ_ζ(a)|`.
 
-v3: prop:det-log2, l. 5496 -/
+v3: prop:det-log2, l. 5791 -/
 theorem det_log2_wkb : X.κ₁ = 0 ∧ X.κ₀.re = Real.log 2 ∧ ∀ a, ‖X.D a‖ = 2 * ‖X.Δζ a‖ :=
   det_log2 H.toHyp
 
 /-- **eq. `eq:det-zeta-real` from `(H_WKB)` at leading order**.
 
-v3: eq:det-zeta-real, l. 5417 -/
+v3: eq:det-zeta-real, l. 5708 -/
 theorem zeta_deriv_real_wkb : X.ζ'₀.im = 0 ∧ ∃ r : ℝ, X.ζ 1 = r * e10 ^ 2 :=
   zeta_deriv_real H.toHyp
 
 /-- **Cor. `cor:det-golden` from `(H_WKB)` at leading order**.
 
-v3: cor:det-golden, l. 5543 -/
+v3-note: v3 splits Cor. `cor:det-golden`; this is part (ii), which uses the
+reflection of `ζ_D` (the zero sectors) through `Im ζ_D′(0) = 0`; part (i) is
+`WKBLead.det_golden_re_wkb`.
+
+v3: cor:det-golden, l. 5824 -/
 theorem det_golden_wkb : X.ζ'₀ = -(Real.log φ : ℂ) ∧ exp X.κ₀ = 2 * e10 ∧
     ∃ k : ℤ, X.κ₀ = Real.log 2 + Real.pi * I / 10 + k * (2 * Real.pi * I) :=
   det_golden H.toHyp
 
 /-- **eq. `eq:det-anomaly`: the anomaly vanishes under `(H_WKB)` at leading order**.
 
-v3: eq:det-anomaly, l. 4875 -/
+v3: eq:det-anomaly, l. 5047 -/
 theorem det_anomaly_vanishes_wkb {ħ : ℝ} (hħ : 0 < ħ) : HasDerivAt (zetaScaled ħ X.ζ) X.ζ'₀ 0 :=
   det_anomaly_vanishes H.toHyp hħ
 
 end WKBLead
 
 /-- **`(H_WKB)`**, in the form the proof of Prop. `prop:det-log2` uses (see the section docstring).
-This goes beyond v3's wording of (H_WKB): `wronskian_norm` (`|W[ψ₋, ψ₊]| = 2`) and
-`wronskian_split` are [Nik]-level inputs of step (i) of the proof (derived there from [Nik] and the
-formal Wronskian identity), and `expansion` builds in the step-(ii) identification of `F₀ + F₂`
-with the quantum period. Only the first term of `expansion` is used by the results below
+This follows the proof in the first upload of v3: `wronskian_norm` (`|W[ψ₋, ψ₊]| = 2`) and
+`wronskian_split` are [Nik]-level inputs of its step (i), and `expansion` builds in its step-(ii)
+identification of `F₀ + F₂` with the quantum period. In v3 as replaced the content is Theorem
+`thm:det-lg`(ii), proved by Liouville–Green expansions with Sibuya's normalisation at both
+ends. Only the first term of `expansion` is used by the results below
 (`HypWKB.toWKBLead`: the leading-order form `WKBLead X.D` suffices), except by
 `HypWKB.logD_expansion` (`K3Atoms.HWKBConsequences`), which is an all-orders statement.
 
-v3-note: Builds in `|W[ψ₋, ψ₊]| = 2` and the step-(ii) identification (beyond v3's (H_WKB) wording;
-v3's description of the checks does list them).
+v3-note: a hypothesis structure, with `|W[ψ₋, ψ₊]| = 2` built in; v3 proves its content
+(Theorem `thm:det-lg`(ii), with `W = 2e^{iπ/10}`), not formalized here.
 
-v3: l. 4534–4544; l. 5512–5523 -/
+v3: beyond (cf. thm:det-lg, l. 6978; l. 7246–7248) -/
 structure HypWKB (X : DetAsymp) where
   /-- A logarithm of `W[ψ₋, ψ₊]`. -/
   w : ℂ
@@ -939,7 +1087,7 @@ theorem tendsto_F :
 /-- **The coefficients of the canonical expansion under `(H_WKB)`** (`WKBLead.coeffs`): no
 `log a` and no `a log a` term, `κ₁ + c1Δ = 0`, and `κ₀ + c0Δ = w − c` with `e^c = 1`.
 
-v3: l. 5530–5540 -/
+v3: lem:det-mellin, l. 7271 -/
 theorem coeffs : X.cLogΔ = 0 ∧ X.dΔ = 0 ∧ X.κ₁ + X.c1Δ = 0 ∧
     ∃ c : ℂ, exp c = 1 ∧ X.κ₀ + X.c0Δ = H.w - c :=
   H.toWKBLead.coeffs
@@ -953,36 +1101,52 @@ noncomputable def toDetData : DetData := H.toWKBLead.toDetData
 /-- **`(H_WKB)` implies its three consequences** `Hyp`: no `log a` term, no `a¹` term, and
 constant term of real part `log 2` (`WKBLead.toHyp`).
 
-v3: l. 5519–5529; l. 5530–5540 -/
+v3: l. 5804–5809; lem:det-mellin, l. 7271 -/
 theorem toHyp : Hyp H.toDetData := H.toWKBLead.toHyp
 
 /-- **eq. `eq:det-zeta0` from `(H_WKB)`**.
 
-v3: eq:det-zeta0, l. 4835 -/
+v3: eq:det-zeta0, l. 4994 -/
 theorem det_zeta0_wkb : X.ζ 0 = 0 := H.toWKBLead.det_zeta0_wkb
 
 /-- **Prop. `prop:det-log2` from `(H_WKB)`**: `κ₁ = 0`, `Re κ₀ = log 2`, `|D(a)| = 2|Δ_ζ(a)|`.
 
-v3: prop:det-log2, l. 5496 -/
+v3: prop:det-log2, l. 5791 -/
 theorem det_log2_wkb : X.κ₁ = 0 ∧ X.κ₀.re = Real.log 2 ∧ ∀ a, ‖X.D a‖ = 2 * ‖X.Δζ a‖ :=
   H.toWKBLead.det_log2_wkb
 
 /-- **eq. `eq:det-zeta-real` from `(H_WKB)`**.
 
-v3: eq:det-zeta-real, l. 5417 -/
+v3: eq:det-zeta-real, l. 5708 -/
 theorem zeta_deriv_real_wkb : X.ζ'₀.im = 0 ∧ ∃ r : ℝ, X.ζ 1 = r * e10 ^ 2 :=
   H.toWKBLead.zeta_deriv_real_wkb
 
+/-- **Cor. `cor:det-golden`, part (i), from `(H_WKB)`**: `Re ζ_D′(0) = −log φ`,
+`e^{κ₀ − ζ_D′(0)} = 2φ e^{iπ/10}`, `κ₀ − ζ_D′(0) ≡ log 2 + log φ + iπ/10 (mod 2πi)`. The proof
+does not use the reflection fields of `X` (`WKBLead.det_golden_re_wkb` over `DetAsympCore`).
+
+v3-note: v3 splits Cor. `cor:det-golden` into (i) this unconditional part and
+(ii) the part needing the zero sectors (`HypWKB.det_golden_wkb`).
+
+v3: cor:det-golden, l. 5824 -/
+theorem det_golden_re_wkb : X.ζ'₀.re = -Real.log φ ∧ exp (X.κ₀ - X.ζ'₀) = 2 * φ * e10 ∧
+    ∃ k : ℤ, X.κ₀ - X.ζ'₀ =
+      Real.log 2 + Real.log φ + Real.pi * I / 10 + k * (2 * Real.pi * I) :=
+  H.toWKBLead.det_golden_re_wkb
+
 /-- **Cor. `cor:det-golden` from `(H_WKB)`**.
 
-v3: cor:det-golden, l. 5543 -/
+v3-note: v3 splits Cor. `cor:det-golden`; this is part (ii) (uses the
+reflection, i.e. the zero sectors); part (i) is `HypWKB.det_golden_re_wkb`.
+
+v3: cor:det-golden, l. 5824 -/
 theorem det_golden_wkb : X.ζ'₀ = -(Real.log φ : ℂ) ∧ exp X.κ₀ = 2 * e10 ∧
     ∃ k : ℤ, X.κ₀ = Real.log 2 + Real.pi * I / 10 + k * (2 * Real.pi * I) :=
   H.toWKBLead.det_golden_wkb
 
 /-- **eq. `eq:det-anomaly`: the anomaly vanishes under `(H_WKB)`**.
 
-v3: eq:det-anomaly, l. 4875 -/
+v3: eq:det-anomaly, l. 5047 -/
 theorem det_anomaly_vanishes_wkb {ħ : ℝ} (hħ : 0 < ħ) : HasDerivAt (zetaScaled ħ X.ζ) X.ζ'₀ 0 :=
   H.toWKBLead.det_anomaly_vanishes_wkb hħ
 

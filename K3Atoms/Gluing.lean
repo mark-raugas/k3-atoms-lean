@@ -78,7 +78,7 @@ universe u v
 /-- A glued heart `𝒜` with factor hearts `𝒜_i`, `i ∈ ι` (ordered as in the decomposition
 `⟨𝒟_1, …, 𝒟_ℓ⟩`).
 
-v3: lem:orth, l. 1154 -/
+v3: lem:orth, l. 1288 -/
 structure GluedHeart (ι : Type*) [LinearOrder ι] where
   /-- Objects of `𝒟` (up to isomorphism). -/
   Obj : Type u
@@ -150,14 +150,14 @@ variable {ι : Type*} [LinearOrder ι] (M : GluedHeart.{u} ι)
 /-- The heart `𝒜` of the glued condition: the extension closure of the `𝒜_i`. An object with a
 filtration whose factors lie in the `𝒜_i` is an extension of its top factor by the rest.
 
-v3: l. 1174–1176 -/
+v3: l. 1308–1310 -/
 inductive InHeart : M.Obj → Prop
   | base {k : ι} {X : M.Obj} : M.mem X k → InHeart X
   | ext {k : ι} {E X Y : M.Obj} : InHeart Y → M.mem X k → M.IsExt E X Y → InHeart E
 
 /-- The hypothesis of Lemma `lem:orth`: `Ext¹(𝒜_i, 𝒜_j) = 0` for `i < j`.
 
-v3: lem:orth, l. 1154 -/
+v3: lem:orth, l. 1288 -/
 def OrthHyp : Prop := ∀ {i j : ι} {X Y : M.Obj}, i < j → M.mem X i → M.mem Y j → M.Ext1Zero X Y
 
 theorem mem_update_single {k : ι} {X : M.Obj} (hX : M.mem X k) :
@@ -171,7 +171,7 @@ theorem mem_update_single {k : ι} {X : M.Obj} (hX : M.mem X k) :
 of `𝒜` is a direct sum `⊕ m_i` with `m_i ∈ 𝒜_i`. The proof is the paper's induction on the
 length of the filtration.
 
-v3: lem:orth, l. 1154; l. 1177–1183 -/
+v3: lem:orth, l. 1288; l. 1311–1317 -/
 theorem orth_decomp (hyp : M.OrthHyp) {E : M.Obj} (hE : M.InHeart E) :
     ∃ F : ι → M.Obj, (∀ i, M.mem (F i) i) ∧ E = M.dsum F := by
   induction hE with
@@ -203,7 +203,7 @@ def StableI (i : ι) (E : M.Obj) : Prop :=
 /-- A subobject in `𝒜` of an object of `𝒜_i` lies in `𝒜_i` (no nonzero morphisms between
 distinct summands).
 
-v3: l. 1183–1190 -/
+v3: l. 1317–1324 -/
 theorem sub_mem (hyp : M.OrthHyp) {i : ι} {X S : M.Obj} (hX : M.mem X i) (hS : M.InHeart S)
     (hsub : M.Sub S X) : M.mem S i := by
   obtain ⟨G, hG, rfl⟩ := M.orth_decomp hyp hS
@@ -224,7 +224,7 @@ theorem sub_mem (hyp : M.OrthHyp) {i : ι} {X S : M.Obj} (hX : M.mem X i) (hS : 
 /-- **Lemma `lem:orth`, stable objects.** An object of `𝒜_i` is `σ`-stable iff it is
 `σ_i`-stable.
 
-v3: lem:orth, l. 1154; l. 1190–1192 -/
+v3: lem:orth, l. 1288; l. 1324–1326 -/
 theorem stableA_iff_stableI (hyp : M.OrthHyp) {i : ι} {E : M.Obj} (hE : M.mem E i) :
     M.StableA E ↔ M.StableI i E := by
   constructor
@@ -241,7 +241,7 @@ theorem dsum_zero [Nonempty ι] : M.dsum (fun _ ↦ M.zero) = M.zero := by
 
 /-- A direct sum `⊕ F_i` with `F_i ∈ 𝒜_i` lies in the glued heart `𝒜`.
 
-v3: lem:orth, l. 1154 -/
+v3: lem:orth, l. 1288 -/
 theorem dsum_inHeart [Fintype ι] [Nonempty ι] {F : ι → M.Obj} (hF : ∀ i, M.mem (F i) i) :
     M.InHeart (M.dsum F) := by
   classical
@@ -272,7 +272,7 @@ theorem dsum_inHeart [Fintype ι] [Nonempty ι] {F : ι → M.Obj} (hF : ∀ i, 
 /-- **Lemma `lem:orth`, sectoriality.** Every `σ`-stable object lies in a single `𝒜_i` (hence no
 binding objects).
 
-v3: lem:orth, l. 1154; l. 1192–1193 -/
+v3: lem:orth, l. 1288; l. 1326–1327 -/
 theorem orth_sectorial [Nonempty ι] (hyp : M.OrthHyp) {E : M.Obj} (hE : M.StableA E) :
     ∃ i, M.mem E i := by
   obtain ⟨hH, hne, hst⟩ := hE
@@ -300,7 +300,7 @@ theorem orth_sectorial [Nonempty ι] (hyp : M.OrthHyp) {E : M.Obj} (hE : M.Stabl
 
 /-- **Lemma `lem:orth`, the stable objects** are exactly the `σ_i`-stable objects.
 
-v3: lem:orth, l. 1154 -/
+v3: lem:orth, l. 1288 -/
 theorem orth_stable_iff [Nonempty ι] (hyp : M.OrthHyp) {E : M.Obj} :
     M.StableA E ↔ ∃ i, M.StableI i E := by
   constructor
@@ -321,7 +321,7 @@ piece of the semiorthogonal filtration is a triangulated functor `gr_i : 𝒟 �
 lies in the glued heart iff every `gr_i` of it lies in `𝒜_i`, so `gr_i` maps `𝒜` to `𝒜_i`, is
 exact there, and preserves monomorphisms.
 
-v3: l. 3409–3411 -/
+v3: l. 3543–3545 -/
 structure ExactProj where
   /-- The graded piece `gr_i X ∈ 𝒟_i`. -/
   gr : ι → M.Obj → M.Obj
@@ -339,7 +339,7 @@ variable {M}
 
 /-- **The factor hearts are closed under subobjects** in a glued heart with exact projections.
 
-v3: l. 3409–3411 -/
+v3: l. 3543–3545 -/
 theorem sub_mem_of_exactProj (P : M.ExactProj) {i : ι} {X S : M.Obj} (hX : M.mem X i)
     (hS : M.InHeart S) (hsub : M.Sub S X) : M.mem S i := by
   refine P.mem_of_gr hS fun j hj ↦ P.sub_zero ?_
@@ -348,7 +348,7 @@ theorem sub_mem_of_exactProj (P : M.ExactProj) {i : ι} {X S : M.Obj} (hX : M.me
 
 /-- **A `σ_i`-stable object is `σ`-stable** in a glued heart with exact projections.
 
-v3: l. 3409–3412 -/
+v3: l. 3543–3546 -/
 theorem stableA_of_stableI (P : M.ExactProj) {i : ι} {E : M.Obj} (hE : M.StableI i E) :
     M.StableA E :=
   ⟨InHeart.base hE.1, hE.2.1, fun S hS hsub h0 hne ↦
@@ -357,7 +357,7 @@ theorem stableA_of_stableI (P : M.ExactProj) {i : ι} {E : M.Obj} (hE : M.Stable
 /-- In a glued heart with exact projections, an object of `𝒜_i` is `σ`-stable iff it is
 `σ_i`-stable (no `Ext¹`-vanishing needed; compare `stableA_iff_stableI`).
 
-v3: l. 3409–3412 -/
+v3: l. 3543–3546 -/
 theorem stableA_iff_stableI_of_exactProj (P : M.ExactProj) {i : ι} {E : M.Obj}
     (hE : M.mem E i) : M.StableA E ↔ M.StableI i E :=
   ⟨fun h ↦ ⟨hE, h.2.1, fun S hS hsub h0 hne ↦ h.2.2 S (InHeart.base hS) hsub h0 hne⟩,
@@ -374,7 +374,7 @@ objects are `S_0` and `S_1`. -/
 
 /-- The toy glued heart.
 
-v3: beyond (cf. lem:orth, l. 1154) -/
+v3: beyond (cf. lem:orth, l. 1288) -/
 def toyHeart : GluedHeart.{0} (Fin 2) where
   Obj := Fin 2 → ℕ
   zero := 0
@@ -462,7 +462,7 @@ theorem e2_ne {j l : Fin 2} (m : ℕ) (h : l ≠ j) : e2 j m l = 0 := by simp [e
 
 /-- The projections of the toy glued heart: `gr_j X` is the `j`-th multiplicity.
 
-v3: beyond (cf. l. 3409–3411) -/
+v3: beyond (cf. l. 3543–3545) -/
 def toyHeartProj : toyHeart.ExactProj where
   gr j X := e2 j ((X : Fin 2 → ℕ) j)
   gr_of_mem {X i j} hX hji := by
@@ -517,7 +517,7 @@ open MirrorModels
 `𝒟 = ⟨E_0, …, E_{p−1}, 𝒯, E_p, …, E_{n−1}⟩` (0-indexed), and the homological facts its proof
 uses. `HomZero X Y d` means `Hom(X, Y[d]) = 0`.
 
-v3: prop:entry-criterion, l. 1209 -/
+v3: prop:entry-criterion, l. 1343 -/
 structure EntryEnv (n : ℕ) where
   /-- Objects of `𝒟` (up to isomorphism). -/
   Obj : Type u
@@ -565,18 +565,18 @@ variable {n : ℕ} (V : EntryEnv.{u} n)
 
 /-- The heart shift `k_j = 1 − ⌈φ(E_j)⌉`.
 
-v3: l. 1216–1218; l. 1236 -/
+v3: l. 1350–1352; l. 1370 -/
 noncomputable def k (j : Fin n) : ℤ := heartShift (V.phi j)
 
 /-- `a ∈ 𝒫_τ(0,1]`: a nonzero object of `𝒯` with all HN phases in `(0,1]`.
 
-v3: l. 1236–1238 -/
+v3: l. 1370–1372 -/
 def InHeartT (a : V.Obj) : Prop :=
   V.InT a ∧ ¬ V.IsZero a ∧ 0 < V.phiMinus a ∧ V.phiMinus a ≤ V.phiPlus a ∧ V.phiPlus a ≤ 1
 
 /-- The inequalities (a)–(c) of Prop. `prop:entry-criterion`.
 
-v3: prop:entry-criterion, l. 1209 -/
+v3: prop:entry-criterion, l. 1343 -/
 def Criterion : Prop :=
   (∀ j : Fin n, V.p ≤ j.val → ¬ V.IsZero (V.shriek j) → V.phi j > V.phiPlus (V.shriek j) + 2) ∧
   (∀ j : Fin n, j.val < V.p → ¬ V.IsZero (V.star j) → V.phi j < V.phiMinus (V.star j) - 2) ∧
@@ -588,7 +588,7 @@ factor to every later factor:
 * `Ext¹(E_j[k_j], a) = Hom(E_j, a[1 − k_j]) = 0` for `E_j` before `𝒯`;
 * `Ext¹(E_i[k_i], E_j[k_j]) = Hom^{1 + k_j − k_i}(E_i, E_j) = 0` for `i < j`.
 
-v3: lem:orth, l. 1154; l. 1242–1257 -/
+v3: lem:orth, l. 1288; l. 1376–1391 -/
 def OrthHyp : Prop :=
   (∀ a, V.InHeartT a → ∀ j : Fin n, V.p ≤ j.val → V.HomZero a (V.E j) (V.k j + 1)) ∧
   (∀ a, V.InHeartT a → ∀ j : Fin n, j.val < V.p → V.HomZero (V.E j) a (1 - V.k j)) ∧
@@ -596,7 +596,7 @@ def OrthHyp : Prop :=
 
 /-- The bounds `−φ(E_j) < k_j ≤ 1 − φ(E_j)` on the heart shift.
 
-v3: l. 1236 -/
+v3: l. 1370 -/
 theorem k_bounds (j : Fin n) : -V.phi j < V.k j ∧ (V.k j : ℝ) ≤ 1 - V.phi j := by
   have := heartShift_spec (V.phi j)
   simp only [k]
@@ -605,7 +605,7 @@ theorem k_bounds (j : Fin n) : -V.phi j < V.k j ∧ (V.k j : ℝ) ≤ 1 - V.phi 
 /-- **Prop. `prop:entry-criterion`.** The inequalities (a)–(c) imply the hypothesis of
 Lemma `lem:orth`. The three cases are the three estimates of the paper's proof.
 
-v3: prop:entry-criterion, l. 1209 -/
+v3: prop:entry-criterion, l. 1343 -/
 theorem entry_criterion (h : V.Criterion) : V.OrthHyp := by
   obtain ⟨ha, hb, hc⟩ := h
   refine ⟨fun a hA j hj ↦ ?_, fun a hA j hj ↦ ?_, fun i j hij ↦ ?_⟩
@@ -643,7 +643,7 @@ theorem entry_criterion (h : V.Criterion) : V.OrthHyp := by
 Prop. `prop:natural-tail`(1)): `Hom^m(a, E_j[k_j]) = 0`, `Hom^m(E_j[k_j], a) = 0` and
 `Hom^m(E_i[k_i], E_j[k_j]) = 0` for every `m ≤ 1`. `OrthHyp` is the case `m = 1`.
 
-v3: prop:natural-tail, l. 3049; l. 3127–3141 -/
+v3: prop:natural-tail, l. 3183; l. 3261–3275 -/
 def OrthHypLe : Prop :=
   ∀ m : ℤ, m ≤ 1 →
     (∀ a, V.InHeartT a → ∀ j : Fin n, V.p ≤ j.val → V.HomZero a (V.E j) (V.k j + m)) ∧
@@ -654,7 +654,7 @@ def OrthHypLe : Prop :=
 `entry_criterion`, each monotone in the degree `m ≤ 1` (the step "Thus the gaps give
 `Hom^{≤1}(𝒜_i, 𝒜_j) = 0`" of the proof of Prop. `prop:natural-tail`).
 
-v3: prop:natural-tail, l. 3049; l. 3127–3141 -/
+v3: prop:natural-tail, l. 3183; l. 3261–3275 -/
 theorem entry_criterion_le (h : V.Criterion) : V.OrthHypLe := by
   obtain ⟨ha, hb, hc⟩ := h
   intro m hm
@@ -700,7 +700,7 @@ proved (`EntryGlue.orthHyp`). -/
 
 /-- The dictionary between the entry data `V` and a glued heart `M` with factors indexed by `ι`.
 
-v3: l. 1242–1257 -/
+v3: l. 1376–1391 -/
 structure EntryGlue {n : ℕ} {ι : Type*} [LinearOrder ι] (V : EntryEnv.{u} n)
     (M : GluedHeart.{v} ι) where
   /-- The factor of `M` that is `𝒯` (`none`) or `⟨E_j⟩` (`some j`). -/
@@ -723,7 +723,7 @@ structure EntryGlue {n : ℕ} {ι : Type*} [LinearOrder ι] (V : EntryEnv.{u} n)
 /-- **The bridge, proved from the dictionary**: the `Ext¹`-vanishing of the entry data is the
 hypothesis of Lemma `lem:orth` for the glued heart.
 
-v3: prop:entry-criterion, l. 1209 -/
+v3: prop:entry-criterion, l. 1343 -/
 theorem EntryGlue.orthHyp {n : ℕ} {ι : Type*} [LinearOrder ι] {V : EntryEnv.{u} n}
     {M : GluedHeart.{v} ι} (G : EntryGlue V M) (h : V.OrthHyp) : M.OrthHyp := by
   intro i j X Y hij hX hY
@@ -744,7 +744,7 @@ for the `E_j` after `𝒯`, `φ⁻_{τ_t}(i^*E_j) − φ_t(E_j) → +∞` for th
 right-hand sides `2 − d_ij` of (c) are constants.) This is the form needed on the twisted path,
 where the `τ_t`-phases drift.
 
-v3: thm:entry, l. 3192; l. 3262–3268 -/
+v3: thm:entry, l. 3326; l. 3396–3402 -/
 theorem entry_eventually {n p : ℕ} (phi : ℝ → Fin n → ℝ) (Bplus Bminus : ℝ → Fin n → ℝ)
     (dmin : Fin n → Fin n → ℤ)
     (h_after : ∀ j : Fin n, p ≤ j.val → Tendsto (fun t ↦ phi t j - Bplus t j) atTop atTop)
@@ -780,7 +780,7 @@ are `c_𝒜 t + O(1)` (`c_𝒜 = 0` on the untwisted path), with `c_j > c_𝒜` 
 v3-note: The `O(1)` bounds are required for all real `t`, not only as `t → ∞` (stronger than needed;
 harmless after changing the functions for small `t`).
 
-v3: thm:entry, l. 3192; l. 3217–3223 -/
+v3: thm:entry, l. 3326; l. 3351–3357 -/
 theorem entry_eventually_linear {n p : ℕ} (phi : ℝ → Fin n → ℝ) (Bplus Bminus : ℝ → Fin n → ℝ)
     (dmin : Fin n → Fin n → ℤ) (c : Fin n → ℝ) (cA C : ℝ)
     (hphi : ∀ t j, |phi t j - c j * t| ≤ C) (hBp : ∀ t j, |Bplus t j - cA * t| ≤ C)
@@ -810,7 +810,7 @@ theorem entry_eventually_linear {n p : ℕ} (phi : ℝ → Fin n → ℝ) (Bplus
 /-- **Thm `thm:entry`(1), in the models.** For a path of entry data `V t` satisfying the
 hypotheses of `entry_eventually`, the hypothesis of Lemma `lem:orth` holds for all large `t`.
 
-v3: thm:entry, l. 3192 -/
+v3: thm:entry, l. 3326 -/
 theorem entry_orth_eventually {n : ℕ} (V : ℝ → EntryEnv.{u} n) (p : ℕ) (hp : ∀ t, (V t).p = p)
     (dmin : Fin n → Fin n → ℤ) (hd : ∀ t, (V t).dmin = dmin)
     (h_after : ∀ j : Fin n, p ≤ j.val →
@@ -829,7 +829,7 @@ theorem entry_orth_eventually {n : ℕ} (V : ℝ → EntryEnv.{u} n) (p : ℕ) (
 /-- **`Hom^{≤1}`-vanishing along a path.** Under the hypotheses of `entry_orth_eventually`,
 `Hom^{≤1}(𝒜_i, 𝒜_j) = 0` for `i < j` holds for all large `t`.
 
-v3: prop:natural-tail, l. 3049; l. 3127–3141 -/
+v3: prop:natural-tail, l. 3183; l. 3261–3275 -/
 theorem entry_orthLe_eventually {n : ℕ} (V : ℝ → EntryEnv.{u} n) (p : ℕ) (hp : ∀ t, (V t).p = p)
     (dmin : Fin n → Fin n → ℤ) (hd : ∀ t, (V t).dmin = dmin)
     (h_after : ∀ j : Fin n, p ≤ j.val →
@@ -850,7 +850,7 @@ entry data is the hypothesis of Lemma `lem:orth` for the glued heart `M t` (`bri
 all large `t` every object of the heart of `σ_t` is a direct sum of objects of the factor
 hearts.
 
-v3: thm:entry, l. 3192 -/
+v3: thm:entry, l. 3326 -/
 theorem entry_decomp_eventually {ι : Type*} [LinearOrder ι] {n : ℕ}
     (V : ℝ → EntryEnv.{u} n) (M : ℝ → GluedHeart.{u} ι)
     (bridge : ∀ t, (V t).OrthHyp → (M t).OrthHyp) (hV : ∀ᶠ t in atTop, (V t).OrthHyp) :
@@ -864,7 +864,7 @@ heart `M t` and the entry data `V t` are related by the dictionary `EntryGlue`, 
 satisfy the hypotheses of `entry_orth_eventually`, then for all large `t` every object of the
 heart of `σ_t` is a direct sum of objects of the factor hearts.
 
-v3: thm:entry, l. 3192 -/
+v3: thm:entry, l. 3326 -/
 theorem entry_decomp_eventually_of_glue {ι : Type*} [LinearOrder ι] {n : ℕ}
     (V : ℝ → EntryEnv.{u} n) (M : ℝ → GluedHeart.{v} ι) (G : ∀ t, EntryGlue (V t) (M t))
     (p : ℕ) (hp : ∀ t, (V t).p = p) (dmin : Fin n → Fin n → ℤ) (hd : ∀ t, (V t).dmin = dmin)
@@ -965,7 +965,7 @@ def toyEntry (n : ℕ) (phi s r : Fin n → ℝ) (δ : Fin n → Fin n → ℤ) 
 /-- The hypothesis of Lemma `lem:orth` fails in the toy model when `T_{1/2}` sits at the phase
 `s_0 + k_0 + 1` of `i^!E_0[k_0 + 1]` (`φ(E_0) = 0`, so `k_0 = 1`, and `s_0 = −3/2`).
 
-v3: beyond (cf. prop:entry-criterion, l. 1209) -/
+v3: beyond (cf. prop:entry-criterion, l. 1343) -/
 theorem toyEntry_not_orthHyp :
     ¬ (toyEntry 1 (fun _ ↦ 0) (fun _ ↦ -3 / 2) (fun _ ↦ 0) (fun _ _ ↦ 0) 0).OrthHyp := by
   rintro ⟨h1, -, -⟩
@@ -984,7 +984,7 @@ theorem toyEntry_not_orthHyp :
 /-- The criterion (a)–(c) holds in the toy model for `φ(E_0) = 10`, `i^!E_0 = T_0`, so the
 hypothesis of Lemma `lem:orth` follows by `entry_criterion`.
 
-v3: beyond (cf. prop:entry-criterion, l. 1209) -/
+v3: beyond (cf. prop:entry-criterion, l. 1343) -/
 theorem toyEntry_criterion :
     (toyEntry 1 (fun _ ↦ 10) (fun _ ↦ 0) (fun _ ↦ 0) (fun _ _ ↦ 0) 0).Criterion := by
   refine ⟨fun j _ _ ↦ ?_, fun j hj _ ↦ absurd hj (Nat.not_lt_zero _), fun i j hij _ ↦ ?_⟩
@@ -995,7 +995,7 @@ theorem toyEntry_criterion :
 /-- `entry_orth_eventually` in the toy model along the path `φ_t(E_j) = (j + 1)t`, `i^!E_j = T_0`
 (`𝒯` first): the hypotheses hold, so the hypothesis of Lemma `lem:orth` holds for all large `t`.
 
-v3: beyond (cf. thm:entry, l. 3192) -/
+v3: beyond (cf. thm:entry, l. 3326) -/
 theorem toyEntry_path_orthHyp :
     ∀ᶠ t in atTop, (toyEntry 2 (fun j ↦ ((j : ℕ) + 1 : ℝ) * t) (fun _ ↦ 0) (fun _ ↦ 0)
       (fun _ _ ↦ 0) 0).OrthHyp := by
@@ -1016,7 +1016,7 @@ theorem toyEntry_path_orthHyp :
 /-- `EntryGlue` is consistent: the toy entry data with `𝒯` first and one exceptional object, and
 the toy glued heart (factor `0` is `𝒯`, factor `1` is `⟨E_0⟩`).
 
-v3: beyond (cf. prop:entry-criterion, l. 1209) -/
+v3: beyond (cf. prop:entry-criterion, l. 1343) -/
 noncomputable def toyEntryGlue (phi s r : Fin 1 → ℝ) (δ : Fin 1 → Fin 1 → ℤ) :
     EntryGlue (toyEntry 1 phi s r δ 0) toyHeart where
   pos o := o.elim 0 fun _ ↦ 1
@@ -1035,7 +1035,7 @@ noncomputable def toyEntryGlue (phi s r : Fin 1 → ℝ) (δ : Fin 1 → Fin 1 �
 hypothesis of Lemma `lem:orth` and a glued heart violating it: the toy heart with
 `Ext¹(S_0, S_1) ≠ 0` (allowed, since `S_0` precedes `S_1`).
 
-v3: beyond (cf. prop:entry-criterion, l. 1209) -/
+v3: beyond (cf. prop:entry-criterion, l. 1343) -/
 def toyHeartExt : GluedHeart.{0} (Fin 2) where
   Obj := Fin 2 → ℕ
   zero := 0
@@ -1089,7 +1089,7 @@ heart is contained in `𝒫(ψ − 1, ψ]`, hence equal to it) are not formalize
 `Hom(X, Y[k]) = 0`; `InP φ X` means `X ∈ 𝒫(φ)`; `InSlab X` means `X ∈ 𝒫(ψ − 1, ψ]`; `Mono X Y`
 means `X ↪ Y` in `𝒫(ψ)`.
 
-v3: lem:serre-rotation, l. 3488; l. 3500–3511 -/
+v3: lem:serre-rotation, l. 3622; l. 3634–3645 -/
 structure SerreRotation where
   /-- Objects of `𝒟` (up to isomorphism). -/
   Obj : Type u
@@ -1124,7 +1124,7 @@ structure SerreRotation where
 /-- **Lemma `lem:serre-rotation`, the key step**: `Hom^{≤0}(S(E), 𝒫(ψ − 1, ψ] ∩ 𝒞) = 0`, the
 Collins–Polishchuk gluing condition for `⟨S(E), 𝒞⟩`.
 
-v3: lem:serre-rotation, l. 3488; l. 3505–3511 -/
+v3: lem:serre-rotation, l. 3622; l. 3639–3645 -/
 theorem SerreRotation.gluing_condition (L : SerreRotation.{u}) {F : L.Obj} (hF : L.InSlab F)
     (hC : L.InC F) : ∀ k : ℤ, k ≤ 0 → L.HomZero L.S F k := by
   intro k hk
@@ -1137,7 +1137,7 @@ theorem SerreRotation.gluing_condition (L : SerreRotation.{u}) {F : L.Obj} (hF :
 /-- `SerreRotation` is consistent: `D^b(pt) ⊕ D^b(pt)`-like data with `𝒞 = ⟨T⟩`, `S(E) = S` of
 phase `0`, `T` of phase `−1/2`, and `Hom(X, Y[k]) ≠ 0` only for `X = Y`, `k = 0`.
 
-v3: beyond (cf. lem:serre-rotation, l. 3488) -/
+v3: beyond (cf. lem:serre-rotation, l. 3622) -/
 def toySerreRotation : SerreRotation.{0} where
   Obj := Option Bool
   HomZero X Y k := ¬ (X = Y ∧ X ≠ none ∧ k = 0)

@@ -4,8 +4,8 @@ import K3Atoms.P1Classes
 /-!
 # The Künneth tables of `ℙ¹ × ℙ¹` (App. `app:kunneth`)
 
-Supports, in arXiv:2608.12191 (v3), App. `app:kunneth` (v3: app:kunneth, l. 6073) and Lemma
-`lem:ext` (v3: lem:ext, l. 1629) ("in tabulated form").
+Supports, in arXiv:2608.12191 (v3), App. `app:kunneth` (v3: app:kunneth, l. 6513) and Lemma
+`lem:ext` (v3: lem:ext, l. 1763) ("in tabulated form").
 
 ## Main definitions
 
@@ -47,7 +47,7 @@ def h1 (n : ℤ) : ℕ := (-n - 1).toNat
 
 /-- Dimensions of `RHom(𝒪(a,b), 𝒪(c,d))` in degrees `0, 1, 2` (Künneth).
 
-v3: app:kunneth, l. 6073; l. 6075–6078 -/
+v3: app:kunneth, l. 6513; l. 6515–6518 -/
 def rhom (a b c d : ℤ) : ℕ × ℕ × ℕ :=
   (h0 (c - a) * h0 (d - b),
    h0 (c - a) * h1 (d - b) + h1 (c - a) * h0 (d - b),
@@ -58,13 +58,13 @@ theorem h1_neg_one : h1 (-1) = 0 := rfl
 
 /-- `H^•(ℙ¹, 𝒪(−1)) = 0` in the first slot kills `RHom`.
 
-v3: l. 6105–6106; l. 1654–1656 -/
+v3: l. 6545–6546; l. 1788–1790 -/
 theorem rhom_O_neg_one_left (a b c d : ℤ) (h : c - a = -1) : rhom a b c d = (0, 0, 0) := by
   simp [rhom, h, h0_neg_one, h1_neg_one]
 
 /-- `H^•(ℙ¹, 𝒪(−1)) = 0` in the second slot kills `RHom`.
 
-v3: l. 6105–6106; l. 1654–1656 -/
+v3: l. 6545–6546; l. 1788–1790 -/
 theorem rhom_O_neg_one_right (a b c d : ℤ) (h : d - b = -1) : rhom a b c d = (0, 0, 0) := by
   simp [rhom, h, h0_neg_one, h1_neg_one]
 
@@ -72,51 +72,51 @@ theorem rhom_O_neg_one_right (a b c d : ℤ) (h : d - b = -1) : rhom a b c d = (
 
 /-- Table row `𝒪 → 𝒪(1,0)`.
 
-v3: l. 6087–6088 -/
+v3: l. 6527–6528 -/
 theorem table_O_O10 : rhom 0 0 1 0 = (2, 0, 0) := by decide
 /-- Table row `𝒪 → 𝒪(0,1)`.
 
-v3: l. 6087–6088 -/
+v3: l. 6527–6528 -/
 theorem table_O_O01 : rhom 0 0 0 1 = (2, 0, 0) := by decide
 /-- Table row `𝒪(1,0) → 𝒪(1,1)`.
 
-v3: l. 6089–6091 -/
+v3: l. 6529–6531 -/
 theorem table_O10_O11 : rhom 1 0 1 1 = (2, 0, 0) := by decide
 /-- Table row `𝒪(0,1) → 𝒪(1,1)`.
 
-v3: l. 6089–6091 -/
+v3: l. 6529–6531 -/
 theorem table_O01_O11 : rhom 0 1 1 1 = (2, 0, 0) := by decide
 /-- Table row `𝒪 → 𝒪(1,1)`.
 
-v3: l. 6092–6093 -/
+v3: l. 6532–6533 -/
 theorem table_O_O11 : rhom 0 0 1 1 = (4, 0, 0) := by decide
 /-- Table row `𝒪(1,0) → 𝒪(0,1)`.
 
-v3: l. 6094–6095 -/
+v3: l. 6534–6535 -/
 theorem table_O10_O01 : rhom 1 0 0 1 = (0, 0, 0) := by decide
 /-- Table row `𝒪(0,1) → 𝒪(1,0)`.
 
-v3: l. 6094–6095 -/
+v3: l. 6534–6535 -/
 theorem table_O01_O10 : rhom 0 1 1 0 = (0, 0, 0) := by decide
 /-- Table row `𝒪(1,0) → 𝒪`.
 
-v3: l. 6096–6097 -/
+v3: l. 6536–6537 -/
 theorem table_O10_O : rhom 1 0 0 0 = (0, 0, 0) := by decide
 /-- Table row `𝒪(0,1) → 𝒪`.
 
-v3: l. 6096–6097 -/
+v3: l. 6536–6537 -/
 theorem table_O01_O : rhom 0 1 0 0 = (0, 0, 0) := by decide
 /-- Table row `𝒪(1,1) → 𝒪(1,0)`.
 
-v3: l. 6098–6100 -/
+v3: l. 6538–6540 -/
 theorem table_O11_O10 : rhom 1 1 1 0 = (0, 0, 0) := by decide
 /-- Table row `𝒪(1,1) → 𝒪(0,1)`.
 
-v3: l. 6098–6100 -/
+v3: l. 6538–6540 -/
 theorem table_O11_O01 : rhom 1 1 0 1 = (0, 0, 0) := by decide
 /-- Table row `𝒪(1,1) → 𝒪`.
 
-v3: l. 6101 -/
+v3: l. 6541 -/
 theorem table_O11_O : rhom 1 1 0 0 = (0, 0, 0) := by decide
 
 /-- **The collection `𝒪, 𝒪(1,0), 𝒪(0,1), 𝒪(1,1)` is strong exceptional** (Lemma `lem:ext`):
@@ -128,7 +128,7 @@ Mathlib has no bounded derived category of coherent sheaves and no Beilinson res
 abstract model with generation as a field would assume the claim. Its K-theoretic consequence
 (the four classes are a `ℤ`-basis of the Chern-character lattice) is `collection_K0_basis`.
 
-v3: lem:ext, l. 1629 -/
+v3: lem:ext, l. 1763 -/
 theorem rhom_collection (a b c d : Fin 2) :
     rhom a b c d = if a ≤ c ∧ b ≤ d then
       (((c : ℤ) - a + 1).toNat * ((d : ℤ) - b + 1).toNat, 0, 0) else (0, 0, 0) := by
@@ -136,14 +136,14 @@ theorem rhom_collection (a b c d : Fin 2) :
 
 /-- Every backward or orthogonal pair of the collection has a factor `𝒪(−1)`.
 
-v3: l. 6105–6106; l. 1654–1656 -/
+v3: l. 6545–6546; l. 1788–1790 -/
 theorem backward_has_neg_one (a b c d : Fin 2) (h : ¬ (a ≤ c ∧ b ≤ d)) :
     ((c : ℤ) - a = -1 ∨ (d : ℤ) - b = -1) := by
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> simp_all
 
 /-- `B = ⟨𝒪(1,0)⟩ ⊕ ⟨𝒪(0,1)⟩` is a completely orthogonal pair.
 
-v3: lem:ext, l. 1629; l. 6107–6109 -/
+v3: lem:ext, l. 1763; l. 6547–6549 -/
 theorem orthogonal_middle : rhom 1 0 0 1 = (0, 0, 0) ∧ rhom 0 1 1 0 = (0, 0, 0) :=
   ⟨table_O10_O01, table_O01_O10⟩
 
@@ -160,7 +160,7 @@ v3-note: K-theoretic consequence only: fullness (the four objects generate `D^b(
 triangulated category) is not formalised; `K₀(ℙ¹ × ℙ¹) ≅ ℤ⁴` via these coordinates is the
 classical input of `P1Classes`.
 
-v3: beyond (cf. lem:ext, l. 1629) -/
+v3: beyond (cf. lem:ext, l. 1763) -/
 theorem collection_K0_basis :
     (∀ p q : ℤ, chO2 p q = ((1 - p) * (1 - q)) • chO2 0 0 + (p * (1 - q)) • chO2 1 0
       + ((1 - p) * q) • chO2 0 1 + (p * q) • chO2 1 1) ∧

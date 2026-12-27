@@ -9,7 +9,7 @@ import TauCeti.Analysis.Complex.SlitPlane
 
 A first proved piece of Levin's single-ray theorem `K3Atoms.DetTwoRay.single_ray`
 (Levin, *Distribution of zeros of entire functions*, Ch. II §1) of Lemma `lem:det-tworay`
-(v3: lem:det-tworay, l. 5203). For zeros of exact density `n(t) = c t^ρ` on the ray `arg a = ψ`,
+(v3: lem:det-tworay, l. 5470). For zeros of exact density `n(t) = c t^ρ` on the ray `arg a = ψ`,
 `1 < ρ < 2`, the genus-one canonical product formally satisfies
 `log |P(r e^{iθ})| = ∫₀^∞ log |E₁(r e^{iθ} / (t e^{iψ}))| dn(t)
   = c ρ r^ρ ∫₀^∞ log |E₁(x e^{i(θ−ψ)})| x^{−ρ−1} dx` (`t = r / x`). This file evaluates the last
@@ -115,7 +115,7 @@ reduces it to `Re (w² ∫₀^∞ x^{1−ρ} / (1 − x w) dx)`, `w = e^{iφ}`, 
 Stieltjes integral `∫₀^∞ t^{−α} / (t + z) dt = π / sin (πα) · z^{−α}` at `α = ρ − 1`,
 `z = −w⁻¹ = e^{i(π − φ)}` (`Complex.integral_cpow_neg_mul_inv_add`).
 
-v3: beyond (cf. lem:det-tworay, l. 5203; l. 5226–5234) -/
+v3: beyond (cf. lem:det-tworay, l. 5470; l. 5493–5501) -/
 theorem integral_log_norm_weierstrassFactor_one_mul_rpow {ρ : ℝ} (hρ1 : 1 < ρ) (hρ2 : ρ < 2)
     (hφ : φ ∈ Ioo 0 (2 * π)) :
     ∫ x in Ioi (0 : ℝ), Real.log ‖weierstrassFactor 1 (x * exp (φ * I))‖ * x ^ (-ρ - 1) =

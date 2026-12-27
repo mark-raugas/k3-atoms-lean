@@ -5,7 +5,7 @@ import K3Atoms.LevinIntegrals
 /-!
 # Growth indicators and genus-one products with zeros on a ray
 
-The general definitions behind Lemma `lem:det-tworay` (v3: lem:det-tworay, l. 5203) of
+The general definitions behind Lemma `lem:det-tworay` (v3: lem:det-tworay, l. 5470) of
 arXiv:2608.12191, after Levin; the lemma itself and its proof table are in `K3Atoms.DetTwoRay`.
 The definitions keep the namespace `K3Atoms.DetTwoRay` of the lemma they serve.
 
@@ -51,7 +51,7 @@ open scoped ENNReal NNReal
 /-- **The growth indicator** `h_f(θ) = limsup_{r → ∞} log |f(r e^{iθ})| / r^ρ` (Levin, Ch. I §15),
 in `EReal`, with `log 0 = −∞`.
 
-v3: lem:det-tworay, l. 5203 -/
+v3: lem:det-tworay, l. 5470 -/
 noncomputable def indicator (f : ℂ → ℂ) (ρ θ : ℝ) : EReal :=
   limsup (fun r : ℝ ↦
     if f (r * exp (θ * I)) = 0 then (⊥ : EReal)
@@ -60,7 +60,7 @@ noncomputable def indicator (f : ℂ → ℂ) (ρ θ : ℝ) : EReal :=
 /-- **`C₀`-sets** (Levin, Ch. II §1): sets covered by countably many discs `B(c_k, s_k)` of zero
 linear density, `(1/R) ∑_{|c_k| < R} s_k → 0`.
 
-v3: lem:det-tworay, l. 5203 -/
+v3: lem:det-tworay, l. 5470 -/
 def IsC0Set (E : Set ℂ) : Prop :=
   ∃ (c : ℕ → ℂ) (s : ℕ → ℝ≥0), E ⊆ ⋃ k, Metric.ball (c k) (s k) ∧
     Tendsto (fun R : ℝ ↦ (∑' k, if ‖c k‖ < R then (s k : ℝ≥0∞) else 0) / ENNReal.ofReal R)
@@ -74,7 +74,7 @@ This asks slightly more than Levin's definition, which requires only the converg
 `C₀`-set: here the identity "indicator = `h`" on every ray is part of the definition. It is the
 stronger statement, so proving `IsCRG` proves Levin's notion.
 
-v3: lem:det-tworay, l. 5203 -/
+v3: lem:det-tworay, l. 5470 -/
 def IsCRG (f : ℂ → ℂ) (ρ : ℝ) (h : ℝ → ℝ) : Prop :=
   (∀ θ, indicator f ρ θ = h θ) ∧
   ∃ E, IsC0Set E ∧ ∀ ε > 0, ∃ R₀, ∀ z : ℂ, R₀ ≤ ‖z‖ → z ∉ E →
@@ -94,7 +94,7 @@ theorem isC0Set_empty : IsC0Set ∅ :=
 /-- **Consistency**: a nonzero constant has completely regular growth with indicator `0` (for any
 `ρ > 0`), consistent with the product theorem `K3Atoms.LevinProduct.isCRG_mul` on constants.
 
-v3: beyond (cf. lem:det-tworay, l. 5203) -/
+v3: beyond (cf. lem:det-tworay, l. 5470) -/
 theorem isCRG_const {w : ℂ} (hw : ‖w‖ = 1) {ρ : ℝ} : IsCRG (fun _ ↦ w) ρ 0 := by
   have hw0 : w ≠ 0 := by rintro rfl; simp at hw
   refine ⟨fun θ ↦ ?_, ∅, isC0Set_empty, fun ε hε ↦ ⟨0, fun z _ _ ↦ ⟨hw0, ?_⟩⟩⟩
@@ -103,7 +103,7 @@ theorem isCRG_const {w : ℂ} (hw : ‖w‖ = 1) {ρ : ℝ} : IsCRG (fun _ ↦ w
 
 /-- **Consistency**: `1` has completely regular growth with indicator `0`.
 
-v3: beyond (cf. lem:det-tworay, l. 5203) -/
+v3: beyond (cf. lem:det-tworay, l. 5470) -/
 theorem isCRG_one {ρ : ℝ} : IsCRG 1 ρ 0 := isCRG_const (w := 1) (by simp)
 
 /-! ### Zeros on a ray -/
@@ -114,7 +114,7 @@ noncomputable def count (t : ℕ → ℝ) (r : ℝ) : ℕ := {k | t k ≤ r}.nca
 /-- **Regular density on a ray**: the moduli `t k` of the zeros are positive, nondecreasing, tend
 to `∞`, and `n(r) = c r^ρ (1 + o(1))` (for `c > 0`; `n(r) = o(r^ρ)` for `c = 0`).
 
-v3: lem:det-tworay, l. 5203 -/
+v3: lem:det-tworay, l. 5470 -/
 structure RegularDensity (ρ c : ℝ) (t : ℕ → ℝ) : Prop where
   pos : ∀ k, 0 < t k
   mono : Monotone t
@@ -124,7 +124,7 @@ structure RegularDensity (ρ c : ℝ) (t : ℕ → ℝ) : Prop where
 /-- The genus-one canonical product `∏' k, E₁(z / (t k e^{iψ}))` with zeros on the ray
 `arg a = ψ`.
 
-v3: lem:det-tworay, l. 5203 -/
+v3: lem:det-tworay, l. 5470 -/
 noncomputable def rayProduct (t : ℕ → ℝ) (ψ : ℝ) (z : ℂ) : ℂ :=
   ∏' k, weierstrassFactor 1 (z / (t k * exp (ψ * I)))
 
@@ -144,7 +144,7 @@ theorem succ_le_count {t : ℕ → ℝ} (hm : Monotone t) (ht : Tendsto t atTop 
 /-- **Convergence exponent**: regular density of order `ρ < 2` makes `∑ t_k^{-2}` converge, so
 the genus-one product converges.
 
-v3: beyond (cf. lem:det-tworay, l. 5203) -/
+v3: beyond (cf. lem:det-tworay, l. 5470) -/
 theorem RegularDensity.summable_inv_sq {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ c t)
     (hρ0 : 0 < ρ) (hρ2 : ρ < 2) : Summable fun k ↦ (t k)⁻¹ ^ 2 := by
   have hev : ∀ᶠ k in atTop, (count t (t k) : ℝ) / t k ^ ρ < c + 1 :=
@@ -190,7 +190,7 @@ theorem summable_slopes {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ c 
 
 /-- The single-ray product is entire (Tau Ceti's genus-one canonical products).
 
-v3: beyond (cf. lem:det-tworay, l. 5203) -/
+v3: beyond (cf. lem:det-tworay, l. 5470) -/
 theorem differentiable_rayProduct {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ c t)
     (hρ0 : 0 < ρ) (hρ2 : ρ < 2) (ψ : ℝ) : Differentiable ℂ (rayProduct t ψ) := by
   rw [rayProduct_eq]
@@ -207,7 +207,7 @@ theorem multipliable_rayProduct {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensi
 /-- **Levin's single-ray indicator** `h_ψ(θ) = (πc / sin πρ) cos ρ(θ − ψ − π)` for
 `ψ ≤ θ < ψ + 2π`, extended `2π`-periodically.
 
-v3: lem:det-tworay, l. 5203; l. 5226–5234 -/
+v3: lem:det-tworay, l. 5470; l. 5493–5501 -/
 noncomputable def rayIndicator (ρ c ψ θ : ℝ) : ℝ :=
   Real.pi * c / Real.sin (Real.pi * ρ) *
     Real.cos (ρ * (toIcoMod Real.two_pi_pos ψ θ - ψ - Real.pi))
@@ -244,7 +244,7 @@ theorem rayIndicator_toIcoMod (ρ c ψ θ : ℝ) :
 zeros of exact density `c t^ρ` (`K3Atoms.LevinIntegrals`); for density `c t^ρ (1 + o(1))` see
 `K3Atoms.LevinSingleRay.tendsto_log_norm_rayProduct`.
 
-v3: beyond (cf. lem:det-tworay, l. 5203; l. 5226–5234) -/
+v3: beyond (cf. lem:det-tworay, l. 5470; l. 5493–5501) -/
 theorem rayIndicator_eq_mul_integral {ρ : ℝ} (hρ1 : 1 < ρ) (hρ2 : ρ < 2) (c ψ : ℝ) {θ : ℝ}
     (hθ : θ ∈ Ioo ψ (ψ + 2 * Real.pi)) :
     rayIndicator ρ c ψ θ = c * ρ * ∫ x in Ioi (0 : ℝ),

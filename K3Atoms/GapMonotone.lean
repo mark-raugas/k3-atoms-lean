@@ -93,7 +93,7 @@ open scoped Real
 
 /-- **Minimum principle in the upper half-plane (weak form).**
 
-v3: l. 1409–1413 -/
+v3: l. 1543–1547 -/
 theorem re_nonneg_upperHalfPlane {F : ℂ → ℂ} (hd : DiffContOnCl ℂ F {z | 0 < z.im})
     (hbdry : ∀ x : ℝ, 0 ≤ (F x).re) (hbelow : ∃ C, ∀ z : ℂ, 0 < z.im → -C ≤ (F z).re)
     {z : ℂ} (hz : 0 ≤ z.im) : 0 ≤ (F z).re := by
@@ -138,7 +138,7 @@ theorem re_nonneg_upperHalfPlane {F : ℂ → ℂ} (hd : DiffContOnCl ℂ F {z |
 /-- **Minimum principle in the upper half-plane (strict form).** If in addition `Re F` is not
 identically zero on the open half-plane, then `Re F > 0` there.
 
-v3: l. 1409–1413 -/
+v3: l. 1543–1547 -/
 theorem re_pos_upperHalfPlane {F : ℂ → ℂ} (hd : DiffContOnCl ℂ F {z | 0 < z.im})
     (hbdry : ∀ x : ℝ, 0 ≤ (F x).re) (hbelow : ∃ C, ∀ z : ℂ, 0 < z.im → -C ≤ (F z).re)
     (hne : ∃ z₀ : ℂ, 0 < z₀.im ∧ (F z₀).re ≠ 0) {z : ℂ} (hz : 0 < z.im) : 0 < (F z).re := by
@@ -165,7 +165,7 @@ theorem re_pos_upperHalfPlane {F : ℂ → ℂ} (hd : DiffContOnCl ℂ F {z | 0 
 `Re (1/(K(K + iπI))) = 1/(K² + π²I²) > 0`. With `K = K₀(x)`, `I = I₀(x)` and
 `K₀(xe^{−iπ}) = K₀(x) + iπI₀(x)` this is `Re F(x) = |K₀(x) + iπI₀(x)|^{−2}`.
 
-v3: l. 1404–1406 -/
+v3: l. 1538–1540 -/
 theorem re_boundary (K J : ℝ) (hK : 0 < K) :
     (1 / ((K : ℂ) * (K + π * J * I))).re = 1 / (K ^ 2 + π ^ 2 * J ^ 2) ∧
       0 < (1 / ((K : ℂ) * (K + π * J * I))).re := by
@@ -198,7 +198,7 @@ theorem ray_im_pos {ψ τ : ℝ} (hψ₀ : 0 < ψ) (hψ₁ : ψ < π) (hτ : 0 <
 gap `g` along the ray of angle `ψ ∈ (0, π)` (`ψ = −θ`). For the paper's
 `F = 1/(K₀(w)K₀(we^{−iπ}))` these are the classical Bessel facts listed in the module docstring.
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 structure BesselGapInput (g : ℝ → ℝ) (ψ : ℝ) where
   /-- The function `F`, `1/(K₀(w)K₀(we^{−iπ}))` in the paper. -/
   F : ℂ → ℂ
@@ -225,7 +225,7 @@ include H
 /-- `Re F` is not identically zero on the half-plane: otherwise `g′ = 0` on `(0, ∞)`, so `g` is
 constant, contradicting `g(ε) < 1 < g(T)`.
 
-v3: l. 1409–1412 -/
+v3: l. 1543–1546 -/
 theorem exists_re_ne_zero : ∃ z₀ : ℂ, 0 < z₀.im ∧ (H.F z₀).re ≠ 0 := by
   by_contra hcon
   push Not at hcon
@@ -245,7 +245,7 @@ theorem exists_re_ne_zero : ∃ z₀ : ℂ, 0 < z₀.im ∧ (H.F z₀).re ≠ 0 
 
 /-- `Re F > 0` on the ray (Lemma `lem:gap-monotone`, the minimum-principle step).
 
-v3: lem:gap-monotone, l. 1378; l. 1409–1414 -/
+v3: lem:gap-monotone, l. 1512; l. 1543–1548 -/
 theorem reF_pos {τ : ℝ} (hτ : 0 < τ) : 0 < (H.F (ray ψ τ)).re :=
   re_pos_upperHalfPlane H.diffContOnCl H.boundary H.bounded_below H.exists_re_ne_zero
     (ray_im_pos H.ψ_pos H.ψ_lt hτ)
@@ -261,7 +261,7 @@ noncomputable def toGapHyp : EntryTime.GapHyp g where
 /-- **Prop. `prop:P1-entry`(2)** from the Bessel inputs: unique transversal crossing,
 `t₀ = τ₀/(2m)`.
 
-v3: prop:P1-entry, l. 1485 -/
+v3: prop:P1-entry, l. 1619 -/
 theorem entry_time_t {m : ℝ} (hm : 0 < m) :
     ∀ t, 0 < t → ((g (2 * m * t) = 1 ↔ t = H.toGapHyp.τ₀ / (2 * m)) ∧
       (1 < g (2 * m * t) ↔ H.toGapHyp.τ₀ / (2 * m) < t)) :=
@@ -275,7 +275,7 @@ normalised at `0⁺`) in `ProdResonance.ProdPhaseData.γ_eq_gap`, and the derive
 `ProdResonance.ProdPhaseData.resonance_single_wall`. Only the wall-time and selection-region
 bookkeeping of parts (2)-(3) is formalised; part (1) and the degenerate heart at `t₀` are not.
 
-v3: prop:prod-entry, l. 1913; lem:prod-path, l. 1690 -/
+v3: prop:prod-entry, l. 2047; lem:prod-path, l. 1824 -/
 theorem resonance_single_wall {γ₁ γ₂ : ℝ → ℝ} (h₁ : γ₁ = g) (h₂ : γ₂ = g) :
     {τ | 0 < τ ∧ (γ₁ τ = 1 ∨ γ₂ τ = 1)} = {H.toGapHyp.τ₀} ∧
       {τ | 0 < τ ∧ 1 < γ₁ τ ∧ 1 < γ₂ τ} = Ioi H.toGapHyp.τ₀ :=
@@ -291,7 +291,7 @@ theorem ray_reflect (ψ τ : ℝ) : ray (π - ψ) τ = -(starRingEnd ℂ) (ray �
 
 /-- If `F(−w̄) = conj F(w)`, then `Re F` agrees on the rays `ψ` and `π − ψ`.
 
-v3: l. 1453–1455 -/
+v3: l. 1587–1589 -/
 theorem re_reflect {F : ℂ → ℂ} (hF : ∀ w, F (-(starRingEnd ℂ) w) = starRingEnd ℂ (F w))
     (ψ τ : ℝ) : (F (ray (π - ψ) τ)).re = (F (ray ψ τ)).re := by
   rw [ray_reflect, hF, conj_re]
@@ -304,7 +304,7 @@ actual `F` the reflection is derived, not assumed: see `K0Input.F_reflect`, `K0I
 v3-note: Takes the reflection as a hypothesis; for the actual `F` it is derived
 (`K0Input.F_reflect`, `K0Input.τ₀_reflect`).
 
-v3: lem:gap-monotone, l. 1378; l. 1453–1455 -/
+v3: lem:gap-monotone, l. 1512; l. 1587–1589 -/
 theorem gap_eq_of_reflect_upper {g₁ g₂ : ℝ → ℝ} {ψ : ℝ} (H₁ : BesselGapInput g₁ ψ)
     (H₂ : BesselGapInput g₂ (π - ψ)) (hF : ∀ w : ℂ, 0 < w.im → H₂.F w = H₁.F w)
     (hsym : ∀ w : ℂ, 0 < w.im → H₁.F (-(starRingEnd ℂ) w) = starRingEnd ℂ (H₁.F w))
@@ -338,7 +338,7 @@ theorem gap_eq_of_reflect_upper {g₁ g₂ : ℝ → ℝ} {ψ : ℝ} (H₁ : Bes
 v3-note: Takes the reflection as a hypothesis; for the actual `F` it is derived
 (`K0Input.F_reflect`, `K0Input.τ₀_reflect`).
 
-v3: lem:gap-monotone, l. 1378; l. 1453–1455 -/
+v3: lem:gap-monotone, l. 1512; l. 1587–1589 -/
 theorem gap_eq_of_reflect {g₁ g₂ : ℝ → ℝ} {ψ : ℝ} (H₁ : BesselGapInput g₁ ψ)
     (H₂ : BesselGapInput g₂ (π - ψ)) (hF : H₂.F = H₁.F)
     (hsym : ∀ w, H₁.F (-(starRingEnd ℂ) w) = starRingEnd ℂ (H₁.F w))
@@ -477,7 +477,7 @@ v3-note: The fields are DLMF facts true of the principal-branch `K₀`, `I₀`. 
 `K3Atoms.BesselK0Gap` (`exists_gap_lift`, `K0Input.gap_monotone_besselK₀'`, which also gives the
 asymptote with the constant `1/2` and real-analyticity of `g`).
 
-v3: lem:gap-monotone, l. 1378; eq:gap, l. 1314 -/
+v3: lem:gap-monotone, l. 1512; eq:gap, l. 1448 -/
 structure K0Input (g : ℝ → ℝ) (ψ : ℝ) where
   ψ_pos : 0 < ψ
   ψ_lt : ψ < π
@@ -525,7 +525,7 @@ theorem K0_diffAt {z : ℂ} (hz : z ∈ slitPlane) : DifferentiableAt ℂ H.K0 z
 
 /-- `F` is holomorphic on the open upper half-plane.
 
-v3: l. 1401–1404 -/
+v3: l. 1535–1538 -/
 theorem differentiableOn_F : DifferentiableOn ℂ H.F {w | 0 < w.im} := by
   have hG : DifferentiableOn ℂ (fun w ↦ 1 / (H.K0 w * H.K0 (-w))) {w | 0 < w.im} := by
     intro w (hw : 0 < w.im)
@@ -543,7 +543,7 @@ theorem diffContOnCl : DiffContOnCl ℂ H.F {z | 0 < z.im} :=
 /-- **The boundary values**: `Re F(x) = |K₀(|x|) ± iπI₀(|x|)|^{−2} ≥ 0` on `ℝ ∖ 0`, and
 `F(0) = 0`.
 
-v3: l. 1404–1406 -/
+v3: l. 1538–1540 -/
 theorem boundary (x : ℝ) : 0 ≤ (H.F x).re := by
   rcases lt_trichotomy x 0 with hx | rfl | hx
   · -- negative axis: `F(x) = 1/((K₀(−x) − iπI₀(x)) K₀(−x))`
@@ -614,7 +614,7 @@ theorem boundary (x : ℝ) : 0 ≤ (H.F x).re := by
 
 /-- **`dg/dτ = Re F(τe^{iψ})/τ`**, from the Wronskian.
 
-v3: l. 1394–1400 -/
+v3: l. 1528–1534 -/
 theorem hasDerivAt (τ : ℝ) (hτ : 0 < τ) : HasDerivAt g ((H.F (ray ψ τ)).re / τ) τ := by
   set w := ray ψ τ with hw
   have hwim : 0 < w.im := ray_im_pos H.ψ_pos H.ψ_lt hτ
@@ -663,7 +663,7 @@ theorem hasDerivAt (τ : ℝ) (hτ : 0 < τ) : HasDerivAt g ((H.F (ray ψ τ)).r
 
 /-- `g < 1` near `0⁺`.
 
-v3: l. 1415–1416 -/
+v3: l. 1549–1550 -/
 theorem small : ∃ ε, 0 < ε ∧ g ε < 1 := by
   obtain ⟨ε, h1, h2⟩ := ((H.g_zero.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num))).and
     self_mem_nhdsWithin).exists
@@ -681,7 +681,7 @@ theorem re_F_ge {C R : ℝ} (hCR : ∀ w : ℂ, 0 < w.im → R ≤ ‖w‖ → �
 /-- `Re F` is bounded below on the half-plane (asymptotics outside a half-disc, compactness
 inside).
 
-v3: l. 1406–1411 -/
+v3: l. 1540–1545 -/
 theorem bounded_below : ∃ C, ∀ z : ℂ, 0 < z.im → -C ≤ (H.F z).re := by
   obtain ⟨C, R, hCR⟩ := H.F_asymp
   have hK : IsCompact ({w : ℂ | 0 ≤ w.im} ∩ Metric.closedBall 0 R) :=
@@ -703,7 +703,7 @@ theorem bounded_below : ∃ C, ∀ z : ℂ, 0 < z.im → -C ≤ (H.F z).re := by
 
 /-- `g > 1` somewhere: `dg/dτ ≥ (1/π) sin ψ` for large `τ`, by the asymptotics of `F`.
 
-v3: l. 1416–1419; l. 1452–1453 -/
+v3: l. 1550–1553; l. 1586–1587 -/
 theorem large : ∃ T, 0 < T ∧ 1 < g T := by
   obtain ⟨C, R, hCR⟩ := H.F_asymp
   set sψ := Real.sin ψ
@@ -764,7 +764,7 @@ def toBesselGapInput : BesselGapInput g ψ where
 /-- **Lemma `lem:gap-monotone`, unique transversal crossing, from the classical facts about `K₀`**:
 `g` is strictly increasing on `(0, ∞)` and crosses `1` exactly once, transversally.
 
-v3: lem:gap-monotone, l. 1378 -/
+v3: lem:gap-monotone, l. 1512 -/
 theorem gap_monotone : StrictMonoOn g (Ioi 0) ∧
     ∃! τ₀, 0 < τ₀ ∧ g τ₀ = 1 ∧ (∀ τ, 0 < τ → τ < τ₀ → g τ < 1) ∧ (∀ τ, τ₀ < τ → 1 < g τ) ∧
       0 < deriv g τ₀ :=
@@ -772,7 +772,7 @@ theorem gap_monotone : StrictMonoOn g (Ioi 0) ∧
 
 /-- **Prop. `prop:P1-entry`(2)** from the classical facts about `K₀`.
 
-v3: prop:P1-entry, l. 1485 -/
+v3: prop:P1-entry, l. 1619 -/
 theorem entry_time_t {m : ℝ} (hm : 0 < m) :
     ∀ t, 0 < t → ((g (2 * m * t) = 1 ↔ t = H.toBesselGapInput.toGapHyp.τ₀ / (2 * m)) ∧
       (1 < g (2 * m * t) ↔ H.toBesselGapInput.toGapHyp.τ₀ / (2 * m) < t)) :=
@@ -785,7 +785,7 @@ normalised at `0⁺`) in `ProdResonance.ProdPhaseData.γ_eq_gap`, and the derive
 `ProdResonance.ProdPhaseData.resonance_single_wall`. Only the wall-time and selection-region
 bookkeeping of parts (2)-(3) is formalised; part (1) and the degenerate heart at `t₀` are not.
 
-v3: prop:prod-entry, l. 1913; lem:prod-path, l. 1690 -/
+v3: prop:prod-entry, l. 2047; lem:prod-path, l. 1824 -/
 theorem resonance_single_wall {γ₁ γ₂ : ℝ → ℝ} (h₁ : γ₁ = g) (h₂ : γ₂ = g) :
     {τ | 0 < τ ∧ (γ₁ τ = 1 ∨ γ₂ τ = 1)} = {H.toBesselGapInput.toGapHyp.τ₀} ∧
       {τ | 0 < τ ∧ 1 < γ₁ τ ∧ 1 < γ₂ τ} = Ioi H.toBesselGapInput.toGapHyp.τ₀ :=
@@ -798,7 +798,7 @@ holomorphic on the (connected) slit plane and agree on `(0, ∞)`, where `K₀` 
 (`K0_pos`), so they agree everywhere by the identity theorem
 (`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`).
 
-v3: l. 1453–1455 -/
+v3: l. 1587–1589 -/
 theorem K0_reflect : ∀ z ∈ slitPlane, H.K0 (starRingEnd ℂ z) = starRingEnd ℂ (H.K0 z) := by
   set G : ℂ → ℂ := starRingEnd ℂ ∘ H.K0 ∘ starRingEnd ℂ with hGdef
   have hG : DifferentiableOn ℂ G slitPlane := by
@@ -833,7 +833,7 @@ theorem K0_reflect : ∀ z ∈ slitPlane, H.K0 (starRingEnd ℂ z) = starRingEnd
 /-- **`F(−w̄) = conj F(w)`** on the open upper half-plane, derived from `K0_reflect` and `F_eq`
 (not an extra input).
 
-v3: l. 1453–1455 -/
+v3: l. 1587–1589 -/
 theorem F_reflect : ∀ w : ℂ, 0 < w.im →
     H.F (-(starRingEnd ℂ) w) = starRingEnd ℂ (H.F w) := by
   intro w hw
@@ -850,7 +850,7 @@ Lemma `lem:gap-monotone`): for the same `K₀`, the gaps on the rays
 `ψ` and `π − ψ` coincide on `(0, ∞)`, and so do the crossing times. The reflection is
 `K0Input.F_reflect`, and `g → 0` at `0⁺` is the field `g_zero`.
 
-v3: lem:gap-monotone, l. 1378; l. 1453–1455 -/
+v3: lem:gap-monotone, l. 1512; l. 1587–1589 -/
 theorem K0Input.τ₀_reflect {g₁ g₂ : ℝ → ℝ} {ψ : ℝ} (H₁ : K0Input g₁ ψ) (H₂ : K0Input g₂ (π - ψ))
     (hK : H₂.K0 = H₁.K0) :
     (∀ τ, 0 < τ → g₂ τ = g₁ τ) ∧

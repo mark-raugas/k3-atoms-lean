@@ -15,16 +15,16 @@ threefold. Supports arXiv:2608.12191 (v3).
 
 ## Main results
 
-* Lemma `lem:centroid` (v3: lem:centroid, l. 3340): the nonzero eigenvalues `u_j = 9ζ₃^j` of
+* Lemma `lem:centroid` (v3: lem:centroid, l. 3474): the nonzero eigenvalues `u_j = 9ζ₃^j` of
   `c₁(X)⋆` on a cubic fourfold sum to `0`; the phase slopes `−Im(u_j e^{−iθ})/π` sum to `0`; on
   rays outside the degenerate set they are nonzero and pairwise distinct; and one is negative and
   one positive. We prove the last statement on **every** ray (`centroid_strict`): the three
   slopes cannot all vanish, so the slope `0` of `𝒜_X` is strictly interior to the
   exceptional slopes for all `θ`. The threefold case `u_± = ±T` is `threefold_slopes`.
-* eq. `eq:degenerate` (v3: eq:degenerate, l. 2344): the degenerate set is exactly `(π/6)ℤ`
+* eq. `eq:degenerate` (v3: eq:degenerate, l. 2478): the degenerate set is exactly `(π/6)ℤ`
   (`degenerate_iff`).
-* `subsec:threefold` (v3: subsec:threefold, l. 3312) and §`sec:cubic`: the ambient quantum ring of
-  the cubic fourfold (v3: l. 2216–2218), `K[h]/(h²(h³ − 27))`, on which `c₁⋆ = 3h` has
+* `subsec:threefold` (v3: subsec:threefold, l. 3446) and §`sec:cubic`: the ambient quantum ring of
+  the cubic fourfold (v3: l. 2350–2352), `K[h]/(h²(h³ − 27))`, on which `c₁⋆ = 3h` has
   characteristic polynomial `X²(X³ − 729)` (`charpoly_fourfold`), eigenvalues exactly the roots of
   `X²(X³ − 729)` (`hasEigenvalue_fourfold_iff`) and a Jordan block at `0`
   (`fourfold_jordan_zero`); for the cubic threefold, `K[h]/(h²(h² − 27))` with `c₁⋆ = 2h` has
@@ -52,12 +52,12 @@ open Complex Real Polynomial
 
 /-- `u_j = 9 ζ₃^j`, `ζ₃ = e^{2πi/3}`.
 
-v3: lem:centroid, l. 3340; l. 2211–2212 -/
+v3: lem:centroid, l. 3474; l. 2345–2346 -/
 noncomputable def u (j : Fin 3) : ℂ := 9 * exp (2 * π * I / 3) ^ (j : ℕ)
 
 /-- Phase slope of the `j`-th exceptional sector along the ray `θ`.
 
-v3: lem:centroid, l. 3340 -/
+v3: lem:centroid, l. 3474 -/
 noncomputable def slope (j : Fin 3) (θ : ℝ) : ℝ := -(u j * exp (-(θ * I))).im / π
 
 theorem zeta3_isPrimitiveRoot : IsPrimitiveRoot (exp (2 * π * I / 3)) 3 := by
@@ -66,7 +66,7 @@ theorem zeta3_isPrimitiveRoot : IsPrimitiveRoot (exp (2 * π * I / 3)) 3 := by
 
 /-- **Centroid.** `u₀ + u₁ + u₂ = 9(1 + ζ₃ + ζ₃²) = 0`.
 
-v3: lem:centroid, l. 3340 -/
+v3: lem:centroid, l. 3474 -/
 theorem centroid_sum : ∑ j : Fin 3, u j = 0 := by
   have h := zeta3_isPrimitiveRoot.geom_sum_eq_zero (by norm_num)
   simp only [Finset.sum_range_succ, Finset.sum_range_zero] at h
@@ -75,7 +75,7 @@ theorem centroid_sum : ∑ j : Fin 3, u j = 0 := by
 
 /-- The three phase slopes sum to zero.
 
-v3: lem:centroid, l. 3340 -/
+v3: lem:centroid, l. 3474 -/
 theorem slope_sum (θ : ℝ) : ∑ j : Fin 3, slope j θ = 0 := by
   simp only [slope, Fin.sum_univ_three]
   have h := congrArg (fun z ↦ (z * exp (-(θ * I))).im) centroid_sum
@@ -166,7 +166,7 @@ theorem shift_mem {m : ℤ} {θ c : ℝ} (hc : c = m * π / 6) :
 
 /-- **eq. `eq:degenerate`.** The degenerate set is `(π/6)ℤ`.
 
-v3: eq:degenerate, l. 2344 -/
+v3: eq:degenerate, l. 2478 -/
 theorem degenerate_iff (θ : ℝ) :
     ((∃ i j : Fin 3, i ≠ j ∧ ((u i - u j) * exp (-(θ * I))).im = 0) ∨
         ∃ i : Fin 3, (u i * exp (-(θ * I))).im = 0) ↔
@@ -235,7 +235,7 @@ theorem slopes_not_all_zero (θ : ℝ) : ∃ j, slope j θ ≠ 0 := by
 /-- **Lemma `lem:centroid`, on every ray.** Some exceptional slope is negative and some is
 positive: the slope `0` of `𝒜_X` is strictly interior, so `𝒜_X` is never first or last.
 
-v3: lem:centroid, l. 3340 -/
+v3: lem:centroid, l. 3474 -/
 theorem centroid_strict (θ : ℝ) : ∃ i j, slope i θ < 0 ∧ 0 < slope j θ := by
   have hs := slope_sum θ
   simp only [Fin.sum_univ_three] at hs
@@ -256,7 +256,7 @@ theorem centroid_strict (θ : ℝ) : ∃ i j, slope i θ < 0 ∧ 0 < slope j θ 
 /-- **Lemma `lem:centroid`, as printed.** Off the degenerate set `(π/6)ℤ` the slopes are nonzero,
 pairwise distinct, and of both signs.
 
-v3: lem:centroid, l. 3340 -/
+v3: lem:centroid, l. 3474 -/
 theorem centroid_interior (θ : ℝ) (hθ : ∀ k : ℤ, θ ≠ k * π / 6) :
     (∀ j, slope j θ ≠ 0) ∧ Function.Injective (slope · θ) ∧
       ∃ i j, slope i θ < 0 ∧ 0 < slope j θ := by
@@ -278,7 +278,7 @@ theorem centroid_interior (θ : ℝ) (hθ : ∀ k : ℤ, θ ≠ k * π / 6) :
 /-- **Threefold** (`u_± = ±T`, `T > 0`): the two slopes are opposite, nonzero iff `θ ∉ πℤ`,
 and then one is negative and one positive (`Ku(Y)` always in the middle).
 
-v3: lem:centroid, l. 3340 -/
+v3: lem:centroid, l. 3474 -/
 theorem threefold_slopes (T θ : ℝ) (hT : 0 < T) :
     let s : ℝ → ℝ := fun v ↦ -((v : ℂ) * exp (-(θ * I))).im / π
     s T = -s (-T) ∧ (s T ≠ 0 ↔ ∀ n : ℤ, θ ≠ n * π) ∧
@@ -358,13 +358,13 @@ theorem charpoly_rescale (f g : K[X]) (hfm : f.Monic) (hgm : g.Monic) (c : K) (h
 
 /-- The relation of the cubic fourfold, `h⁵ − 27h² = h²(h³ − 27)`.
 
-v3: l. 2216–2218 -/
+v3: l. 2350–2352 -/
 noncomputable def f4 : K[X] := X ^ 5 - C 27 * X ^ 2
 /-- The rescaled relation, `X⁵ − 729X² = X²(X³ − 729)`. -/
 noncomputable def g4 : K[X] := X ^ 5 - C 729 * X ^ 2
 /-- The relation of the cubic threefold, `h⁴ − 27h² = h²(h² − 27)`.
 
-v3: l. 3326–3329 -/
+v3: l. 3460–3463 -/
 noncomputable def f3 : K[X] := X ^ 4 - C 27 * X ^ 2
 /-- The rescaled relation, `X⁴ − 108X² = X²(X² − 108)`. -/
 noncomputable def g3 : K[X] := X ^ 4 - C 108 * X ^ 2
@@ -393,7 +393,7 @@ theorem root_rel {f : K[X]} {n m : ℕ} {a : K} (hf : f = X ^ n - C a * X ^ m) :
 
 v3-note: Given the quantum-ring presentation quoted from [SS] (a definition here).
 
-v3: l. 2211–2218 -/
+v3: l. 2345–2352 -/
 theorem charpoly_fourfold :
     (Algebra.leftMulMatrix (AdjoinRoot.powerBasis' (f4_monic (K := K))).basis
       (algebraMap K _ 3 * AdjoinRoot.root f4)).charpoly = X ^ 2 * (X ^ 3 - C 729) := by
@@ -420,7 +420,7 @@ theorem charpoly_fourfold :
 
 v3-note: Given the quantum-ring presentation quoted from [SS] (a definition here).
 
-v3: l. 3326–3329 -/
+v3: l. 3460–3463 -/
 theorem charpoly_threefold :
     (Algebra.leftMulMatrix (AdjoinRoot.powerBasis' (f3_monic (K := K))).basis
       (algebraMap K _ 2 * AdjoinRoot.root f3)).charpoly = X ^ 2 * (X ^ 2 - C 108) := by
@@ -445,7 +445,7 @@ theorem charpoly_threefold :
 
 v3-note: Given the quantum-ring presentation quoted from [SS] (a definition here).
 
-v3: l. 2211–2218 -/
+v3: l. 2345–2352 -/
 theorem hasEigenvalue_fourfold_iff (μ : K) :
     (Algebra.lmul K (AdjoinRoot (f4 : K[X]))
       (algebraMap K _ 3 * AdjoinRoot.root f4)).HasEigenvalue μ
@@ -461,7 +461,7 @@ theorem hasEigenvalue_fourfold_iff (μ : K) :
 
 v3-note: Given the quantum-ring presentation quoted from [SS] (a definition here).
 
-v3: l. 3326–3329 -/
+v3: l. 3460–3463 -/
 theorem hasEigenvalue_threefold_iff (μ : K) :
     (Algebra.lmul K (AdjoinRoot (f3 : K[X]))
       (algebraMap K _ 2 * AdjoinRoot.root f3)).HasEigenvalue μ
@@ -477,7 +477,7 @@ theorem hasEigenvalue_threefold_iff (μ : K) :
 with the multiplicity `2` of `0` in `charpoly_fourfold`, the generalised `0`-eigenspace is one
 Jordan block of size `2`.
 
-v3: l. 2217–2220 -/
+v3: l. 2351–2354 -/
 theorem fourfold_jordan_zero :
     let L := Algebra.lmul K (AdjoinRoot (f4 : K[X])) (algebraMap K _ 3 * AdjoinRoot.root f4)
     let v : AdjoinRoot (f4 : K[X]) := AdjoinRoot.root f4 ^ 3 - 27
@@ -506,7 +506,7 @@ end Rings
 
 /-- Over `ℂ` the nonzero eigenvalues of the fourfold are exactly the `u_j = 9ζ₃^j`.
 
-v3: l. 2211–2212 -/
+v3: l. 2345–2346 -/
 theorem cube_eq_729_iff (μ : ℂ) : μ ^ 3 = 729 ↔ ∃ j : Fin 3, μ = u j := by
   constructor
   · intro h
@@ -522,7 +522,7 @@ theorem cube_eq_729_iff (μ : ℂ) : μ ^ 3 = 729 ↔ ∃ j : Fin 3, μ = u j :=
 
 /-- **`T = 6√3`.** The positive root of `T² = 108`.
 
-v3: l. 3327–3328 -/
+v3: l. 3461–3462 -/
 theorem T_eq {T : ℝ} (hT : 0 < T) (h : T ^ 2 = 108) : T = 6 * √3 := by
   have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have hs : 0 < 6 * √3 := by positivity

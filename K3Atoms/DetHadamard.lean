@@ -86,7 +86,7 @@ theorem norm_weierstrassFactor_one_le_exp_rpow {τ : ℝ} (h1 : 1 ≤ τ) (h2 : 
 /-- The genus-one canonical product `∏_ρ (1 + a/λ_ρ) e^{−a/λ_ρ}` over a family `λ`
 (see `weierstrassFactor_one_neg_inv_mul`).
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 noncomputable def canonProd (lam : ι → ℂ) (a : ℂ) : ℂ :=
   ∏' i, weierstrassFactor 1 (-(lam i)⁻¹ * a)
 
@@ -177,7 +177,7 @@ theorem hasDerivAt_canonProd_zero (h2 : Summable fun i ↦ ‖lam i‖ ^ (-2 : �
 `Δ_ζ(a) = e^{−ζ_D′(0) + a ζ_D(1)} ∏_ρ (1 + a/λ_ρ) e^{−a/λ_ρ}`, with `ζ'₀ = ζ_D′(0)` and
 `ζ₁ = ζ_D(1)` given.
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 noncomputable def zetaDet (lam : ι → ℂ) (ζ'₀ ζ₁ : ℂ) (a : ℂ) : ℂ :=
   cexp (-ζ'₀ + a * ζ₁) * canonProd lam a
 
@@ -186,7 +186,7 @@ variable {ζ'₀ ζ₁ : ℂ}
 /-- `Δ_ζ(0) = e^{−ζ_D′(0)}` (eq. `eq:det-zetanorm` at `a = 0`). No hypothesis is needed: every
 primary factor is `1` at `0`.
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 @[simp]
 theorem zetaDet_zero (lam : ι → ℂ) (ζ'₀ ζ₁ : ℂ) : zetaDet lam ζ'₀ ζ₁ 0 = cexp (-ζ'₀) := by
   simp [zetaDet]
@@ -204,7 +204,7 @@ theorem differentiable_zetaDet (h2 : Summable fun i ↦ ‖lam i‖ ^ (-2 : ℝ)
 /-- **The sign of the `a ζ_D(1)` term**: `Δ_ζ′(0) = ζ₁ Δ_ζ(0)`, i.e.
 `∂_a log Δ_ζ |_{a=0} = ζ_D(1)`.
 
-v3: l. 4858–4859 -/
+v3: l. 4895–4896 -/
 theorem hasDerivAt_zetaDet_zero (h2 : Summable fun i ↦ ‖lam i‖ ^ (-2 : ℝ)) :
     HasDerivAt (zetaDet lam ζ'₀ ζ₁) (ζ₁ * cexp (-ζ'₀)) 0 := by
   have he : HasDerivAt (fun a ↦ cexp (-ζ'₀ + a * ζ₁)) (cexp (-ζ'₀ + 0 * ζ₁) * ζ₁) 0 := by
@@ -218,7 +218,7 @@ theorem hasDerivAt_zetaDet_zero (h2 : Summable fun i ↦ ‖lam i‖ ^ (-2 : ℝ
 /-- The zeros of `Δ_ζ` are the `−λ_i`, with multiplicity: its analytic order at `z` is
 `#{i | −λ_i = z}`.
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 theorem analyticOrderAt_zetaDet (hlam : ∀ i, lam i ≠ 0)
     (h2 : Summable fun i ↦ ‖lam i‖ ^ (-2 : ℝ)) (z : ℂ) :
     analyticOrderAt (zetaDet lam ζ'₀ ζ₁) z = ({i | -lam i = z}.ncard : ℕ∞) := by
@@ -256,7 +256,7 @@ Then `D = e^{κ₀ + κ₁a} Δ_ζ`. Both `D` and `Δ_ζ` have genus-one Hadamar
 (`K3Atoms.DetAmbiguity.exists_hadamard`) with the same canonical product, so
 `D = e^{P − Q} Δ_ζ` with `deg (P − Q) ≤ 1`: the argument of `lem:det-ambiguity` in `a`.
 
-v3: eq:det-kappa, l. 4862 -/
+v3: eq:det-kappa, l. 5034 -/
 theorem exists_hadamard_zetaDet
     (h2 : Summable fun i ↦ ‖lam i‖ ^ (-2 : ℝ)) {τ : ℝ} (h1τ : 1 ≤ τ) (hτ2 : τ < 2)
     (hτ : Summable fun i ↦ ‖lam i‖ ^ (-τ)) {D : ℂ → ℂ} (hD : Differentiable ℂ D) {ρ : ℝ}
@@ -287,12 +287,12 @@ theorem exists_hadamard_zetaDet
 
 /-- The paper's `κ₀ = log D(0) + ζ_D′(0)` (principal logarithm; only `e^{κ₀}` enters).
 
-v3: l. 4869–4870 -/
+v3: l. 4906–4907 -/
 noncomputable def kappa0 (D : ℂ → ℂ) (ζ'₀ : ℂ) : ℂ := log (D 0) + ζ'₀
 
 /-- The paper's `κ₁ = D′(0)/D(0) − ζ_D(1)`.
 
-v3: l. 4869–4870 -/
+v3: l. 4906–4907 -/
 noncomputable def kappa1 (D : ℂ → ℂ) (ζ₁ : ℂ) : ℂ := deriv D 0 / D 0 - ζ₁
 
 /-- From `D = e^{κ₀ + κ₁a} Δ`, `Δ(0) = e^{−ζ'₀}` and `Δ′(0) = ζ₁ Δ(0)`: `e^{κ₀} = D(0) e^{ζ'₀}`
@@ -319,7 +319,7 @@ theorem kappa_of_hadamard {D Δ : ℂ → ℂ} {κ₀ κ₁ : ℂ}
 `exists_hadamard_zetaDet`, `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)` with `κ₀ = log D(0) + ζ_D′(0)` and
 `κ₁ = D′(0)/D(0) − ζ_D(1)` (`D(0) ≠ 0` is automatic).
 
-v3: eq:det-kappa, l. 4862 -/
+v3: eq:det-kappa, l. 5034 -/
 theorem hadamard_kappa
     (h2 : Summable fun i ↦ ‖lam i‖ ^ (-2 : ℝ)) {τ : ℝ} (h1τ : 1 ≤ τ) (hτ2 : τ < 2)
     (hτ : Summable fun i ↦ ‖lam i‖ ^ (-τ)) {D : ℂ → ℂ} (hD : Differentiable ℂ D) {ρ : ℝ}
@@ -361,7 +361,7 @@ of `ζ_D`) with `σ₀ < 2`, an entire `D` of order `ρ < 2` whose analytic orde
 `κ₀ := kappa0 D ζ'₀`, `κ₁ := kappa1 D ζ₁` satisfy
 `∀ a, D a = exp (κ₀ + κ₁ * a) * Δζ a` and `Δζ 0 = exp (-ζ'₀)`.
 
-v3: eq:det-kappa, l. 4862; eq:det-zetanorm, l. 4850 -/
+v3: eq:det-kappa, l. 5034; eq:det-zetanorm, l. 5022 -/
 theorem hadamard_of_zeroData (Z : ZetaReflection.ZeroData ι) (hσ : Z.σ₀ < 2)
     {D : ℂ → ℂ} (hD : Differentiable ℂ D) {ρ : ℝ} (hρ : ρ < 2) (hDo : OrderLE D ρ)
     (hzeros : ∀ z, analyticOrderAt D z = ({i | -Z.lam i = z}.ncard : ℕ∞)) (ζ'₀ ζ₁ : ℂ) :

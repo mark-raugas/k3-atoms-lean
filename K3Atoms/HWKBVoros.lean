@@ -92,7 +92,7 @@ with `σ₀ < 2` in a closed sector, `D` entire of order `< 2` with zeros the `�
 `logCanonProd λ a = Z₀ a^{5/4} − (D′(0)/D(0)) a + (w − log D(0) − 2πin) + o(1)`.
 The `ζ_D` terms of the Hadamard factorisation cancel, so no zeta value enters.
 
-v3: l. 5530–5540 -/
+v3: lem:det-mellin, l. 7271 -/
 theorem tendsto_logCanonProd_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {D : ℂ → ℂ} (hD : Differentiable ℂ D) {ρ : ℝ}
     (hρ : ρ < 2) (hDo : TauCeti.OrderLE D ρ)
@@ -130,12 +130,13 @@ theorem tendsto_logCanonProd_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : 
 function `ζc` of the zeros to a domain containing `voroStrip`): `ζc(0) = 0`, `κ₁ = 0`,
 `κ₀ = w − 2πin` for some `n ∈ ℤ`, and the pinned branch `voroLog λ ζc′(0) ζc(1)` of `log Δ_ζ`
 has the canonical expansion `Z₀ a^{5/4} + o(1)` (no `a log a`, `a`, `log a` or `a⁰` term).
-This is the argument of step (iii) of the proof of Prop. `prop:det-log2`, with nothing cited.
+This is the argument of step (iii) of the proof of Prop. `prop:det-log2` in the first upload of
+v3, with nothing cited; v3 as replaced reaches the same conclusion by Lemma `lem:det-mellin`.
 
 v3-note: the continuation of `ζ_D` and the sector hypothesis are inputs, as for
 `voros_dictionary`; the WKB form of `D` enters only at leading order.
 
-v3: l. 4830–4838; l. 5530–5540 -/
+v3: l. 4988–4999; lem:det-mellin, l. 7271 -/
 theorem voros_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hW : voroStrip ⊆ C.U) {D : ℂ → ℂ} (hD : Differentiable ℂ D) {ρ : ℝ}
@@ -169,9 +170,10 @@ theorem voros_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 <
 expansion of `F₀ + F₂` in the powers `a^{5/4 − 5k/2}`), without reference to the determinant
 data. `WKBData.toHypWKB` and `HypWKB.toWKBData` pass between the two.
 
-v3-note: as for `HypWKB` (builds in `|W[ψ₋, ψ₊]| = 2` and the step-(ii) identification).
+v3-note: as for `HypWKB` (a hypothesis structure; v3 proves its content, Theorem
+`thm:det-lg`(ii)).
 
-v3: l. 4534–4544; l. 5512–5523 -/
+v3: beyond (cf. thm:det-lg, l. 6978; l. 7246–7248) -/
 structure WKBData (D : ℂ → ℂ) where
   /-- A logarithm of `W[ψ₋, ψ₊]`. -/
   w : ℂ
@@ -230,7 +232,7 @@ v3-note: the continuation of `ζ_D` to `voroStrip` and the sector hypothesis are
 `voros_log_canonical`; the expansion `h` is an input here (derived from `(H_WKB)` in
 `DetAsymp.ofWKB`).
 
-v3: l. 4830–4838; l. 5534–5537 -/
+v3: l. 4988–4999; l. 5712–5715 -/
 noncomputable def DetAsympBase.ofVoros (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hW : voroStrip ⊆ C.U) (D : ℂ → ℂ) (hsib : D 0 = (1 + ω) * (2 * exp (-(Real.pi * I / 10))))
@@ -261,7 +263,7 @@ noncomputable def DetAsympBase.ofVoros (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ
 /-- The coefficients of `DetAsympBase.ofVoros`: no `a log a`, `a¹` or `a⁰` term, and the
 `log a` coefficient is `ζ_D(0)`, with no hypothesis on `ζ_D(0)`.
 
-v3: l. 5534–5537 -/
+v3: l. 4997–4999 -/
 theorem DetAsympBase.ofVoros_coeffs (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hW : voroStrip ⊆ C.U) (D : ℂ → ℂ) (hsib : D 0 = (1 + ω) * (2 * exp (-(Real.pi * I / 10))))
@@ -277,7 +279,7 @@ theorem DetAsympBase.ofVoros_coeffs (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : 
 by `DetAsympBase.ofZeroFamily` (`hadamard`, `zetanorm_zero`, `zeta_hasDerivAt`, `zeta_refl`,
 `zeta_refl_one`), for `D` entire of order `< 2` with zeros the `−λ_i`.
 
-v3: eq:det-kappa, l. 4862; eq:det-zetanorm, l. 4850; l. 5534–5537 -/
+v3: eq:det-kappa, l. 5034; eq:det-zetanorm, l. 5022; l. 4997–4999 -/
 noncomputable def DetAsymp.ofVoros (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hW : voroStrip ⊆ C.U) (D : ℂ → ℂ) (hsib : D 0 = (1 + ω) * (2 * exp (-(Real.pi * I / 10))))
@@ -294,7 +296,7 @@ expansion of `voroLog` derived from `W : WKBLead D` by Theorem B and the diction
 Every result of `K3Atoms.HWKB` and `K3Atoms.HWKBConsequences` stated for `WKBLead X.D` applies,
 with `X.D = D` by definition.
 
-v3: l. 4830–4838; l. 5530–5540 -/
+v3: l. 4988–4999; lem:det-mellin, l. 7271 -/
 noncomputable def DetAsymp.ofWKBLead (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hW : voroStrip ⊆ C.U) (D : ℂ → ℂ) (hsib : D 0 = (1 + ω) * (2 * exp (-(Real.pi * I / 10))))
@@ -309,7 +311,7 @@ noncomputable def DetAsymp.ofWKBLead (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ :
 `W.toWKBLead` of `W : WKBData D`. With `WKBData.toHypWKB`, every result of `K3Atoms.HWKB` and
 `K3Atoms.HWKBConsequences` stated for `HypWKB` applies.
 
-v3: l. 4830–4838; l. 5530–5540 -/
+v3: l. 4988–4999; lem:det-mellin, l. 7271 -/
 noncomputable def DetAsymp.ofWKB (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hW : voroStrip ⊆ C.U) (D : ℂ → ℂ) (hsib : D 0 = (1 + ω) * (2 * exp (-(Real.pi * I / 10))))
@@ -332,7 +334,7 @@ v3-note: the continuation of `ζ_D` (with `0`, `1` regular) and the sector hypot
 `(H_WKB)` only at leading order on the positive axis (`WKBLead`), a theorem of classical
 asymptotics in the paper's setting, taken as a hypothesis.
 
-v3: eq:det-zeta0, l. 4835; prop:det-log2, l. 5496; cor:det-golden, l. 5543 -/
+v3: eq:det-zeta0, l. 4994; prop:det-log2, l. 5791; cor:det-golden, l. 5824 -/
 theorem det_log2_golden_of_zeros_lead (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hdom : ∀ s : ℂ, 0 < s.re → s ≠ 5 / 4 → s ∈ C.U) {D : ℂ → ℂ} (hD : Differentiable ℂ D)
@@ -363,7 +365,7 @@ the `−λ_i` and Sibuya's value `D(0) = (1 + ω)·2e^{−iπ/10}`, and assume `
 v3-note: the continuation of `ζ_D` (with `0`, `1` regular) and the sector hypothesis are inputs;
 `(H_WKB)` as in `HypWKB`.
 
-v3: eq:det-zeta0, l. 4835; prop:det-log2, l. 5496; cor:det-golden, l. 5543 -/
+v3: eq:det-zeta0, l. 4994; prop:det-log2, l. 5791; cor:det-golden, l. 5824 -/
 theorem det_log2_golden_of_zeros (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hdom : ∀ s : ℂ, 0 < s.re → s ≠ 5 / 4 → s ∈ C.U) {D : ℂ → ℂ} (hD : Differentiable ℂ D)
@@ -382,7 +384,7 @@ theorem det_log2_golden_of_zeros (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ
 the hypotheses of `det_log2_golden_of_zeros_lead`, `5κ₀ ≡ log 32 + iπ/2 (mod 2πi)`; an instance
 of `WKBLead.assembly_const` (`K3Atoms.HWKBConsequences`) for `DetAsymp.ofWKBLead`.
 
-v3: l. 5587–5589 -/
+v3: l. 5939–5942 -/
 theorem assembly_const_of_zeros_lead (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hdom : ∀ s : ℂ, 0 < s.re → s ≠ 5 / 4 → s ∈ C.U) {D : ℂ → ℂ} (hD : Differentiable ℂ D)
@@ -398,7 +400,7 @@ theorem assembly_const_of_zeros_lead (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ :
 `det_log2_golden_of_zeros`, `5κ₀ ≡ log 32 + iπ/2 (mod 2πi)`; a corollary of
 `assembly_const_of_zeros_lead`.
 
-v3: l. 5587–5589 -/
+v3: l. 5939–5942 -/
 theorem assembly_const_of_zeros (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hdom : ∀ s : ℂ, 0 < s.re → s ≠ 5 / 4 → s ∈ C.U) {D : ℂ → ℂ} (hD : Differentiable ℂ D)

@@ -4,7 +4,7 @@ import Mathlib
 # Orders of the wall splitting (App. `app:eps`)
 
 Supports, in arXiv:2608.12191 (v3), the last part of the wall-splitting paragraph of App.
-`app:eps` (v3: app:eps, l. 6200) (and its summary after Prop. `prop:prod-entry`): the separation
+`app:eps` (v3: app:eps, l. 6640) (and its summary after Prop. `prop:prod-entry`): the separation
 `τ₀(ψ + ε/2) − τ₀(ψ)` of the two double walls is `O(ε)`, and `O(ε²)` at `cos θ = 0`, where
 `τ₀` is stationary because `τ₀(π − ψ) = τ₀(ψ)` (Lemma `lem:gap-monotone`; in Lean
 `GapMonotone.gap_eq_of_reflect`).
@@ -39,7 +39,7 @@ open scoped Real
 
 /-- **The separation is `O(ε)`.**
 
-v3: l. 2102–2103; l. 6255–6256 -/
+v3: l. 2236–2237; l. 6695–6696 -/
 theorem separation_isBigO {τ₀ : ℝ → ℝ} {ψ d : ℝ} (h : HasDerivAt τ₀ d ψ) :
     (fun ε ↦ τ₀ (ψ + ε / 2) - τ₀ ψ) =O[𝓝 0] fun ε ↦ ε := by
   have h1 := h.isBigO_sub
@@ -58,7 +58,7 @@ theorem separation_isBigO {τ₀ : ℝ → ℝ} {ψ d : ℝ} (h : HasDerivAt τ�
 v3-note: `τ₀(π − ψ) = τ₀(ψ)` is assumed for all real `ψ` (harmless: a symmetric extension exists and
 the conclusion is local at `π/2`); smoothness of `τ₀` is an input, as in the paper.
 
-v3: l. 2105–2106; l. 6257–6258 -/
+v3: l. 2239–2240; l. 6697–6698 -/
 theorem deriv_zero_of_symm {τ₀ : ℝ → ℝ} {d : ℝ} (hsym : ∀ ψ, τ₀ (π - ψ) = τ₀ ψ)
     (h : HasDerivAt τ₀ d (π / 2)) : d = 0 := by
   have h1 : HasDerivAt (fun ψ ↦ τ₀ (π - ψ)) (-d) (π / 2) := by
@@ -108,7 +108,7 @@ near `π/2` and `τ₀′` is differentiable at `π/2`, then `τ₀(π/2 + ε/2)
 v3-note: `τ₀(π − ψ) = τ₀(ψ)` is assumed for all real `ψ` (harmless: a symmetric extension exists and
 the conclusion is local at `π/2`); smoothness of `τ₀` is an input, as in the paper.
 
-v3: l. 2105–2106; l. 6255–6258 -/
+v3: l. 2239–2240; l. 6695–6698 -/
 theorem separation_isBigO_sq {τ₀ τ₀' : ℝ → ℝ} {c : ℝ} (hsym : ∀ ψ, τ₀ (π - ψ) = τ₀ ψ)
     (hd : ∀ᶠ ψ in 𝓝 (π / 2), HasDerivAt τ₀ (τ₀' ψ) ψ) (hd' : HasDerivAt τ₀' c (π / 2)) :
     (fun ε ↦ τ₀ (π / 2 + ε / 2) - τ₀ (π / 2)) =O[𝓝 0] fun ε ↦ ε ^ 2 := by

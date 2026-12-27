@@ -6,7 +6,7 @@ import K3Atoms.Mathlib.BetaMellin
 # Lemma `lem:det-strip`: the contour computations
 
 Supports, in arXiv:2608.12191 (v3), the proof of Lemma `lem:det-strip`
-(v3: lem:det-strip, l. 5426): the complex line integrals of `√Q₀`, `Q₀ = x³ + ax` (`b = 0`,
+(v3: lem:det-strip, l. 5717): the complex line integrals of `√Q₀`, `Q₀ = x³ + ax` (`b = 0`,
 `a > 0`), that produce the two expressions whose non-vanishing is `StripLemma.im_period_ne_zero`
 and `StripLemma.strip_im_ne_zero`. Turning points `0`, `±i√a`.
 
@@ -27,7 +27,7 @@ upper half-plane, equal to `i√|Q₀|` on the negative axis (`sqrtQ_of_nonpos`)
 **The constant.** `β = 2∫₀¹ √(t(1 − t²)) dt = B(3/4, 3/2)` (`beta_eq`, `beta_pos`), the period
 constant of `eq:beta-period` and App. `app:det`.
 
-**(i) Relative periods between `0` and `±i√a`** (v3: l. 5444–5448). Along the edge
+**(i) Relative periods between `0` and `±i√a`** (v3: l. 5736–5740). Along the edge
 `[0, ±i√a]`, `A_± = ∫_0^{±i√a} √Q₀ dx = e^{±3iπ/4} β a^{5/4}/2` (`segInt_edge`, `Ap_eq_exp`,
 `Am_eq_exp`); the periods are `Z(γ_±) = 2A_± = e^{±3iπ/4} β a^{5/4}` (`Zp_eq_exp`, `Zm_eq_exp`), the
 integrals over the closed walks round an edge that return on the other sheet (`Zp_eq_walk`).
@@ -40,7 +40,7 @@ surface of `y² = Q₀`. Every walk from `0` to `±i√a` has integral `A_± + m
 in either direction). Between `i√a` and `−i√a` a walk can have a real integral
 (`real_period_p_m`), which is why the proof needs (ii).
 
-**(ii) From `±i√a` to the negative axis** (v3: l. 5451–5456). For `x₀ < 0`, along the path
+**(ii) From `±i√a` to the negative axis** (v3: l. 5743–5748). For `x₀ < 0`, along the path
 `i√a → 0 → x₀` (down the imaginary axis, then along the negative axis) with the branch continued
 through the upper half-plane (`upperPath`) and either sheet `s = ±1`,
 `Im (s ∫_{i√a}^{x₀} √Q₀ dx) = −s (β a^{5/4}/(2√2) + ∫_{x₀}^0 √|Q₀| dx)` (`im_upperPath`), never
@@ -73,7 +73,7 @@ open scoped Real
 
 /-- `β = 2∫₀¹ √(t(1 − t²)) dt`, the period constant `B(3/4, 3/2)` (`beta_eq`).
 
-v3: l. 6294–6297 -/
+v3: l. 6734–6737 -/
 noncomputable def β : ℝ := 2 * ∫ t in (0 : ℝ)..1, √(t * (1 - t ^ 2))
 
 theorem integral_congr_Ioo {f g : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b) (h : EqOn f g (Ioo a b)) :
@@ -85,7 +85,7 @@ theorem integral_congr_Ioo {f g : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b) (h : 
 /-- **`β = B(3/4, 3/2)`**, the constant of `eq:beta-period` (`2∫₀^s √(x(s² − x²)) dx = s^{5/2} β`
 with `x = st`).
 
-v3: eq:beta-period, l. 4171 -/
+v3: eq:beta-period, l. 4305 -/
 theorem beta_eq : (β : ℂ) = betaIntegral (3 / 4) (3 / 2) := by
   have h := (BetaMellin.integral_cpow_mul_one_sub_rpow (p := 2) two_pos
     (a := 3 / 2) (b := 3 / 2) (by norm_num) (by norm_num)).2
@@ -246,14 +246,14 @@ theorem c_eq (a : ℝ) : c a = √2 / 2 * (β * a ^ (5 / 4 : ℝ) / 2) := by
 /-- **The printed form** `A_± = e^{±3iπ/4} β a^{5/4}/2` of the relative period between `0` and
 `±i√a` along the segment.
 
-v3: l. 5444–5446 -/
+v3: l. 5736–5738 -/
 theorem Ap_eq_exp {a : ℝ} (ha : 0 < a) :
     Ap a = exp (((3 * π / 4 : ℝ) : ℂ) * I) * ((β * a ^ (5 / 4 : ℝ) / 2 : ℝ) : ℂ) := by
   rw [Ap_eq ha, exp_three_pi_div_four, c_eq]; push_cast; ring
 
 /-- See `Ap_eq_exp`.
 
-v3: l. 5444–5446 -/
+v3: l. 5736–5738 -/
 theorem Am_eq_exp {a : ℝ} (ha : 0 < a) :
     Am a = exp (((-(3 * π / 4) : ℝ) : ℂ) * I) * ((β * a ^ (5 / 4 : ℝ) / 2 : ℝ) : ℂ) := by
   rw [Am_eq ha, exp_neg_three_pi_div_four, c_eq]; push_cast; ring
@@ -357,14 +357,14 @@ theorem Zm_eq_walk (a : ℝ) :
 
 /-- `Z(γ₊) = e^{3iπ/4} β a^{5/4}`, the continued period of App. `app:det`.
 
-v3: l. 6341–6342 -/
+v3: l. 6782–6783 -/
 theorem Zp_eq_exp {a : ℝ} (ha : 0 < a) :
     Zp a = exp (((3 * π / 4 : ℝ) : ℂ) * I) * ((β * a ^ (5 / 4 : ℝ) : ℝ) : ℂ) := by
   rw [Zp, Ap_eq_exp ha]; push_cast; ring
 
 /-- `Z(γ₋) = e^{−3iπ/4} β a^{5/4}`.
 
-v3: l. 6341–6342 -/
+v3: l. 6782–6783 -/
 theorem Zm_eq_exp {a : ℝ} (ha : 0 < a) :
     Zm a = exp (((-(3 * π / 4) : ℝ) : ℂ) * I) * ((β * a ^ (5 / 4 : ℝ) : ℝ) : ℂ) := by
   rw [Zm, Am_eq_exp ha]; push_cast; ring
@@ -375,7 +375,7 @@ theorem Zm_eq_exp {a : ℝ} (ha : 0 < a) :
 v3-note: "All paths" modelled as edge walks (lifts of paths through the edges `[0, ±i√a]`, either
 sheet); that every path is homotopic to one, and homotopy invariance, stay on paper.
 
-v3: l. 5444–5446 -/
+v3: l. 5736–5738 -/
 theorem walk_o_p (a : ℝ) (W : Walk .o .p) :
     ∃ m n : ℤ, W.integral a = Ap a + m * Zp a + n * Zm a := by
   obtain ⟨P, Q, h, hP, hQ⟩ := W.decomp a
@@ -394,7 +394,7 @@ theorem walk_o_p (a : ℝ) (W : Walk .o .p) :
 v3-note: "All paths" modelled as edge walks (lifts of paths through the edges `[0, ±i√a]`, either
 sheet); that every path is homotopic to one, and homotopy invariance, stay on paper.
 
-v3: l. 5444–5446 -/
+v3: l. 5736–5738 -/
 theorem walk_o_m (a : ℝ) (W : Walk .o .m) :
     ∃ m n : ℤ, W.integral a = Am a + m * Zp a + n * Zm a := by
   obtain ⟨P, Q, h, hP, hQ⟩ := W.decomp a
@@ -417,7 +417,7 @@ theorem two_c (a : ℝ) : 2 * c a = β * a ^ (5 / 4 : ℝ) / √2 := by
 v3-note: "All paths" modelled as edge walks (lifts of paths through the edges `[0, ±i√a]`, either
 sheet); that every path is homotopic to one, and homotopy invariance, stay on paper.
 
-v3: l. 5446–5448 -/
+v3: l. 5738–5740 -/
 theorem im_walk_o_p {a : ℝ} (ha : 0 < a) (W : Walk .o .p) :
     ∃ k : ℤ, (W.integral a).im = β * a ^ ((5 : ℝ) / 4) / √2 * (1 / 2 + k) := by
   obtain ⟨m, n, h⟩ := walk_o_p a W
@@ -432,7 +432,7 @@ theorem im_walk_o_p {a : ℝ} (ha : 0 < a) (W : Walk .o .p) :
 v3-note: "All paths" modelled as edge walks (lifts of paths through the edges `[0, ±i√a]`, either
 sheet); that every path is homotopic to one, and homotopy invariance, stay on paper.
 
-v3: l. 5446–5448 -/
+v3: l. 5738–5740 -/
 theorem im_walk_o_m {a : ℝ} (ha : 0 < a) (W : Walk .o .m) :
     ∃ k : ℤ, (W.integral a).im = β * a ^ ((5 : ℝ) / 4) / √2 * (-1 / 2 + k) := by
   obtain ⟨m, n, h⟩ := walk_o_m a W
@@ -447,7 +447,7 @@ along an edge walk has nonzero imaginary part (`StripLemma.im_period_ne_zero`).
 v3-note: "All paths" modelled as edge walks (lifts of paths through the edges `[0, ±i√a]`, either
 sheet); that every path is homotopic to one, and homotopy invariance, stay on paper.
 
-v3: lem:det-strip, l. 5426; l. 5446–5448 -/
+v3: lem:det-strip, l. 5717; l. 5738–5740 -/
 theorem im_walk_o_p_ne_zero {a : ℝ} (ha : 0 < a) (W : Walk .o .p) : (W.integral a).im ≠ 0 := by
   obtain ⟨k, hk⟩ := im_walk_o_p ha W
   rw [hk]
@@ -458,7 +458,7 @@ theorem im_walk_o_p_ne_zero {a : ℝ} (ha : 0 < a) (W : Walk .o .p) : (W.integra
 v3-note: "All paths" modelled as edge walks (lifts of paths through the edges `[0, ±i√a]`, either
 sheet); that every path is homotopic to one, and homotopy invariance, stay on paper.
 
-v3: lem:det-strip, l. 5426; l. 5446–5448 -/
+v3: lem:det-strip, l. 5717; l. 5738–5740 -/
 theorem im_walk_o_m_ne_zero {a : ℝ} (ha : 0 < a) (W : Walk .o .m) : (W.integral a).im ≠ 0 := by
   obtain ⟨k, hk⟩ := im_walk_o_m ha W
   rw [hk]
@@ -469,7 +469,7 @@ theorem im_walk_o_m_ne_zero {a : ℝ} (ha : 0 < a) (W : Walk .o .m) : (W.integra
 v3-note: "All paths" modelled as edge walks (lifts of paths through the edges `[0, ±i√a]`, either
 sheet); that every path is homotopic to one, and homotopy invariance, stay on paper.
 
-v3: lem:det-strip, l. 5426; l. 5446–5448 -/
+v3: lem:det-strip, l. 5717; l. 5738–5740 -/
 theorem im_walk_ne_zero {a : ℝ} (ha : 0 < a) {u w : V} (W : Walk u w)
     (hend : (u = .o ∧ w ≠ .o) ∨ (u ≠ .o ∧ w = .o)) : (W.integral a).im ≠ 0 := by
   obtain ⟨P, Q, h, hP, hQ⟩ := W.decomp a
@@ -546,7 +546,7 @@ noncomputable def upperPath (a x₀ : ℝ) : ℂ := segInt a (I * √a) 0 + segI
 v3-note: Along the model path `i√a → 0 → x₀` (branch continued through the upper half-plane); that a
 phase-0 trajectory gives the same integral (Cauchy) stays on paper.
 
-v3: l. 5451–5455 -/
+v3: l. 5743–5747 -/
 theorem im_upperPath {a : ℝ} (ha : 0 < a) {x₀ : ℝ} (hx₀ : x₀ < 0) (s : ℝ) :
     ((s : ℂ) * upperPath a x₀).im
       = -s * (β * a ^ ((5 : ℝ) / 4) / (2 * √2) + ∫ x in x₀..0, √|x ^ 3 + a * x|) := by
@@ -560,7 +560,7 @@ theorem im_upperPath {a : ℝ} (ha : 0 < a) {x₀ : ℝ} (hx₀ : x₀ < 0) (s :
 v3-note: Along the model path `i√a → 0 → x₀` (branch continued through the upper half-plane); that a
 phase-0 trajectory gives the same integral (Cauchy) stays on paper.
 
-v3: lem:det-strip, l. 5426; l. 5451–5456 -/
+v3: lem:det-strip, l. 5717; l. 5743–5748 -/
 theorem im_upperPath_ne_zero {a : ℝ} (ha : 0 < a) {x₀ : ℝ} (hx₀ : x₀ < 0) (s : ℝ)
     (hs : s = 1 ∨ s = -1) : ((s : ℂ) * upperPath a x₀).im ≠ 0 := by
   rw [im_upperPath ha hx₀]
@@ -605,7 +605,7 @@ conjugate path.
 v3-note: Along the model path `−i√a → 0 → x₀` (conjugate branch, through the lower half-plane); that
 a phase-0 trajectory gives the same integral (Cauchy) stays on paper.
 
-v3: lem:det-strip, l. 5426; l. 5455–5456 -/
+v3: lem:det-strip, l. 5717; l. 5747–5748 -/
 theorem im_lowerPath_ne_zero {a : ℝ} (ha : 0 < a) {x₀ : ℝ} (hx₀ : x₀ < 0) (s : ℝ)
     (hs : s = 1 ∨ s = -1) : ((s : ℂ) * lowerPath a x₀).im ≠ 0 := by
   have h := im_upperPath_ne_zero ha hx₀ s hs
@@ -634,7 +634,7 @@ theorem edge_value {a : ℝ} (ha : 0 < a) {u : ℂ} (hu : u ^ 2 = -1) {t : ℝ} 
 `g² = Q₀` is `sqrtQ` or `−sqrtQ` there, so its integral along the edge is `± segInt`. This is
 what the sheet labels of `Walk` record.
 
-v3: l. 5444–5446 -/
+v3: l. 5736–5738 -/
 theorem edge_branch {a : ℝ} (ha : 0 < a) {u : ℂ} (hu : u ^ 2 = -1) {g : ℝ → ℂ}
     (hg : ContinuousOn g (Ioo 0 1))
     (hsq : ∀ t ∈ Ioo (0 : ℝ) 1, g t ^ 2 = (t * (u * √a)) ^ 3 + a * (t * (u * √a))) :
@@ -697,7 +697,7 @@ def closedQuadrant (a : ℝ) : Set ℂ := {x | x.re ≤ 0 ∧ 0 ≤ x.im ∧ x.i
 continuous on the closed quadrant below `i√a`, so its values on the imaginary segment and on the
 negative axis are the boundary values of the holomorphic branch in the quadrant.
 
-v3: l. 5451–5452 -/
+v3: l. 5743–5744 -/
 theorem continuousOn_sqrtQ_closedQuadrant {a : ℝ} (ha : 0 < a) :
     ContinuousOn (sqrtQ a) (closedQuadrant a) := by
   intro x hx

@@ -145,7 +145,7 @@ on an open `U` containing `voroStrip`, `0` and `1`, and let
 `∫₀^∞ f(a) a^{−s−1} da = ζc(s) π / (s sin πs)` for real `s > max σ (5/4)`, `s < 2`, where `σ < 2`.
 Then `d = 0`, `ζc 1 = −c₁`, `ζc 0 = cl` and `ζc′(0) = c₀`.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem mellin_dictionary {ζc : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U) (hWU : voroStrip ⊆ U)
     (h0 : (0 : ℂ) ∈ U) (h1 : (1 : ℂ) ∈ U) (hζ : DifferentiableOn ℂ ζc U) {σ : ℝ} (hσ : σ < 2)
     (hmel : ∀ s : ℝ, σ < s → 5 / 4 < s → s < 2 →
@@ -272,7 +272,7 @@ v3-note: the continuation of `ζ_D` to `voroStrip` and its regularity at `0` and
 (`C`, `hW`), and the sector hypothesis on the zeros is added; the paper also derives the
 continuation from the expansion (not formalized).
 
-v3: l. 4830–4838 -/
+v3: l. 4988–4999 -/
 theorem voros_dictionary (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hW : voroStrip ⊆ C.U) {b d c₁ cl c₀ : ℂ}
@@ -295,7 +295,7 @@ coefficient of `log a` is `ζ_D(0)`. No hypothesis on `ζc 0` or on `d` is neede
 v3-note: as for `voros_dictionary`; the constant term is `0` for the pinned branch `voroLog`
 (for another branch of `log Δ_ζ` it is in `2πiℤ`).
 
-v3: l. 5534–5537 -/
+v3: l. 4997–4999 -/
 theorem voros_log_canonical (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ) {ζc : ℂ → ℂ} (C : ZetaContinuation Z ζc)
     (hW : voroStrip ⊆ C.U) {b d c₁ cl c₀ : ℂ}
@@ -384,7 +384,7 @@ zeta function continues to `ℂ` (`ZeroData.continuationOfFintype`), Theorem A a
 expansion of `tendsto_logCanonProd_sub_canonTerms` returns `ζ(0) = #ι`, `ζ(1) = ∑ λ_i⁻¹` and
 `ζ′(0) = −∑ Log λ_i`: the values of `ζ(s) = ∑ λ_i^{−s}` computed directly.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem voros_dictionary_fintype [Fintype ι] (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ}
     (hδ : 0 < δ) (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ) :
     Z.zeta 0 = Fintype.card ι ∧ Z.zeta 1 = ∑ i, (Z.lam i)⁻¹ ∧

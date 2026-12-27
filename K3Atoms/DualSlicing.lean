@@ -4,11 +4,11 @@ import Mathlib
 # The dual stability condition `σ^∨` (Prop. `prop:dual-geometric`)
 
 Supports the first step of the proof of Prop. `prop:dual-geometric` of arXiv:2608.12191
-(v3: l. 3538–3543): for `σ = (Z, 𝒫)` and the derived dual `E^∨ = RHom(E, O)`,
+(v3: l. 3672–3677): for `σ = (Z, 𝒫)` and the derived dual `E^∨ = RHom(E, O)`,
 the pair `σ^∨` with slicing `𝒫^∨(φ) = 𝒫(−φ)^∨` and central charge `Z^∨(E) = conj Z(E^∨)` is a
 stability condition; it is geometric when `σ` is, because `O_x^∨ = O_x[−dim X]`; and the further
-facts the proof uses: `𝒫^∨(−1−ε, −ε] = 𝒫[ε, 1+ε)^∨` (v3: l. 3558–3561) and the gluing condition is
-self-dual (v3: l. 3561–3562).
+facts the proof uses: `𝒫^∨(−1−ε, −ε] = 𝒫[ε, 1+ε)^∨` (v3: l. 3692–3695) and the gluing condition is
+self-dual (v3: l. 3695–3696).
 
 ## Main definitions
 
@@ -64,7 +64,7 @@ universe u
 /-- A slicing with a compatible central charge (a pre-stability condition without the support
 property).
 
-v3: l. 3538–3543 -/
+v3: l. 3672–3677 -/
 structure Slicing where
   /-- The objects of the model. -/
   Obj : Type u
@@ -105,7 +105,7 @@ structure Slicing where
 
 /-- A contravariant involution (the derived dual `E ↦ E^∨`).
 
-v3: l. 3538–3543 -/
+v3: l. 3672–3677 -/
 structure Duality (S : Slicing.{u}) where
   /-- The duality `E ↦ E^∨` on objects. -/
   D : S.Obj → S.Obj
@@ -136,7 +136,7 @@ variable (S : Slicing.{u}) (δ : Duality S)
 
 /-- **The dual slicing `σ^∨`**: `𝒫^∨(φ) = 𝒫(−φ)^∨`, `Z^∨(E) = conj Z(E^∨)`.
 
-v3: l. 3539–3541 -/
+v3: l. 3673–3675 -/
 noncomputable def dual : Slicing.{u} where
   Obj := S.Obj
   zero := S.zero
@@ -191,7 +191,7 @@ variable {S}
 
 /-- `𝒫^∨(φ)` is the image of `𝒫(−φ)` under the dual, as in the paper: `𝒫^∨(φ) = 𝒫(−φ)^∨`.
 
-v3: l. 3539–3540 -/
+v3: l. 3673–3674 -/
 theorem mem_dual_iff (φ : ℝ) (E : S.Obj) :
     (S.dual δ).P φ E ↔ ∃ B, S.P (-φ) B ∧ E = δ.D B := by
   constructor
@@ -202,13 +202,13 @@ theorem mem_dual_iff (φ : ℝ) (E : S.Obj) :
 
 /-- The dual of the dual has the original slices.
 
-v3: beyond (cf. l. 3539–3541) -/
+v3: beyond (cf. l. 3673–3675) -/
 theorem dual_dual_P (φ : ℝ) (E : S.Obj) : S.P (-(-φ)) (δ.D (δ.D E)) ↔ S.P φ E := by
   rw [neg_neg, δ.D_D]
 
 /-- The dual of the dual has the original central charge.
 
-v3: beyond (cf. l. 3539–3541) -/
+v3: beyond (cf. l. 3673–3675) -/
 theorem dual_dual_Z (E : S.Obj) : conj (conj (S.Z (δ.D (δ.D E)))) = S.Z E := by
   rw [Complex.conj_conj, δ.D_D]
 
@@ -217,7 +217,7 @@ def PI (S : Slicing.{u}) (I : Set ℝ) (E : S.Obj) : Prop := ∀ x ∈ S.hn E, x
 
 /-- **`𝒫^∨(I) = 𝒫(−I)^∨`**.
 
-v3: beyond (cf. l. 3558–3559) -/
+v3: beyond (cf. l. 3692–3693) -/
 theorem dual_PI (I : Set ℝ) (E : S.Obj) : (S.dual δ).PI I E ↔ S.PI (-I) (δ.D E) := by
   change (∀ x ∈ ((S.hn (δ.D E)).map fun x ↦ (-x.1, δ.D x.2)).reverse, x.1 ∈ I) ↔ _
   simp only [List.mem_reverse, List.mem_map, forall_exists_index, and_imp]
@@ -230,7 +230,7 @@ theorem dual_PI (I : Set ℝ) (E : S.Obj) : (S.dual δ).PI I E ↔ S.PI (-I) (δ
 
 /-- **`𝒫^∨(−1−ε, −ε] = 𝒫[ε, 1+ε)^∨`**.
 
-v3: l. 3558–3561 -/
+v3: l. 3692–3695 -/
 theorem dual_heart (ε : ℝ) (E : S.Obj) :
     (S.dual δ).PI (Set.Ioc (-1 - ε) (-ε)) E ↔ S.PI (Set.Ico ε (1 + ε)) (δ.D E) := by
   rw [dual_PI, Set.neg_Ioc, neg_neg, neg_sub, sub_neg_eq_add, add_comm ε 1]
@@ -240,7 +240,7 @@ def HomLeZero (S : Slicing.{u}) (A B : S.Obj) : Prop := ∀ k : ℤ, k ≤ 0 →
 
 /-- **The gluing condition is self-dual**: `Hom^{≤0}(A, B) = 0 ↔ Hom^{≤0}(B^∨, A^∨) = 0`.
 
-v3: l. 3561–3562 -/
+v3: l. 3695–3696 -/
 theorem homLeZero_dual (A B : S.Obj) : S.HomLeZero A B ↔ S.HomLeZero (δ.D B) (δ.D A) := by
   have key : ∀ k : ℤ, S.HomZero (δ.D B) (S.shift k (δ.D A)) ↔ S.HomZero A (S.shift k B) := by
     intro k
@@ -256,7 +256,7 @@ def Stable (S : Slicing.{u}) (φ : ℝ) (E : S.Obj) : Prop :=
 /-- **`σ^∨`-stability is `σ`-stability of the dual**: `E` is `σ^∨`-stable of phase `φ` iff `E^∨`
 is `σ`-stable of phase `−φ`.
 
-v3: l. 3541–3543 -/
+v3: l. 3675–3677 -/
 theorem dual_stable_iff (φ : ℝ) (E : S.Obj) :
     (S.dual δ).Stable φ E ↔ S.Stable (-φ) (δ.D E) := by
   constructor
@@ -303,7 +303,7 @@ theorem stable_shift {φ : ℝ} {E : S.Obj} (h : S.Stable φ E) (k : ℤ) :
 `O_x^∨ = O_x[−d]` and is `σ`-stable of phase `φ₀`, then every `O_x` is `σ^∨`-stable of the common
 phase `d − φ₀`.
 
-v3: l. 3541–3543 -/
+v3: l. 3675–3677 -/
 theorem dual_geometric {X : Type*} (pt : X → S.Obj) (d : ℤ) (φ₀ : ℝ)
     (hD : ∀ x, δ.D (pt x) = S.shift (-d) (pt x)) (hst : ∀ x, S.Stable φ₀ (pt x)) (x : X) :
     (S.dual δ).Stable (d - φ₀) (pt x) := by
@@ -329,7 +329,7 @@ theorem toyZ_sum : ∀ L : List (Option ℤ),
 /-- `D^b(pt)` on its indecomposable objects: `none` is `0`, `some k` is `ℂ[k]`, of phase `k`; a
 filtration of `E` has exactly one nonzero cone, `E` itself.
 
-v3: beyond (cf. prop:dual-geometric, l. 3517) -/
+v3: beyond (cf. prop:dual-geometric, l. 3651) -/
 noncomputable abbrev toySlicing : Slicing.{0} where
   Obj := Option ℤ
   zero := none
@@ -386,7 +386,7 @@ noncomputable abbrev toySlicing : Slicing.{0} where
 
 /-- The duality `D = RHom(−, ℂ)` of `D^b(pt)`: `ℂ[k] ↦ ℂ[−k]`.
 
-v3: beyond (cf. prop:dual-geometric, l. 3517) -/
+v3: beyond (cf. prop:dual-geometric, l. 3651) -/
 def toyDuality : Duality toySlicing where
   D := Option.map Neg.neg
   D_D E := by cases E <;> simp
@@ -405,7 +405,7 @@ def toyDuality : Duality toySlicing where
 
 /-- `ℂ = ℂ[0]` is the point object: `ℂ^∨ = ℂ[−0]`. It is stable of phase `0`.
 
-v3: beyond (cf. prop:dual-geometric, l. 3517) -/
+v3: beyond (cf. prop:dual-geometric, l. 3651) -/
 theorem toy_pt_stable : toySlicing.Stable 0 (some 0) := by
   refine ⟨Or.inr ⟨0, rfl, by simp⟩, by simp [toySlicing], fun A B _ _ ht ↦ ?_⟩
   change [A, B].filterMap id = [0] at ht
@@ -413,7 +413,7 @@ theorem toy_pt_stable : toySlicing.Stable 0 (some 0) := by
 
 /-- **`σ^∨` geometric** in the toy model: the point object is `σ^∨`-stable of phase `0 − 0`.
 
-v3: beyond (cf. prop:dual-geometric, l. 3517) -/
+v3: beyond (cf. prop:dual-geometric, l. 3651) -/
 theorem toy_dual_geometric :
     (toySlicing.dual toyDuality).Stable ((0 : ℤ) - 0) (some 0) :=
   Slicing.dual_geometric toyDuality (fun _ : Unit ↦ some 0) 0 0 (fun _ ↦ rfl)

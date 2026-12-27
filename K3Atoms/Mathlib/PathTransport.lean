@@ -27,7 +27,7 @@ structure on `G` and no topology on it are needed. The proof uses
 `exists_monotone_Icc_subset_open_cover_unitInterval` and glues one piece at a time, correcting the
 next local section by the action at the junction.
 
-Used in arXiv:2608.12191 (v3), App. `app:det` (v3: beyond (cf. eq:app-symp, l. 6407)), through
+Used in arXiv:2608.12191 (v3), App. `app:det` (v3: beyond (cf. eq:app-symp, l. 6849)), through
 `K3Atoms.LegendreMonodromy` (transport of a basis of periods along a path of roots, the action
 being that of `SL₂(ℤ)`).
 
@@ -42,7 +42,7 @@ namespace K3Atoms.PathTransport
 
 /-- **Global continuous section from local ones**, under a transitive action by continuous maps.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem exists_continuous_section {V G ι : Type*} [TopologicalSpace V] (P : I → V → Prop)
     (act : G → V → V) (hact : ∀ g, Continuous (act g))
     (htrans : ∀ t x y, P t x → P t y → ∃ g, x = act g y)
@@ -102,7 +102,7 @@ theorem exists_continuous_section {V G ι : Type*} [TopologicalSpace V] (P : I �
 has a continuous `n`-th root (`n ≠ 0`), by path lifting for the covering `z ↦ zⁿ` of `ℂ*`
 (`isCoveringMap_npow`, `IsCoveringMap.exists_path_lifts`).
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem exists_continuous_pow_eq (d : C(I, ℂ)) (hd : ∀ t, d t ≠ 0) {n : ℕ} (hn : n ≠ 0) :
     ∃ s : I → ℂ, Continuous s ∧ ∀ t, s t ^ n = d t := by
   obtain ⟨e₀, he₀⟩ := IsAlgClosed.exists_pow_nat_eq (d 0) (Nat.pos_of_ne_zero hn)

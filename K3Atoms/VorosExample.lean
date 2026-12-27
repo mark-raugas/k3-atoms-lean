@@ -341,7 +341,7 @@ theorem hasSum_exMu_cpow_neg {s : ℂ} (hs : 5 / 4 < s.re) :
 /-- **The zeta function of the example in closed form**: for `Re s > 5/4`,
 `ζ_D(s) = ∑ λ^{−s} = (1 + ω^s)(2^{4s/5} − 1) ζ(4s/5)`.
 
-v3: beyond (cf. eq:det-zeta-refl, l. 5408) -/
+v3: beyond (cf. eq:det-zeta-refl, l. 5687) -/
 theorem exZero_zeta {s : ℂ} (hs : 5 / 4 < s.re) : exZero.zeta s = exZeta s := by
   have hsum : Summable fun i ↦ exZero.lam i ^ (-s) :=
     (exZero.summable_norm_cpow (by rw [exZero_σ₀]; exact hs)).of_norm
@@ -363,7 +363,7 @@ theorem differentiableAt_exZeta {s : ℂ} (hs : s ≠ 5 / 4) : DifferentiableAt 
 
 /-- **`ζ_D(0) = 0`** for the example: the factor `2^{4s/5} − 1` vanishes at `0`.
 
-v3: beyond (cf. eq:det-zeta0, l. 4835) -/
+v3: beyond (cf. eq:det-zeta0, l. 4994) -/
 theorem exZeta_zero : exZeta 0 = 0 := by simp [exZeta]
 
 /-- **`ζ_D′(0) = −(4/5) log 2`** for the example (`= 2 · (4/5) log 2 · ζ(0)`, `ζ(0) = −1/2`). -/
@@ -388,7 +388,7 @@ theorem hasDerivAt_exZeta_zero : HasDerivAt exZeta (-(4 / 5 * Real.log 2 : ℂ))
 /-- **The continuation of the example**: `exZeta` on `ℂ \ {5/4}`, an open connected,
 conjugation-stable set containing `0`, `1` and `Re s > 5/4`.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 noncomputable def exContinuation : ZetaContinuation exZero exZeta where
   U := {(5 / 4 : ℂ)}ᶜ
   isOpen := isOpen_compl_singleton

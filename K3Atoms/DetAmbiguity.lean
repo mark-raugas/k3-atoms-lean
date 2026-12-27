@@ -4,7 +4,7 @@ import TauCeti.Analysis.Complex.Hadamard.FiniteOrder
 /-!
 # The ambiguity of the determinant: `F / G = exp (c₀ + c₁ a)`
 
-Formalizes Lemma `lem:det-ambiguity` (v3: lem:det-ambiguity, l. 4791) of arXiv:2608.12191: entire
+Formalizes Lemma `lem:det-ambiguity` (v3: lem:det-ambiguity, l. 4949) of arXiv:2608.12191: entire
 `F`, `G` on `ℂ²_{(a,b)}` with the same zero divisor, of order at most `5/4` in `a` at fixed `b`
 and at most `5/6` in `b` at fixed `a`, satisfy `F / G = exp (c₀ + c₁ a)`.
 
@@ -16,9 +16,9 @@ theory and its order predicate `TauCeti.OrderLE` (`f = O(exp ‖s‖ ^ A')` for 
 * `exists_hadamard`: Hadamard factorization at a prescribed genus `p > ρ - 1`, from Tau Ceti's
   `Differentiable.exists_eq_pow_mul_exp_mul_tprod_nonzero_weierstrassFactor_div_pow` and
   Hadamard's degree bound `TauCeti.OrderLE.exists_eq_polynomial_eval_of_eq_pow_mul_exp_mul_tprod`.
-* `eq_exp_polynomial_of_mul`: the one-variable step (v3: l. 4803–4806). If `f = h g` with `h`
+* `eq_exp_polynomial_of_mul`: the one-variable step (v3: l. 4840–4843). If `f = h g` with `h`
   zero-free and `f`, `g ≢ 0` of order `ρ < p + 1`, then `h = exp ∘ P` with `deg P ≤ p`.
-* `det_ambiguity_quotient`: `H (a, b) = exp (c₀ + c₁ a)` when `G ≢ 0` (v3: l. 4802–4812).
+* `det_ambiguity_quotient`: `H (a, b) = exp (c₀ + c₁ a)` when `G ≢ 0` (v3: l. 4839–4849).
 * `det_ambiguity_of_lt`, `det_ambiguity`: `F = exp (c₀ + c₁ a) * G`.
 
 ## Implementation notes
@@ -36,7 +36,7 @@ theory and its order predicate `TauCeti.OrderLE` (`f = O(exp ‖s‖ ^ A')` for 
 
 ### Route and strengthening
 
-The printed proof (v3: l. 4802–4812) takes the same route, with no global logarithm: on a
+The printed proof (v3: l. 4839–4849) takes the same route, with no global logarithm: on a
 slice where `G ≢ 0`, `F` and `G` have the same zeros with multiplicity, so their genus-`p`
 Hadamard factorizations share the canonical product and `H = exp (P − Q)` on that slice. The
 slices `b = b₀` (degree `≤ 1`, as `5/4 < 2`) and `a ∈ U`, `U = {a | G (a, b₀) ≠ 0}` open
@@ -60,7 +60,7 @@ open Complex Filter Topology TauCeti
 /-- Hadamard factorization at a prescribed genus `p > ρ - 1`: an entire `f ≢ 0` of order at most
 `ρ < p + 1` is `z ^ m₀ * exp (P z) * ∏' α, E_p(z / α) ^ m_α` with `deg P ≤ p`.
 
-v3: beyond (cf. l. 4803–4806) -/
+v3: beyond (cf. l. 4840–4843) -/
 theorem exists_hadamard {f : ℂ → ℂ} {ρ : ℝ} (hf : Differentiable ℂ f) (hne : ∃ z, f z ≠ 0)
     (h : OrderLE f ρ) {p : ℕ} (hρp : ρ < p + 1) :
     ∃ P : Polynomial ℂ, P.natDegree ≤ p ∧ ∀ z, f z = z ^ analyticOrderNatAt f 0 *
@@ -80,7 +80,7 @@ theorem exists_hadamard {f : ℂ → ℂ} {ρ : ℝ} (hf : Differentiable ℂ f)
 /-- Equal analytic orders: if `f = h * g` with `h` analytic and zero-free, `f` and `g` have the
 same analytic order at every point.
 
-v3: beyond (cf. l. 4802–4804) -/
+v3: beyond (cf. l. 4839–4841) -/
 theorem analyticOrderNatAt_eq {f g h : ℂ → ℂ} (hh : Differentiable ℂ h) (hh0 : ∀ z, h z ≠ 0)
     (hg : Differentiable ℂ g) (hfg : ∀ z, f z = h z * g z) (z : ℂ) :
     analyticOrderNatAt f z = analyticOrderNatAt g z := by
@@ -89,13 +89,13 @@ theorem analyticOrderNatAt_eq {f g h : ℂ → ℂ} (hh : Differentiable ℂ h) 
   rw [hf, analyticOrderNatAt, analyticOrderAt_mul hha (hg.analyticAt z),
     hha.analyticOrderAt_eq_zero.mpr (hh0 z), zero_add, analyticOrderNatAt]
 
-/-- **One-variable step** (v3: l. 4803–4806). Let `f = h * g` with `f`, `g` entire of order at
+/-- **One-variable step** (v3: l. 4840–4843). Let `f = h * g` with `f`, `g` entire of order at
 most `ρ < p + 1`, `g ≢ 0`, and `h` entire and zero-free. Then `h = exp ∘ P` for a polynomial `P`
 of degree at most `p`. Both `f` and `g` have Hadamard factorizations of genus `p` with the same
 canonical product (their zeros agree with multiplicity), so `f = exp (P - Q) * g`, and
 `h = exp (P - Q)` by the identity theorem on the open set `g ≠ 0`.
 
-v3: l. 4803–4806 -/
+v3: l. 4840–4843 -/
 theorem eq_exp_polynomial_of_mul {f g h : ℂ → ℂ} {ρ : ℝ} {p : ℕ} (hρp : ρ < p + 1)
     (hh : Differentiable ℂ h) (hh0 : ∀ z, h z ≠ 0) (hg : Differentiable ℂ g)
     (hfg : ∀ z, f z = h z * g z) (hg0 : ∃ z, g z ≠ 0) (hfo : OrderLE f ρ) (hgo : OrderLE g ρ) :
@@ -130,7 +130,7 @@ theorem eq_exp_polynomial_of_mul {f g h : ℂ → ℂ} {ρ : ℝ} {p : ℕ} (hρ
 if `F = H * G` with `H` holomorphic and zero-free on `ℂ²` and `G ≢ 0`, then
 `H (a, b) = exp (c₀ + c₁ a)`.
 
-v3: l. 4802–4812 -/
+v3: l. 4839–4849 -/
 theorem det_ambiguity_quotient {F G H : ℂ × ℂ → ℂ} {ρ₁ ρ₂ : ℝ} (hρ₁ : ρ₁ < 2) (hρ₂ : ρ₂ < 1)
     (hH : Differentiable ℂ H) (hH0 : ∀ x, H x ≠ 0) (hG : Differentiable ℂ G)
     (hFG : ∀ x, F x = H x * G x) (hG0 : ∃ x, G x ≠ 0)
@@ -142,14 +142,14 @@ theorem det_ambiguity_quotient {F G H : ℂ × ℂ → ℂ} {ρ₁ ρ₂ : ℝ} 
   have hGa' (b : ℂ) : Differentiable ℂ fun a ↦ G (a, b) := by fun_prop
   have hHb (a : ℂ) : Differentiable ℂ fun b ↦ H (a, b) := by fun_prop
   have hGb' (a : ℂ) : Differentiable ℂ fun b ↦ G (a, b) := by fun_prop
-  -- The slice `b = b₀` (v3: l. 4803–4806): `H (·, b₀) = exp (c₀ + c₁ a)`.
+  -- The slice `b = b₀` (v3: l. 4840–4843): `H (·, b₀) = exp (c₀ + c₁ a)`.
   obtain ⟨P, hP, hPH⟩ := eq_exp_polynomial_of_mul (p := 1) (by push_cast; linarith) (hHa b₀)
     (fun a ↦ hH0 _) (hGa' b₀) (fun a ↦ hFG _) ⟨a₀, hx⟩ (hFa b₀) (hGa b₀)
   refine ⟨P.coeff 0, P.coeff 1, fun a b ↦ ?_⟩
   have hPa (a : ℂ) : H (a, b₀) = cexp (P.coeff 0 + P.coeff 1 * a) := by
     rw [hPH a, Polynomial.eq_X_add_C_of_natDegree_le_one hP]
     simp [add_comm]
-  -- The slices `a ∈ U` (v3: l. 4807–4811): order `ρ₂ < 1` makes `H (a, ·)` constant.
+  -- The slices `a ∈ U` (v3: l. 4844–4848): order `ρ₂ < 1` makes `H (a, ·)` constant.
   set U : Set ℂ := {a | G (a, b₀) ≠ 0}
   have hU : IsOpen U := isOpen_ne_fun (hGa' b₀).continuous continuous_const
   have hconst : ∀ a ∈ U, ∀ b, H (a, b) = H (a, b₀) := by
@@ -171,7 +171,7 @@ theorem det_ambiguity_quotient {F G H : ℂ × ℂ → ℂ} {ρ₁ ρ₂ : ℝ} 
 `F = exp (c₀ + c₁ a) * G`.
 No hypothesis `G ≢ 0` is needed in this form (if `G ≡ 0` then `F ≡ 0`).
 
-v3: beyond (cf. lem:det-ambiguity, l. 4791) -/
+v3: beyond (cf. lem:det-ambiguity, l. 4949) -/
 theorem det_ambiguity_of_lt {F G H : ℂ × ℂ → ℂ} {ρ₁ ρ₂ : ℝ} (hρ₁ : ρ₁ < 2) (hρ₂ : ρ₂ < 1)
     (hH : Differentiable ℂ H) (hH0 : ∀ x, H x ≠ 0) (hG : Differentiable ℂ G)
     (hFG : ∀ x, F x = H x * G x)
@@ -195,7 +195,7 @@ v3-note: Same zero divisor is modelled as `F = H * G` with `H` holomorphic and z
 uniformly in the other variable" is not used, and any orders `< 2` in `a`, `< 1` in `b` suffice
 (`det_ambiguity_of_lt`).
 
-v3: lem:det-ambiguity, l. 4791 -/
+v3: lem:det-ambiguity, l. 4949 -/
 theorem det_ambiguity {F G H : ℂ × ℂ → ℂ}
     (hH : Differentiable ℂ H) (hH0 : ∀ x, H x ≠ 0) (hG : Differentiable ℂ G)
     (hFG : ∀ x, F x = H x * G x)

@@ -60,14 +60,14 @@ variable {ι : Type*}
 for real `a`. On `[0, ∞)`, for a zero family in a closed sector, it is the logarithm of
 `∏_ρ (1 + a/λ_ρ) e^{−a/λ_ρ}` that is continuous and vanishes at `0` (`exp_logCanonProd`).
 
-v3: beyond (cf. eq:det-zetanorm, l. 4850) -/
+v3: beyond (cf. eq:det-zetanorm, l. 5022) -/
 noncomputable def logCanonProd (lam : ι → ℂ) (a : ℝ) : ℂ :=
   ∑' i, voroKernel (a / lam i)
 
 /-- **The pinned logarithm of `Δ_ζ`**: `voroLog λ ζ'₀ ζ₁ a = −ζ'₀ + a ζ₁ + logCanonProd λ a`, the
 branch of `log Δ_ζ` on `[0, ∞)` with value `−ζ'₀ = −ζ_D′(0)` at `a = 0` (`exp_voroLog`).
 
-v3: beyond (cf. eq:det-zetanorm, l. 4850) -/
+v3: beyond (cf. eq:det-zetanorm, l. 5022) -/
 noncomputable def voroLog (lam : ι → ℂ) (ζ'₀ ζ₁ : ℂ) (a : ℝ) : ℂ :=
   -ζ'₀ + a * ζ₁ + logCanonProd lam a
 
@@ -108,7 +108,7 @@ theorem summable_voroKernel (hσ : Z.σ₀ < 2) (hδ : 0 < δ) (hsec : ∀ i, |a
 /-- **`logCanonProd` is a logarithm of the canonical product**: for `a ≥ 0`,
 `exp (logCanonProd λ a) = ∏_ρ (1 + a/λ_ρ) e^{−a/λ_ρ}`.
 
-v3: beyond (cf. eq:det-zetanorm, l. 4850) -/
+v3: beyond (cf. eq:det-zetanorm, l. 5022) -/
 theorem exp_logCanonProd (hσ : Z.σ₀ < 2) (hδ : 0 < δ) (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ)
     {a : ℝ} (ha : 0 ≤ a) : exp (logCanonProd Z.lam a) = DetHadamard.canonProd Z.lam a := by
   have h := (summable_voroKernel Z hσ hδ hsec ha).hasSum.cexp
@@ -122,7 +122,7 @@ theorem exp_logCanonProd (hσ : Z.σ₀ < 2) (hδ : 0 < δ) (hsec : ∀ i, |arg 
 /-- **`voroLog` is a logarithm of `Δ_ζ`**: for `a ≥ 0`,
 `exp (voroLog λ ζ'₀ ζ₁ a) = e^{−ζ'₀ + a ζ₁} ∏_ρ (1 + a/λ_ρ) e^{−a/λ_ρ} = Δ_ζ(a)`.
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 theorem exp_voroLog (hσ : Z.σ₀ < 2) (hδ : 0 < δ) (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ)
     (ζ'₀ ζ₁ : ℂ) {a : ℝ} (ha : 0 ≤ a) :
     exp (voroLog Z.lam ζ'₀ ζ₁ a) = DetHadamard.zetaDet Z.lam ζ'₀ ζ₁ a := by
@@ -176,7 +176,7 @@ The integral and the sum are exchanged by `MeasureTheory.integral_tsum`: the `L�
 terms are at most `C(δ, s) ‖λ_i‖^{−s}`, summable for `s > σ₀`. This is the identity, on the
 real segment `(max σ₀ 1, 2)`, behind the Mellin dictionary of the paper.
 
-v3: beyond (cf. l. 4829–4835; eq:det-zetanorm, l. 4850) -/
+v3: beyond (cf. l. 4988–4994; eq:det-zetanorm, l. 5022) -/
 theorem integral_logCanonProd_mul_cpow (hδ : 0 < δ) (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ)
     {s : ℝ} (hsσ : Z.σ₀ < s) (hs1 : 1 < s) (hs2 : s < 2) :
     ∫ a in Ioi (0 : ℝ), logCanonProd Z.lam a * (a : ℂ) ^ (-(s : ℂ) - 1) =

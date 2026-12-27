@@ -88,7 +88,7 @@ theorem re_pos_of_norm_lt_one {v : ℂ} (hv : ‖v‖ < 1) : 0 < (1 - v).re := b
 
 /-- A cycle around two real roots of `Q`: see the module docstring.
 
-v3: l. 4596–4602 -/
+v3: l. 4740–4746 -/
 structure CycleData (Q : ℂ[X]) where
   /-- The centre of the disc enclosing the two roots. -/
   c : ℝ
@@ -171,7 +171,7 @@ theorem yfun_ne_zero {z : ℂ} (hz : z ∈ D.annulus) : D.yfun z ≠ 0 := by
 
 /-- The branch of `√Q` on the annulus.
 
-v3: l. 4596–4602 -/
+v3: l. 4740–4746 -/
 noncomputable def branch : Branch Q D.annulus where
   y := D.yfun
   y' := deriv D.yfun
@@ -199,7 +199,7 @@ theorem circleMap_mem (t : ℝ) : circleMap D.c D.R t ∈ D.annulus := by
 
 /-- The circle `|z − c| = R`, once around, as a closed path in the annulus.
 
-v3: l. 4596–4602 -/
+v3: l. 4740–4746 -/
 noncomputable def circle : ClosedPath D.annulus where
   γ := circleMap D.c D.R
   γ' t := circleMap 0 D.R t * I
@@ -240,7 +240,7 @@ theorem integrand_re_pos (t : ℝ) :
 
 /-- **The period of `dz/y` over the circle is nonzero:** `Re ((κ/i) ∮ dz/y) > 0`.
 
-v3: beyond (cf. l. 4596–4602) -/
+v3: beyond (cf. l. 4740–4746) -/
 theorem re_period_pos : 0 < (D.κ / I * pathIntegral D.circle (fun z ↦ 1 / D.branch.y z)).re := by
   let f : ℝ → ℂ := fun t ↦
     D.κ / I * (1 / D.yfun (circleMap D.c D.R t) * (circleMap 0 D.R t * I))
@@ -270,7 +270,7 @@ theorem re_period_pos : 0 < (D.κ / I * pathIntegral D.circle (fun z ↦ 1 / D.b
 
 /-- **`∮ dz/y ≠ 0`** over the circle.
 
-v3: beyond (cf. l. 4596–4602) -/
+v3: beyond (cf. l. 4740–4746) -/
 theorem period_ne_zero : pathIntegral D.circle (fun z ↦ 1 / D.branch.y z) ≠ 0 := by
   intro h
   have := D.re_period_pos
@@ -279,7 +279,7 @@ theorem period_ne_zero : pathIntegral D.circle (fun z ↦ 1 / D.branch.y z) ≠ 
 
 /-- eq. `eq:det-Z2red` over the explicit cycle.
 
-v3: eq:det-Z2red, l. 4584 -/
+v3: eq:det-Z2red, l. 4728 -/
 theorem Z2red (a b : ℂ) (hQ : Q = cubic a b) :
     disc a b * pathIntegral D.circle (fun z ↦ (N2 a b).eval z / D.branch.y z ^ 5)
       = alpha2 a b * pathIntegral D.circle (fun z ↦ 1 / D.branch.y z)
@@ -288,7 +288,7 @@ theorem Z2red (a b : ℂ) (hQ : Q = cubic a b) :
 
 /-- The `Z₄` reduction over the explicit cycle (coefficient `2457`).
 
-v3: l. 4591–4594 -/
+v3: l. 4735–4738 -/
 theorem Z4red (a b : ℂ) (hQ : Q = cubic a b) :
     disc a b ^ 3 * pathIntegral D.circle (fun z ↦ (N4 a b).eval z / D.branch.y z ^ 11)
       = alpha4 a b * pathIntegral D.circle (fun z ↦ 1 / D.branch.y z)
@@ -305,7 +305,7 @@ variable {Q : ℂ[X]} {e₁ e₂ e₃ : ℝ}
 
 /-- The cycle around `[e₁, e₂]`: `κ = i`, `ℓ(z) = e₃ − z`.
 
-v3: l. 4596–4602 -/
+v3: l. 4740–4746 -/
 noncomputable def cycleA (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) : CycleData Q where
   c := (e₁ + e₂) / 2
@@ -328,7 +328,7 @@ noncomputable def cycleA (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
 
 /-- The cycle around `[e₂, e₃]`: `κ = 1`, `ℓ(z) = z − e₁`.
 
-v3: l. 4596–4602 -/
+v3: l. 4740–4746 -/
 noncomputable def cycleB (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) : CycleData Q where
   c := (e₂ + e₃) / 2
@@ -351,7 +351,7 @@ noncomputable def cycleB (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
 
 /-- `Re ∮_A dz/y > 0`.
 
-v3: beyond (cf. l. 4596–4602) -/
+v3: beyond (cf. l. 4740–4746) -/
 theorem periodA_re_pos (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     0 < (pathIntegral (cycleA h₁₂ h₂₃ hQ).circle
@@ -361,7 +361,7 @@ theorem periodA_re_pos (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
 
 /-- `Im ∮_B dz/y > 0`.
 
-v3: beyond (cf. l. 4596–4602) -/
+v3: beyond (cf. l. 4740–4746) -/
 theorem periodB_im_pos (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     0 < (pathIntegral (cycleB h₁₂ h₂₃ hQ).circle
@@ -372,7 +372,7 @@ theorem periodB_im_pos (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
 /-- **eq. `eq:det-Z2red` on the real locus, cycle `A`** (around `[e₁, e₂]`), with
 `∮_A dz/y ≠ 0`.
 
-v3: eq:det-Z2red, l. 4584; l. 4596–4602 -/
+v3: eq:det-Z2red, l. 4728; l. 4740–4746 -/
 theorem Z2red_A (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) (a b : ℂ) (hc : Q = cubic a b)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     let D := cycleA h₁₂ h₂₃ hQ
@@ -385,7 +385,7 @@ theorem Z2red_A (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) (a b : ℂ) (hc 
 /-- **eq. `eq:det-Z2red` on the real locus, cycle `B`** (around `[e₂, e₃]`), with
 `∮_B dz/y ≠ 0`.
 
-v3: eq:det-Z2red, l. 4584; l. 4596–4602 -/
+v3: eq:det-Z2red, l. 4728; l. 4740–4746 -/
 theorem Z2red_B (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) (a b : ℂ) (hc : Q = cubic a b)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     let D := cycleB h₁₂ h₂₃ hQ
@@ -397,7 +397,7 @@ theorem Z2red_B (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) (a b : ℂ) (hc 
 
 /-- The `Z₄` reduction on the real locus, cycles `A` and `B`.
 
-v3: l. 4591–4594 -/
+v3: l. 4735–4738 -/
 theorem Z4red_AB (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) (a b : ℂ) (hc : Q = cubic a b)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     (let D := cycleA h₁₂ h₂₃ hQ

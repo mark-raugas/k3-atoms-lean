@@ -6,7 +6,7 @@ import K3Atoms.NaturalSOD
 
 `NaturalSOD.natural_sod_two` is proved from two hypothesis structures, `FourfoldData` and
 `SectorData D θ`. This file shows that they are jointly satisfiable, by an honest numerical model,
-so the theorem is not vacuous (v3: beyond (cf. prop:natural-sod, l. 2490)).
+so the theorem is not vacuous (v3: beyond (cf. prop:natural-sod, l. 2624)).
 
 ## Main definitions
 
@@ -59,7 +59,7 @@ open Module Complex Finset K3Atoms.CubicKTheory KrzSelection
 
 /-- `chi4` in coordinates (any `a, b : ℕ → ℚ`; only the coefficients of `1, …, h⁴` enter).
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 theorem chi4_expand (a b : ℕ → ℚ) :
     chi4 a b = a 0 * (b 0 + 9 * b 1 / 4 + 15 * b 2 / 4 + 9 * b 3 / 2 + 3 * b 4)
         + a 1 * (-9 * b 0 / 4 - 15 * b 1 / 4 - 9 * b 2 / 2 - 3 * b 3)
@@ -91,7 +91,7 @@ namespace Model
 
 /-- Generators: `Sum.inl k` is `O(k)`, `Sum.inr k` is `O_L(k)`.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 abbrev Gen : Type := ℤ ⊕ ℤ
 
 /-- Objects of the model: formal `ℤ`-combinations of the generators (classes in `K₀(X)`). -/
@@ -104,7 +104,7 @@ def chG : Gen → ℕ → ℚ
 
 /-- The ambient Chern character of an object.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 noncomputable def ch : KObj →ₗ[ℤ] (ℕ → ℚ) := Finsupp.linearCombination ℤ chG
 
 theorem ch_single (g : Gen) (a : ℤ) : ch (Finsupp.single g a) = a • chG g := by
@@ -127,7 +127,7 @@ theorem pO_symm (n : ℤ) : pO (-3 - n) = pO n := by
 
 /-- The Euler pairing on generators.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 def chiGen : Gen → Gen → ℤ
   | .inl j, .inl k => pO (k - j)
   | .inl j, .inr k => k - j + 1
@@ -136,14 +136,14 @@ def chiGen : Gen → Gen → ℤ
 
 /-- **The generator values are the HRR integrals.**
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 theorem chiGen_cast (g g' : Gen) : (chiGen g g' : ℚ) = chi4 (chG g) (chG g') := by
   rcases g with j | j <;> rcases g' with k | k <;>
     simp only [chiGen, chG, chO4, chOL, chi4_cls, pO_cast] <;> push_cast <;> ring
 
 /-- The Euler pairing `χ(E, F)` of the model, the bilinear extension of `chiGen`.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 noncomputable def chiB : KObj →ₗ[ℤ] KObj →ₗ[ℤ] ℤ :=
   Finsupp.linearCombination ℤ fun g ↦ Finsupp.linearCombination ℤ (chiGen g)
 
@@ -153,7 +153,7 @@ theorem chiB_single (g g' : Gen) (a b : ℤ) :
 
 /-- **`χ` is Hirzebruch–Riemann–Roch:** `χ(E, F) = ∫_X ch(E)^∨ ch(F) td_X` for all objects.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 theorem chi_cast (E F : KObj) : (chiB E F : ℚ) = chi4 (ch E) (ch F) := by
   induction E using Finsupp.induction_linear with
   | zero => simp [chi4_zero_left]
@@ -222,7 +222,7 @@ noncomputable def ambC (a b : Fin 5 → ℂ) : ℂ :=
 /-- The pairing of the model: `ambC` on ambient classes, the dot product on primitive classes,
 ambient ⟂ primitive.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 noncomputable def pairC : Coh →ₗ[ℂ] Coh →ₗ[ℂ] ℂ :=
   LinearMap.mk₂ ℂ (fun v w ↦ ambC v.1 w.1 + v.2 ⬝ᵥ w.2)
     (by intros; simp only [ambC, Prod.fst_add, Prod.snd_add, Pi.add_apply, add_dotProduct]; ring)
@@ -248,7 +248,7 @@ open Model in
 pairing (HRR with `todd4`), the numerical Kuznetsov lattice, `gch = ch` and the HRR form as
 `pair` (see the module docstring).
 
-v3: beyond (cf. prop:natural-sod, l. 2490)
+v3: beyond (cf. prop:natural-sod, l. 2624)
 v3-note: `gch` is `ch` without the Gamma class, and `Ku` is the numerical lattice
 `⟨O, O(1), O(2)⟩^⊥`; objects are classes, not complexes. -/
 noncomputable def FourfoldData.model : FourfoldData where
@@ -289,14 +289,14 @@ noncomputable def lam2Obj : KObj :=
 
 /-- `ch λ₁` is `CubicKTheory.lam1`.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 theorem ch_lam1 : ch lam1Obj = lam1 := by
   funext m
   simp [lam1Obj, ch_single, chG, lam1]
 
 /-- `ch λ₂` is `CubicKTheory.lam2`.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 theorem ch_lam2 : ch lam2Obj = lam2 := by
   funext m
   simp [lam2Obj, ch_single, chG, lam2]
@@ -312,7 +312,7 @@ theorem cast_mem_012 {k : ℤ} (hk : k ∈ ({0, 1, 2} : Finset ℤ)) :
 
 /-- **`λ₁ ∈ Ku(X)` in the model.**
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 theorem ku_lam1 : FourfoldData.model.Ku lam1Obj := by
   intro k hk
   have h := chi_O_eq k lam1Obj
@@ -321,7 +321,7 @@ theorem ku_lam1 : FourfoldData.model.Ku lam1Obj := by
 
 /-- **`λ₂ ∈ Ku(X)` in the model.**
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 theorem ku_lam2 : FourfoldData.model.Ku lam2Obj := by
   intro k hk
   have h := chi_O_eq k lam2Obj
@@ -343,7 +343,7 @@ open Classical in
 /-- The sectors `𝒜₀ = ker L`, `𝒜₉ = ℂ Γ̂ChO`, `𝒜_{9ζ₃²} = ℂ Γ̂ChO(1)`, `𝒜_{9ζ₃} = ℂ Γ̂ChO(−1)`,
 `𝒜_u = 0` otherwise.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 noncomputable def secA (D : FourfoldData) (u : ℂ) : Submodule ℂ Coh :=
   if u = 0 then LinearMap.ker D.L
   else if u = 9 then Submodule.span ℂ {D.gch (D.O 0)}
@@ -379,7 +379,7 @@ theorem FourfoldData.mem_ker_L {D : FourfoldData} {v : Coh} :
 /-- **The canonical sectors satisfy `SectorData`** for every `D : FourfoldData` and
 `0 < θ < π/6`: `𝒜₀ = ker L`, the three lines spanned by `Γ̂ChO`, `Γ̂ChO(1)`, `Γ̂ChO(−1)`.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 noncomputable def canonicalSectors (D : FourfoldData) {θ : ℝ} (h0 : 0 < θ)
     (h1 : θ < Real.pi / 6) : SectorData D θ where
   A := secA D
@@ -437,7 +437,7 @@ noncomputable def canonicalSectors (D : FourfoldData) {θ : ℝ} (h0 : 0 < θ)
 `D : FourfoldData` (the model) and `S : SectorData D θ` (the canonical sectors), and `𝒜₀(θ)`
 contains the nonzero class `Γ̂Ch λ₁`, `λ₁ ∈ Ku(X)`.
 
-v3: beyond (cf. prop:natural-sod, l. 2490) -/
+v3: beyond (cf. prop:natural-sod, l. 2624) -/
 theorem natural_sod_two_consistent {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 6) :
     ∃ (D : FourfoldData) (S : SectorData D θ) (E : D.Obj),
       D.Ku E ∧ D.gch E ≠ 0 ∧ D.gch E ∈ S.A 0 :=

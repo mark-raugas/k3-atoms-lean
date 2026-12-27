@@ -35,7 +35,7 @@ namespace K3Atoms.PainleveLaurent
 
 /-- The Laurent ansatz `q(τ) = τ^{−2} + c₀ + c₁τ + c₂τ² + c₃τ³ + hτ⁴`.
 
-v3: l. 5597–5601 -/
+v3: l. 5950–5954 -/
 noncomputable def q (c₀ c₁ c₂ c₃ h : ℂ) (τ : ℂ) : ℂ :=
   τ ^ (-2 : ℤ) + c₀ + c₁ * τ + c₂ * τ ^ 2 + c₃ * τ ^ 3 + h * τ ^ 4
 
@@ -89,7 +89,7 @@ theorem residual_eq (t c₀ c₁ c₂ c₃ h : ℂ) {τ : ℂ} (hτ : τ ≠ 0) 
 /-- **The Laurent coefficients are forced, `h` is free.** The coefficients of `τ², …, τ⁶` in
 `residual_eq` vanish iff `c₀ = c₁ = 0`, `c₂ = −t*/10` and `c₃ = −1/6`.
 
-v3: l. 5597–5601 -/
+v3: l. 5950–5954 -/
 theorem laurent_coeffs_iff (t c₀ c₁ c₂ c₃ : ℂ) :
     (-12 * c₀ = 0 ∧ -12 * c₁ = 0 ∧ -6 * c₀ ^ 2 - 10 * c₂ - t = 0 ∧
         -12 * c₀ * c₁ - 6 * c₃ - 1 = 0 ∧ -6 * (2 * c₀ * c₂ + c₁ ^ 2) = 0) ↔
@@ -107,7 +107,7 @@ theorem laurent_coeffs_iff (t c₀ c₁ c₂ c₃ : ℂ) :
 
 /-- **The paper's expansion solves `q″ = 6q² + t* + τ` to `O(τ⁴)`, for every `h`.**
 
-v3: l. 5597–5601 -/
+v3: l. 5950–5954 -/
 theorem laurent_residual (t h : ℂ) {τ : ℂ} (hτ : τ ≠ 0) :
     d2q (-t / 10) (-1 / 6) h τ - 6 * q 0 0 (-t / 10) (-1 / 6) h τ ^ 2 - t - τ
       = τ ^ 4 * (-3 * t ^ 2 / 50 - t / 5 * τ + (6 * t * h / 5 - 1 / 6) * τ ^ 2

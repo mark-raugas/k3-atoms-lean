@@ -5,7 +5,7 @@ import K3Atoms.LevinAbel
 # Levin's single-ray theorem off the zero ray
 
 Layer L4 of the Levin growth theory (the single-ray theorem), for the input of Lemma
-`lem:det-tworay` (v3: lem:det-tworay, l. 5203; l. 5226–5232). For `1 < ρ < 2` and zeros
+`lem:det-tworay` (v3: lem:det-tworay, l. 5470; l. 5493–5499). For `1 < ρ < 2` and zeros
 `t_k e^{iψ}` of regular density, `n(r) = c r^ρ (1 + o(1))`, the genus-one product
 `P = rayProduct t ψ` satisfies, off the zero ray,
 
@@ -319,7 +319,7 @@ and zeros `t_k e^{iψ}` of regular density `c r^ρ`,
 `log |P(r e^{iθ})| / r^ρ → h_ψ(θ)` as `r → ∞`, uniformly on `{θ | |sin ((θ − ψ)/2)| ≥ δ}` for
 every `δ > 0` (locally uniformly off the zero ray).
 
-v3: beyond (cf. lem:det-tworay, l. 5203; l. 5226–5232) -/
+v3: beyond (cf. lem:det-tworay, l. 5470; l. 5493–5499) -/
 theorem tendstoUniformlyOn_log_norm_rayProduct {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ c t)
     (hρ1 : 1 < ρ) (hρ2 : ρ < 2) (ψ : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     TendstoUniformlyOn (fun r θ : ℝ ↦ Real.log ‖rayProduct t ψ (r * exp (θ * I))‖ / r ^ ρ)
@@ -341,7 +341,7 @@ theorem tendstoUniformlyOn_log_norm_rayProduct {ρ c : ℝ} {t : ℕ → ℝ} (h
 
 /-- Pointwise form: off the zero ray, `log |P(r e^{iθ})| / r^ρ → h_ψ(θ)`.
 
-v3: beyond (cf. lem:det-tworay, l. 5203; l. 5226–5232) -/
+v3: beyond (cf. lem:det-tworay, l. 5470; l. 5493–5499) -/
 theorem tendsto_log_norm_rayProduct {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ c t)
     (hρ1 : 1 < ρ) (hρ2 : ρ < 2) {ψ θ : ℝ} (hθ : Real.sin ((θ - ψ) / 2) ≠ 0) :
     Tendsto (fun r : ℝ ↦ Real.log ‖rayProduct t ψ (r * exp (θ * I))‖ / r ^ ρ) atTop
@@ -371,7 +371,7 @@ theorem indicator_eq_of_tendsto {f : ℂ → ℂ} {ρ θ L : ℝ}
 /-- **The indicator of the single-ray product off the zero ray** is Levin's `h_ψ`
 (unconditional).
 
-v3: beyond (cf. lem:det-tworay, l. 5203; l. 5226–5232) -/
+v3: beyond (cf. lem:det-tworay, l. 5470; l. 5493–5499) -/
 theorem indicator_rayProduct {ρ c : ℝ} {t : ℕ → ℝ} (h : RegularDensity ρ c t) (hρ1 : 1 < ρ)
     (hρ2 : ρ < 2) {ψ θ : ℝ} (hθ : Real.sin ((θ - ψ) / 2) ≠ 0) :
     DetTwoRay.indicator (rayProduct t ψ) ρ θ = rayIndicator ρ c ψ θ :=

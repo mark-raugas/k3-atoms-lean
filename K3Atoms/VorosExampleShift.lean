@@ -622,7 +622,7 @@ inversion on `Re z = −3/2` (`logCanonProd_exZero_eq_mellinInv`) and the shift 
 `TauCeti.isLittleO_add_sum_residue_of_eventuallyEq_mellinInv`); no `a log a` and no `log a`
 term, since all three poles are simple (`ζ_D(0) = 0` cancels the double zero of `z sin πz`).
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem isLittleO_logCanonProd_exZero :
     (fun a : ℝ ↦ logCanonProd exZero.lam a -
       canonTerms exB 0 (-exZeta 1) 0 (-(4 / 5 * Real.log 2 : ℂ)) a) =o[atTop]
@@ -665,7 +665,7 @@ theorem tendsto_logCanonProd_exZero :
 `VorosContinuation.exists_zetaContinuation_of_logCanonProd` applies (`η = 1/2`): its hypotheses
 hold for an infinite family.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem exists_zetaContinuation_exZero :
     ∃ (ζc : ℂ → ℂ) (C : ZetaContinuation exZero ζc),
       ∀ s : ℂ, -(1 / 2 : ℝ) < s.re → s ≠ 5 / 4 → s ∈ C.U :=
@@ -685,7 +685,7 @@ theorem voroStrip_subset_exContinuation : VorosMellin.voroStrip ⊆ exContinuati
 `ζ_D′(0) = −(4/5) log 2`, in agreement with the residues and the closed form (`exZeta_zero`,
 `hasDerivAt_exZeta_zero`): the hypotheses of Theorem A hold for an infinite family.
 
-v3: beyond (cf. l. 4830–4838) -/
+v3: beyond (cf. l. 4988–4999) -/
 theorem voros_dictionary_exZero :
     exZeta 1 = -(-exZeta 1) ∧ exZeta 0 = 0 ∧ deriv exZeta 0 = -(4 / 5 * Real.log 2 : ℂ) :=
   (VorosDictionary.voros_dictionary exZero exZero_σ₀_lt_two three_pi_div_five_pos

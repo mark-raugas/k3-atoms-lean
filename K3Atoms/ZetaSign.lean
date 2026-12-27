@@ -4,14 +4,14 @@ import Mathlib
 # The sign in the zeta-normalised determinant (finite model)
 
 Supports, in arXiv:2608.12191 (v3), the sign in eq. `eq:det-zetanorm`
-(v3: eq:det-zetanorm, l. 4850):
+(v3: eq:det-zetanorm, l. 5022):
 ```
   Δ_ζ(a) = e^{−ζ_D'(0) + a ζ_D(1)} ∏_ρ (1 + a/λ_ρ) e^{−a/λ_ρ}
 ```
 
 The genus-one canonical product has logarithmic
 derivative `0` at `a = 0`, so `Δ_ζ'(0)/Δ_ζ(0) = +ζ_D(1)`; κ₁ = D'(0)/D(0) − ζ_D(1)
-(v3: l. 4869–4870) uses the same sign.
+(v3: l. 5041–5042) uses the same sign.
 
 ## Main definitions
 
@@ -53,7 +53,7 @@ variable {ι : Type*} (S : Finset ι) (lam : ι → ℂ)
 
 /-- The genus-one (Weierstrass) canonical product `∏ (1 + a/λ_i) e^{−a/λ_i}`.
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 noncomputable def canonProd (a : ℂ) : ℂ := ∏ i ∈ S, (1 + a / lam i) * exp (-(a / lam i))
 
 /-- Finite zeta function `ζ(s) = ∑ λ_i^{−s}` (principal branch). -/
@@ -61,7 +61,7 @@ noncomputable def zetaF (s : ℂ) : ℂ := ∑ i ∈ S, lam i ^ (-s)
 
 /-- Finite zeta-regularised determinant `Δ_ζ(a) = exp(−∂_s|_{s=0} ∑ (λ_i + a)^{−s})`.
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 noncomputable def detZeta (a : ℂ) : ℂ :=
   exp (-deriv (fun s : ℂ ↦ ∑ i ∈ S, (lam i + a) ^ (-s)) (0 : ℂ))
 
@@ -91,7 +91,7 @@ theorem hasDerivAt_canonProd : HasDerivAt (fun a ↦ canonProd S lam a) 0 0 := b
 
 /-- The logarithmic derivative of the canonical product at `a = 0` is `0`.
 
-v3: l. 4857–4859 -/
+v3: l. 5029–5031 -/
 theorem logDeriv_canonProd_zero : logDeriv (canonProd S lam) 0 = 0 := by
   rw [logDeriv_apply, show canonProd S lam = fun a ↦ canonProd S lam a from rfl,
     hasDerivAt_canonProd.deriv, zero_div]
@@ -126,7 +126,7 @@ theorem prod_eq_exp_mul_canonProd (a : ℂ) :
 /-- The zeta-normalised form, exact for every `a`:
 `∏ (λ_i + a) = e^{−ζ'(0) + a ζ(1)} ∏ (1 + a/λ_i) e^{−a/λ_i}` (sign `+ a ζ(1)`).
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 theorem prod_eq_zetanorm (hlam : ∀ i ∈ S, lam i ≠ 0) (a : ℂ) :
     ∏ i ∈ S, (lam i + a)
       = exp (-deriv (zetaF S lam) 0 + a * zetaF S lam 1) * canonProd S lam a := by
@@ -139,7 +139,7 @@ theorem prod_eq_zetanorm (hlam : ∀ i ∈ S, lam i ≠ 0) (a : ℂ) :
 /-- `∂_s|_{s=0} ∑ (λ_i + a)^{−s} = −∑ log(λ_i + a)`, hence `Δ_ζ(a) = ∏ (λ_i + a)` when no
 `λ_i + a` vanishes.
 
-v3: eq:det-zetanorm, l. 4850 -/
+v3: eq:det-zetanorm, l. 5022 -/
 theorem detZeta_eq_prod (a : ℂ) (ha : ∀ i ∈ S, lam i + a ≠ 0) :
     detZeta S lam a = ∏ i ∈ S, (lam i + a) := by
   have h := hasDerivAt_zetaF (S := S) (lam := fun i ↦ lam i + a) ha 0
@@ -151,7 +151,7 @@ theorem detZeta_eq_prod (a : ℂ) (ha : ∀ i ∈ S, lam i + a ≠ 0) :
 /-- **eq. `eq:det-zetanorm`, finite model.**
 `Δ_ζ(a) = e^{−ζ'(0) + a ζ(1)} ∏ (1 + a/λ_i) e^{−a/λ_i}`.
 
-v3: eq:det-zetanorm, l. 4850; l. 4857–4860 -/
+v3: eq:det-zetanorm, l. 5022; l. 5029–5032 -/
 theorem detZeta_eq (hlam : ∀ i ∈ S, lam i ≠ 0) (a : ℂ) (ha : ∀ i ∈ S, lam i + a ≠ 0) :
     detZeta S lam a
       = exp (-deriv (zetaF S lam) 0 + a * zetaF S lam 1) * canonProd S lam a := by
@@ -159,7 +159,7 @@ theorem detZeta_eq (hlam : ∀ i ∈ S, lam i ≠ 0) (a : ℂ) (ha : ∀ i ∈ S
 
 /-- `Δ_ζ'(0)/Δ_ζ(0) = +ζ(1)`, computed from the zeta-normalised form.
 
-v3: l. 4857–4859 -/
+v3: l. 5029–5031 -/
 theorem logDeriv_zetanorm_zero :
     logDeriv (fun a ↦ exp (-deriv (zetaF S lam) 0 + a * zetaF S lam 1) * canonProd S lam a) 0
       = zetaF S lam 1 := by
@@ -176,7 +176,7 @@ theorem logDeriv_zetanorm_zero :
 /-- With the opposite sign the identity would force `ζ(1) = 0`: if
 `∏ (λ_i + a) = e^{−ζ'(0) − a ζ(1)} ∏ (1 + a/λ_i) e^{−a/λ_i}` for all `a`, then `ζ(1) = 0`.
 
-v3: beyond (cf. eq:det-zetanorm, l. 4850) -/
+v3: beyond (cf. eq:det-zetanorm, l. 5022) -/
 theorem wrong_sign_forces_zeta_one_zero (hlam : ∀ i ∈ S, lam i ≠ 0)
     (h : ∀ a, ∏ i ∈ S, (lam i + a)
       = exp (-deriv (zetaF S lam) 0 - a * zetaF S lam 1) * canonProd S lam a) :

@@ -6,9 +6,9 @@ import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Action
 /-!
 # Serre rotation and the fourfold and threefold reductions, on Tau Ceti
 
-Formalizes, in arXiv:2608.12191 (v3), Lemma `lem:serre-rotation` (v3: lem:serre-rotation, l. 3488)
-and Corollaries `cor:threefold-reduction` (v3: cor:threefold-reduction, l. 3576) and
-`cor:fourfold-reduction` (v3: cor:fourfold-reduction, l. 3605) in a model built on Tau Ceti's
+Formalizes, in arXiv:2608.12191 (v3), Lemma `lem:serre-rotation` (v3: lem:serre-rotation, l. 3622)
+and Corollaries `cor:threefold-reduction` (v3: cor:threefold-reduction, l. 3710) and
+`cor:fourfold-reduction` (v3: cor:fourfold-reduction, l. 3739) in a model built on Tau Ceti's
 Bridgeland stability library (`TauCeti.Slicing`, `TauCeti.StabilityCondition`, the `ℂ`-action
 `l +ᵥ σ`, interval subcategories `s.interval I`).
 
@@ -118,7 +118,7 @@ def HomLeZero (X Y : C) : Prop := ∀ k : ℤ, k ≤ 0 → HomZero X Y k
 category `P(φ)`, i.e. every distinguished triangle `A → X → B → A[1]` with `A, B ∈ P(φ)` has
 `A = 0` or `B = 0`.
 
-v3: beyond (cf. lem:serre-rotation, l. 3488) -/
+v3: beyond (cf. lem:serre-rotation, l. 3622) -/
 def IsStable (s : Slicing C) (φ : ℝ) (X : C) : Prop :=
   s.P φ X ∧ ¬ IsZero X ∧ ∀ T ∈ distTriang C, Nonempty (T.obj₂ ≅ X) → s.P φ T.obj₁ →
     s.P φ T.obj₃ → IsZero T.obj₁ ∨ IsZero T.obj₃
@@ -152,7 +152,7 @@ end IsStable
 /-- **Shift invariance of stability**: `X[n]` is stable of phase `φ + n` iff `X` is stable of
 phase `φ`.
 
-v3: beyond (cf. cor:fourfold-reduction, l. 3605) -/
+v3: beyond (cf. cor:fourfold-reduction, l. 3739) -/
 theorem isStable_shift_iff {s : Slicing C} {φ : ℝ} {X : C} (n : ℤ) :
     IsStable s (φ + n) (X⟦n⟧) ↔ IsStable s φ X := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.shift n⟩
@@ -163,7 +163,7 @@ theorem isStable_shift_iff {s : Slicing C} {φ : ℝ} {X : C} (n : ℤ) :
 
 /-- Moving the phases of the slicing by `c` moves the phases of stable objects by `−c`.
 
-v3: beyond (cf. lem:serre-rotation, l. 3488) -/
+v3: beyond (cf. lem:serre-rotation, l. 3622) -/
 theorem isStable_slicing_shift_iff {s : Slicing C} {φ : ℝ} {X : C} (c : ℝ) :
     IsStable (s.shift c) φ X ↔ IsStable s (φ + c) X := by
   simp only [IsStable, Slicing.shift_def]
@@ -171,7 +171,7 @@ theorem isStable_slicing_shift_iff {s : Slicing C} {φ : ℝ} {X : C} (c : ℝ) 
 /-- **Geometric slicings**: the objects `pt x` (the skyscraper sheaves) are all stable of one
 phase.
 
-v3: beyond (cf. cor:fourfold-reduction, l. 3605) -/
+v3: beyond (cf. cor:fourfold-reduction, l. 3739) -/
 def Geometric {Pt : Type*} (pt : Pt → C) (s : Slicing C) : Prop :=
   ∃ φ, ∀ x, IsStable s φ (pt x)
 
@@ -208,7 +208,7 @@ theorem restricts_shift_iff {s : Slicing C} {𝒜 : ObjectProperty C} (c : ℝ) 
 slicing restricts to every factor, and (G2) the gluing condition
 `Hom^{≤0}(P(a, a + 1] ∩ 𝒜ᵢ, P(a, a + 1] ∩ 𝒜ⱼ) = 0` holds for `i < j`.
 
-v3: lem:serre-rotation, l. 3488; l. 3500–3511 -/
+v3: lem:serre-rotation, l. 3622; l. 3634–3645 -/
 def GluedAt {n : ℕ} (𝒜 : Fin n → ObjectProperty C) (s : Slicing C) (a : ℝ) : Prop :=
   (∀ i, Restricts s (𝒜 i)) ∧
   ∀ i j, i < j → ∀ X Y, 𝒜 i X → s.interval (Ioc a (a + 1)) X → 𝒜 j Y →
@@ -227,7 +227,7 @@ theorem gluedAt_shift_iff {n : ℕ} (𝒜 : Fin n → ObjectProperty C) (s : Sli
 
 /-- A **coarsening** `ℬ` of `𝒜`: a monotone surjection `b` of the index sets with `𝒜ᵢ ⊆ ℬ_{b i}`.
 
-v3: cor:fourfold-reduction, l. 3605 -/
+v3: cor:fourfold-reduction, l. 3739 -/
 def Coarsening {n m : ℕ} (𝒜 : Fin n → ObjectProperty C) (ℬ : Fin m → ObjectProperty C) : Prop :=
   ∃ b : Fin n → Fin m, Monotone b ∧ Function.Surjective b ∧ ∀ i, 𝒜 i ≤ ℬ (b i)
 
@@ -241,7 +241,7 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C
 
 /-- **`σ` lies in the glued region of `𝒜`**: its heart `P(0, 1]` is glued from `𝒜`.
 
-v3: lem:serre-rotation, l. 3488 -/
+v3: lem:serre-rotation, l. 3622 -/
 def Glued {n : ℕ} (𝒜 : Fin n → ObjectProperty C) (σ : StabilityCondition v) : Prop :=
   GluedAt 𝒜 σ.slicing 0
 
@@ -249,7 +249,7 @@ def Glued {n : ℕ} (𝒜 : Fin n → ObjectProperty C) (σ : StabilityCondition
 `φ ↦ P(φ + r)`) lies in the glued region of `𝒜` iff the heart `P(r, r + 1]` of `σ` is glued
 from `𝒜`.
 
-v3: lem:serre-rotation, l. 3488 -/
+v3: lem:serre-rotation, l. 3622 -/
 theorem glued_vadd_iff {n : ℕ} (𝒜 : Fin n → ObjectProperty C) (σ : StabilityCondition v) (r : ℝ) :
     Glued 𝒜 ((r : ℂ) +ᵥ σ) ↔ GluedAt 𝒜 σ.slicing r := by
   rw [Glued, StabilityCondition.slicing_vadd, gluedAt_shift_iff, Complex.ofReal_re, zero_add]
@@ -265,7 +265,7 @@ remark after the theorem), shows that a stability condition glued from `𝒜` is
 coarsening `ℬ`. (HLJR Thm 3.6 is the n-term version with the stronger `Hom^{≤ 1}` hypothesis; it
 is not what is used here.)
 
-v3: cor:fourfold-reduction, l. 3605; l. 3616–3623 -/
+v3: cor:fourfold-reduction, l. 3739; l. 3750–3757 -/
 structure CPCoarsening {n m : ℕ} (v : TriangulatedK0.{w} C →+ Λ) (𝒜 : Fin n → ObjectProperty C)
     (ℬ : Fin m → ObjectProperty C) : Prop where
   coarsening : Coarsening 𝒜 ℬ
@@ -275,7 +275,7 @@ structure CPCoarsening {n m : ℕ} (v : TriangulatedK0.{w} C →+ Λ) (𝒜 : Fi
 glued from it and `S = S(E)` `σ`-stable of phase `ψ`. `Mono X Y` is "`X ↪ Y` in the abelian
 category `P(ψ)`"; the slab is `P(ψ − 1, ψ]`.
 
-v3: lem:serre-rotation, l. 3488; l. 3500–3511 -/
+v3: lem:serre-rotation, l. 3622; l. 3634–3645 -/
 structure SerreRotationData (σ : StabilityCondition v) (𝒞 : ObjectProperty C) (S : C) (ψ : ℝ) where
   /-- The factor `⟨S(E)⟩`. -/
   gen : ObjectProperty C
@@ -303,7 +303,7 @@ variable {σ : StabilityCondition v} {𝒞 : ObjectProperty C} {S : C} {ψ : ℝ
 
 /-- `Hom(P(ψ), P(ψ − 1, ψ][k]) = 0` for `k < 0`, from Tau Ceti's slicing.
 
-v3: lem:serre-rotation, l. 3488; l. 3505–3506 -/
+v3: lem:serre-rotation, l. 3622; l. 3639–3640 -/
 theorem hom_neg (hS : σ.slicing.P ψ S) {F : C} (hF : σ.slicing.interval (Ioc (ψ - 1) ψ) F)
     (k : ℤ) (hk : k < 0) : HomZero S F k := by
   intro f
@@ -329,7 +329,7 @@ theorem not_mem (D : SerreRotationData σ 𝒞 S ψ) (hS : ¬ IsZero S) : ¬ �
 
 /-- The order-theoretic inputs of `K3Atoms.Gluing.SerreRotation`, on Tau Ceti's slicing.
 
-v3: lem:serre-rotation, l. 3488; l. 3500–3511 -/
+v3: lem:serre-rotation, l. 3622; l. 3634–3645 -/
 def toSerreRotation (D : SerreRotationData σ 𝒞 S ψ) (hS : IsStable σ.slicing ψ S) :
     K3Atoms.Gluing.SerreRotation where
   Obj := C
@@ -349,7 +349,7 @@ def toSerreRotation (D : SerreRotationData σ 𝒞 S ψ) (hS : IsStable σ.slici
 
 /-- **The gluing condition for `⟨S(E), 𝒞⟩`**: `Hom^{≤0}(S(E), P(ψ − 1, ψ] ∩ 𝒞) = 0`.
 
-v3: lem:serre-rotation, l. 3488; l. 3505–3511 -/
+v3: lem:serre-rotation, l. 3622; l. 3639–3645 -/
 theorem gluing_condition (D : SerreRotationData σ 𝒞 S ψ) (hS : IsStable σ.slicing ψ S) {F : C}
     (hF : σ.slicing.interval (Ioc (ψ - 1) ψ) F) (hC : 𝒞 F) : HomLeZero S F :=
   (D.toSerreRotation hS).gluing_condition hF hC
@@ -364,7 +364,7 @@ v3-note: Model on Tau Ceti stability conditions; "glued" is the Collins–Polish
 (G1)–(G2) (`GluedAt`); the inputs named in the printed proof, and the facts about `⟨S(E)⟩` that
 make it a factor of a glued heart, are the fields of `SerreRotationData`.
 
-v3: lem:serre-rotation, l. 3488 -/
+v3: lem:serre-rotation, l. 3622 -/
 theorem serre_rotation {σ : StabilityCondition v} {𝒞 ℰ : ObjectProperty C} {S : C} {ψ : ℝ}
     (D : SerreRotationData σ 𝒞 S ψ) (hglued : Glued ![𝒞, ℰ] σ) (hS : IsStable σ.slicing ψ S) :
     Glued ![D.gen, 𝒞] (((ψ - 1 : ℝ) : ℂ) +ᵥ σ) := by
@@ -388,7 +388,7 @@ v3-note: Model on Tau Ceti stability conditions (see `serre_rotation`); [CP, Thm
 functor value and the inputs of Lemma `lem:serre-rotation` are hypotheses. The rotation is
 `ψ − 1 = φ + 3`, `φ` the phase of `𝒪(−1)`.
 
-v3: cor:fourfold-reduction, l. 3605 -/
+v3: cor:fourfold-reduction, l. 3739 -/
 theorem fourfold_reduction {Pt : Type*} (pt : Pt → C) (σ : StabilityCondition v)
     (AX O₀ O₁ O₂ Om₁ 𝒞 : ObjectProperty C) (Em₁ S : C) (φ : ℝ)
     (hgeom : Geometric pt σ.slicing) (hglued : Glued ![AX, O₀, O₁, O₂] σ)
@@ -423,7 +423,7 @@ autoequivalences): it commutes with the `ℂ`-action, preserves geometricity (it
 skyscrapers up to isomorphism) and carries the glued region of `𝒜` to that of `𝒜 ⊗ 𝒪(2)`
 (`twObj`, monotone).
 
-v3: cor:threefold-reduction, l. 3576; l. 3595–3597 -/
+v3: cor:threefold-reduction, l. 3710; l. 3729–3731 -/
 structure Twist {Pt : Type*} (pt : Pt → C) (v : TriangulatedK0.{w} C →+ Λ) where
   /-- The twist `σ ↦ σ ⊗ 𝒪(2)` on stability conditions. -/
   tw : StabilityCondition v → StabilityCondition v
@@ -445,7 +445,7 @@ v3-note: Model on Tau Ceti stability conditions (see `serre_rotation`); [CP, Thm
 `S(𝒪(1)) ≅ 𝒪(−1)[3]`, the inputs of Lemma `lem:serre-rotation` and the twist (`Twist`) are
 hypotheses. The rotation is `ψ − 1 = φ + 2`.
 
-v3: cor:threefold-reduction, l. 3576 -/
+v3: cor:threefold-reduction, l. 3710 -/
 theorem threefold_reduction {Pt : Type*} (pt : Pt → C) (σ : StabilityCondition v)
     (Ku O₀ O₁ Om₁ 𝒞 : ObjectProperty C) (Em₁ S : C) (φ : ℝ)
     (hgeom : Geometric pt σ.slicing) (hglued : Glued ![Ku, O₀, O₁] σ)

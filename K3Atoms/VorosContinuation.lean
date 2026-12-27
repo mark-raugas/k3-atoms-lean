@@ -315,7 +315,7 @@ zeta function of the zero family `Z` and `σ₀ < 2`. Then `voroZeta Z f b c₁ 
 `Re s > σ₀`, `F̃(s) · s sin(πs)/π` elsewhere) is a continuation of `ζ` with domain
 `contDomain σ₀ η ⊇ {Re s > −η} \ {5/4}`; in particular it is regular at `0` and `1`.
 
-v3: beyond (cf. l. 4830–4835) -/
+v3: beyond (cf. l. 4988–4994) -/
 noncomputable def zetaContinuationOfExpansion (hσ : Z.σ₀ < 2)
     (hf : CanonExpansion f b 0 c₁ cl c₀) {η : ℝ} (hη : 0 < η)
     (hr : (fun a ↦ f a - canonTerms b 0 c₁ cl c₀ a) =O[atTop] fun a : ℝ ↦ a ^ (-η))
@@ -402,7 +402,7 @@ with `Re s > −η` is `5/4`.
 v3-note: only the expansion to first order (a power remainder) is used, so only the first pole
 `5/4` of the paper's `5/4 − 5k/2` is reached; the sector hypothesis on the zeros is added.
 
-v3: l. 4830–4835 -/
+v3: l. 4988–4994 -/
 noncomputable def zetaContinuationOfLogCanonProd (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ}
     (hδ : 0 < δ) (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ) {b c₁ cl c₀ : ℂ} {η : ℝ} (hη : 0 < η)
     (hr : (fun a ↦ logCanonProd Z.lam a - canonTerms b 0 c₁ cl c₀ a) =O[atTop]
@@ -419,7 +419,7 @@ is a continuation `C` of `ζ` whose domain contains `{Re s > −η} \ {5/4}`.
 v3-note: only the first pole `5/4` is reached (first-order expansion); the sector hypothesis on
 the zeros is added.
 
-v3: l. 4830–4835 -/
+v3: l. 4988–4994 -/
 theorem exists_zetaContinuation_of_logCanonProd (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ}
     (hδ : 0 < δ) (hsec : ∀ i, |arg (Z.lam i)| ≤ π - δ) {b c₁ cl c₀ : ℂ} {η : ℝ} (hη : 0 < η)
     (hr : (fun a ↦ logCanonProd Z.lam a - canonTerms b 0 c₁ cl c₀ a) =O[atTop]

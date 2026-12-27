@@ -7,7 +7,7 @@ import QTVendor.KnotResurgence.Stokes
 # Conjecture `conj:jumps`: the nonperturbative jumps of the determinant line (a statement)
 
 Supports, in arXiv:2608.12191 (v3): Conjecture `conj:jumps` (Outlook)
-(v3: conj:jumps, l. 5869), with eq. `eq:jump`, eq. `eq:pentagon` (§`subsec:wkb`, §`subsec:BM`), the
+(v3: conj:jumps, l. 6302), with eq. `eq:jump`, eq. `eq:pentagon` (§`subsec:wkb`, §`subsec:BM`), the
 all-orders determinant–period dictionary eq. `eq:det-dict2` with Prop. `prop:det-allorders`
 (§§`subsec:det-qp`–`subsec:det-flat`), the two-term formula eq. `eq:det-twoterm` and Remark
 `rem:det-joyce`.
@@ -258,18 +258,18 @@ end Uniqueness
 /-- The charge lattice `Γ = ℤγ₁ ⊕ ℤγ₂` of the `A₂` structure, `γ₁ = (1,0)`, `γ₂ = (0,1)`; the
 pairing is `Pentagon.pair`, `⟨γ₁, γ₂⟩ = 1`.
 
-v3: l. 4097–4098 -/
+v3: l. 4231–4232 -/
 abbrev Γ := ℤ × ℤ
 
 /-- `Ω` in the **two-state chamber** (§`subsec:wkb`): `Ω(±γ₁) = Ω(±γ₂) = 1`, else `0`.
 
-v3: l. 4140–4142 -/
+v3: l. 4274–4276 -/
 def omegaTwo (γ : Γ) : ℤ :=
   if γ = (1, 0) ∨ γ = (-1, 0) ∨ γ = (0, 1) ∨ γ = (0, -1) then 1 else 0
 
 /-- `Ω` in the **three-state chamber**: additionally `Ω(±(γ₁ + γ₂)) = 1`.
 
-v3: l. 4143–4144 -/
+v3: l. 4277–4278 -/
 def omegaThree (γ : Γ) : ℤ :=
   if γ = (1, 0) ∨ γ = (-1, 0) ∨ γ = (0, 1) ∨ γ = (0, -1) ∨ γ = (1, 1) ∨ γ = (-1, -1) then 1 else 0
 
@@ -294,7 +294,7 @@ theorem pair_neg_right (γ β : Γ) : pair γ (-β) = pair β γ := by
 /-- The formal series `∑_{k≥1} c_k τ^{2k−1}`: the tail `ħ^{−1}Z(γ,ħ) − ħ^{−1}Z₀(γ)` of a quantum
 period with coefficients `c_k = Z_{2k}(γ)` (`c₀` is not used).
 
-v3: eq:det-dict2, l. 4626 -/
+v3: eq:det-dict2, l. 4770 -/
 def qpTail (c : ℕ → ℂ) : PowerSeries ℂ :=
   PowerSeries.mk fun n ↦ if n % 2 = 1 then c ((n + 1) / 2) else 0
 
@@ -310,7 +310,7 @@ theorem qpTail_neg (c : ℕ → ℂ) : qpTail (fun k ↦ -c k) = -qpTail c := by
 a fixed `ħ > 0`. Every field is a parameter standing for an object of the paper; the module does
 not construct any of them.
 
-v3: conj:jumps, l. 5869 -/
+v3: conj:jumps, l. 6302 -/
 structure DetJumpData where
   /-- `ħ > 0`, fixed ("Fix `ħ > 0`"). -/
   ħ : ℝ
@@ -344,7 +344,7 @@ theorem omega_neg (γ : Γ) : X.Ω (-γ) = X.Ω γ := by
 
 /-- The formal quantum-period tail of `γ`: `∑_{k≥1} Z_{2k}(γ) ħ^{2k−1}`, i.e. `𝒱_γ − Z(γ)/ħ`.
 
-v3: prop:det-allorders, l. 4704 -/
+v3: prop:det-allorders, l. 4862 -/
 def vorosSeries (γ : Γ) : PowerSeries ℂ := qpTail fun k ↦ X.Zq k γ
 
 /-- The quantum-period tail is odd in the class: that of `−γ` is minus that of `γ`. -/
@@ -356,18 +356,18 @@ theorem vorosSeries_neg (γ : Γ) : X.vorosSeries (-γ) = -X.vorosSeries γ := b
 Cor. `cor:det-flat`): the formal series of `log D − ħ^{−1}Z(γ_vis) − κ₀` is the quantum-period
 tail of the visible cycle.
 
-v3: eq:det-dict2, l. 4626; cor:det-flat, l. 4729 -/
+v3: eq:det-dict2, l. 4770; cor:det-flat, l. 4887 -/
 def detSeries : PowerSeries ℂ := X.vorosSeries X.γvis
 
 /-- `log D` from a value `s` of the Borel sum of `detSeries`: `Z(γ_vis)/ħ + κ₀ + s`.
 
-v3: eq:det-dict2, l. 4626 -/
+v3: eq:det-dict2, l. 4770 -/
 noncomputable def logD (s : ℂ) : ℂ := X.Z X.γvis / X.ħ + X.κ₀ + s
 
 /-- The resummed WKB period `𝒱_γ = ħ^{−1}Z(γ,ħ) = Z(γ)/ħ + v`, `v` the Borel sum of
 `vorosSeries γ`; `e^{−𝒱_γ}` is the Voros symbol.
 
-v3: l. 5888–5891 -/
+v3: l. 6321–6324 -/
 noncomputable def voros (γ : Γ) (v : ℂ) : ℂ := X.Z γ / X.ħ + v
 
 theorem voros_neg (γ : Γ) (v : ℂ) : X.voros (-γ) (-v) = -X.voros γ v := by
@@ -398,7 +398,7 @@ theorem exp_singularPoint (γ : Γ) :
 /-- `γ` is **active** at `(a,b)`, `ħ`: a BPS class (`Ω(γ) ≠ 0`) with `ħ ∈ ℓ_γ = ℝ_{>0} Z(γ)`,
 i.e. its singular point `Z(γ)` lies on the open ray through `τ = ħ > 0`.
 
-v3: l. 5871–5874 -/
+v3: l. 6304–6307 -/
 def Active (γ : Γ) : Prop :=
   X.Ω γ ≠ 0 ∧ ∃ t : ℝ, 0 < t ∧ X.family.singularPoint X.γvis (X.γvis - γ) 0 = t
 
@@ -415,7 +415,7 @@ theorem onRay_of_active {γ : Γ} (h : X.Active γ) :
 principal `log`. This is the intended branch where `|e^{−𝒱_γ}| < 1`; otherwise the identity is to be
 read modulo `2πi ℤ`, or exponentiated (`ConjJumpsExpAt`).
 
-v3: conj:jumps, l. 5869 -/
+v3: conj:jumps, l. 6302 -/
 noncomputable def jumpRHS (γ : Γ) (v : ℂ) : ℂ :=
   (X.Ω γ : ℂ) * (pair X.γvis γ : ℂ) * Complex.log (1 + Complex.exp (-X.voros γ v))
 
@@ -426,7 +426,7 @@ determinant series at `τ = ħ` exist (`D⁺` upper = anticlockwise, `D⁻` lowe
 `|e^{−𝒱_γ}| < 1`). This is the single-class identity; it is the intended statement only when `γ`
 is the only active class (`GenericAt`), which `ConjJumps` requires.
 
-v3: conj:jumps, l. 5869 -/
+v3: conj:jumps, l. 6302 -/
 def ConjJumpsAt (γ : Γ) : Prop :=
   ∃ Dp Dm v : ℂ,
     X.detSeries.HasUpperLateralBorelSum X.ħ Dp ∧
@@ -438,13 +438,13 @@ def ConjJumpsAt (γ : Γ) : Prop :=
 /-- `γ` is **generic** on its ray: no other class is active. (All active classes of one data point
 lie on the same ray `ℝ_{>0}`.)
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 def GenericAt (γ : Γ) : Prop := ∀ γ' : Γ, X.Active γ' → γ' = γ
 
 /-- The exponentiated, branch-free form of `ConjJumpsAt`:
 `D⁺/D⁻ = (1 + e^{−𝒱_γ})^{Ω(γ)⟨γ_vis, γ⟩}`.
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 def ConjJumpsExpAt (γ : Γ) : Prop :=
   ∃ Dp Dm v : ℂ,
     X.detSeries.HasUpperLateralBorelSum X.ħ Dp ∧
@@ -470,7 +470,7 @@ expected right side is the sum over the active classes; this predicate says noth
 v3-note: Generic points of the active ray only (`GenericAt`: `γ` the only active class); the wall
 form (sum over active classes) is not formalised. Principal `log`, meant where `|e^{−𝒱_γ}| < 1`.
 
-v3: conj:jumps, l. 5869 -/
+v3: conj:jumps, l. 6302 -/
 def ConjJumps (X : DetJumpData) : Prop :=
   ∀ γ : Γ, X.Active γ → X.GenericAt γ → X.ConjJumpsAt γ
 
@@ -505,7 +505,7 @@ theorem conjAt_iff {γ : Γ} {Dp Dm v : ℂ}
 /-- At a generic active class, `ConjJumps` is exactly the identity at that class (there is no other
 generic active class).
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 theorem conjJumps_iff_of_generic {γ : Γ} (ha : X.Active γ) (hg : X.GenericAt γ) :
     ConjJumps X ↔ X.ConjJumpsAt γ := by
   refine ⟨fun h ↦ h γ ha hg, fun h γ' _ hg' ↦ ?_⟩
@@ -518,7 +518,7 @@ the one discontinuity `log D⁺ − log D⁻`. For the true data this fails on a
 different `Ω⟨γ_vis, ·⟩` active together), where the expected right side is the **sum** over the
 active classes.
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 theorem activeClasses_rhs_eq_of_forall (h : ∀ γ, X.Active γ → X.ConjJumpsAt γ) {γ γ' : Γ}
     (hγ : X.Active γ) (hγ' : X.Active γ') {v v' : ℂ}
     (hv : (X.vorosSeries γ).HasUpperLateralBorelSum X.ħ v)
@@ -529,7 +529,7 @@ theorem activeClasses_rhs_eq_of_forall (h : ∀ γ, X.Active γ → X.ConjJumpsA
 
 /-- The single-class identity implies its exponentiated form, when `1 + e^{−𝒱_γ} ≠ 0`.
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 theorem ConjJumpsAt.exp {γ : Γ} (h : X.ConjJumpsAt γ) {v : ℂ}
     (hv : (X.vorosSeries γ).HasUpperLateralBorelSum X.ħ v)
     (h0 : 1 + Complex.exp (-X.voros γ v) ≠ 0) : X.ConjJumpsExpAt γ := by
@@ -550,7 +550,7 @@ lateral sums `D^±` of the determinant series and the sum `w` of the quantum-per
 `log D⁺ − log D⁻ = log(1 + e^{ħ^{−1}Z(γ₊,ħ)})`, `ħ^{−1}Z(γ₊,ħ) = Z(γ₊)/ħ + w = voros γ₊ w`.
 (The tail of `−γ₊` sums to `−w`: `vorosSeries_neg`, `HasUpperLateralBorelSum.neg`.)
 
-v3: l. 5897–5904; eq:det-twoterm, l. 5133 -/
+v3: l. 6330–6337; eq:det-twoterm, l. 5364 -/
 theorem slice_conjAt_iff {γp γm : Γ} {Dp Dm w : ℂ}
     (hvis : X.γvis = γm) (hpair : pair γm (-γp) = 1) (hΩ : X.Ω (-γp) = 1)
     (hp : X.detSeries.HasUpperLateralBorelSum X.ħ Dp)
@@ -573,7 +573,7 @@ theorem slice_conjAt_iff {γp γm : Γ} {Dp Dm w : ℂ}
 class `γ'` with set `V(D)` and tail sum `w`:
 `(Ω(γ')/2) ∑_{γ''∈V(D)} ⟨γ',γ''⟩ log(1 + e^{𝒱_{γ'}})`, `𝒱_{γ'} = Z(γ')/ħ + w`.
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 noncomputable def supersededRHS (VD : Finset Γ) (γ' : Γ) (w : ℂ) : ℂ :=
   ((X.Ω γ' : ℂ) / 2) * ∑ γ'' ∈ VD, (pair γ' γ'' : ℂ) * Complex.log (1 + Complex.exp (X.voros γ' w))
 
@@ -582,7 +582,7 @@ orientation of the variant (`γ' = −γ`, tail `−v`) and `V(D) = {−γ, γ_v
 (eq. `eq:det-hbcorr`), `⟨γ', γ'⟩ = 0` kills one term and the weight is `Ω/2`. (If `−γ = γ_vis`
 both sides vanish.)
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 theorem supersededRHS_eq_half (γ : Γ) (v : ℂ) :
     X.supersededRHS {-γ, X.γvis} (-γ) (-v) = X.jumpRHS γ v / 2 := by
   unfold jumpRHS supersededRHS
@@ -598,7 +598,7 @@ theorem supersededRHS_eq_half (γ : Γ) (v : ℂ) :
 identity holds at a class `γ` with a nonzero jump, the variant identity at `γ' = −γ` fails. This is
 a consequence of `supersededRHS_eq_half` (variant right side = half the conjectured one).
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 theorem superseded_inconsistent {γ : Γ} {Dp Dm v : ℂ} (_hne : -γ ≠ X.γvis) (h : X.ConjJumpsAt γ)
     (hp : X.detSeries.HasUpperLateralBorelSum X.ħ Dp)
     (hm : X.detSeries.HasLowerLateralBorelSum X.ħ Dm)
@@ -670,7 +670,7 @@ trivially (zero pairing; for a nonzero jump see `jumpToy_conj`): the toy data wi
 `⟨γ₁, −γ₁⟩ = 0`: the active class is minus the visible cycle, as on the ray `θ = 9π/5` of the
 slice, where no jump is predicted).
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 theorem toyData_conj : (toyData (1, 0)).Active (-1, 0) ∧ ConjJumps (toyData (1, 0)) := by
   refine ⟨(toyData_active_iff _ _).2 rfl, fun γ hγ _ ↦ ?_⟩
   rw [toyData_active_iff] at hγ
@@ -687,7 +687,7 @@ theorem toyData_conj : (toyData (1, 0)).Active (-1, 0) ∧ ConjJumps (toyData (1
 (all zero) give `log D⁺ − log D⁻ = 0 ≠ log(1 + e^{−1})`, so `ConjJumps` fails (the active class
 is unique, so genericity holds).
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 theorem toyData'_not_conj : ¬ ConjJumps (toyData (0, 1)) := by
   intro h
   have h1 := h (-1, 0) ((toyData_active_iff _ _).2 rfl)
@@ -1107,7 +1107,7 @@ private noncomputable def jumpA : ℂ :=
 `Z_{2k}(m,n) = n A (2k−1)!`, so the period of `−γ₁` has no quantum correction and the determinant
 series is `A ∑_{n odd} n! ħⁿ`.
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 noncomputable def jumpToy : DetJumpData where
   ħ := 1
   ħ_pos := one_pos
@@ -1124,7 +1124,7 @@ noncomputable def jumpToy : DetJumpData where
 /-- **The conjectured identity can hold with a nonzero jump**: `jumpToy` has `−γ₁` as its only
 active class, satisfies `ConjJumps`, and the right side there is `log(1 + e^{−1}) ≠ 0`.
 
-v3: beyond (cf. conj:jumps, l. 5869) -/
+v3: beyond (cf. conj:jumps, l. 6302) -/
 theorem jumpToy_conj : jumpToy.Active (-1, 0) ∧ jumpToy.GenericAt (-1, 0) ∧ ConjJumps jumpToy ∧
     jumpToy.jumpRHS (-1, 0) 0 ≠ 0 := by
   have hact : ∀ γ, jumpToy.Active γ ↔ γ = (-1, 0) := fun γ ↦ by
@@ -1176,7 +1176,7 @@ variable {F : Type*} [Field F]
 /-- **`𝕌_γ` on characters.** On the twisted torus, `x_β ∘ 𝕌_γ = x_β (1 − x_γ)^{⟨γ,β⟩}`, i.e.
 eq. `eq:jump` with `Ω = 1` for every `β` (not only the generators), where `1 − x_γ ≠ 0`.
 
-v3: eq:jump, l. 4223 -/
+v3: eq:jump, l. 4357 -/
 theorem xv_U (γ β : Γ) (p : F × F) (hu : 1 - xv true p γ ≠ 0) :
     xv true (U true γ p) β = xv true p β * (1 - xv true p γ) ^ pair γ β := by
   set u := 1 - xv true p γ with hu_def
@@ -1191,7 +1191,7 @@ theorem xv_U (γ β : Γ) (p : F × F) (hu : 1 - xv true p γ ≠ 0) :
 /-- **The exponentiated conjecture.** The jump identity gives
 `D⁺/D⁻ = exp(log D⁺ − log D⁻) = (1 + e^{−𝒱_γ})^{Ω(γ)⟨γ_vis, γ⟩}`.
 
-v3: conj:jumps, l. 5869 -/
+v3: conj:jumps, l. 6302 -/
 theorem conj_exp (X : DetJumpData) {γ : Γ} {Dp Dm v : ℂ}
     (hid : X.logD Dp - X.logD Dm = X.jumpRHS γ v)
     (h0 : 1 + Complex.exp (-X.voros γ v) ≠ 0) :
@@ -1209,7 +1209,7 @@ torus (over `ℂ`) with `x_γ(p) = −e^{−𝒱_γ}` (the twisted-torus sign th
 eq. `eq:jump` into `1 + e^{−𝒱_γ}`) and `Ω(γ) = 1`, the identity of the conjecture gives
 `exp(log D⁺ − log D⁻) · x_{−γ_vis}(p) = x_{−γ_vis}(𝕌_γ p)`, since `⟨γ, −γ_vis⟩ = ⟨γ_vis, γ⟩`.
 
-v3: l. 5894–5897; eq:jump, l. 4223 -/
+v3: l. 6327–6330; eq:jump, l. 4357 -/
 theorem conj_jump_eq_U (X : DetJumpData) {γ : Γ} {Dp Dm v : ℂ} (p : ℂ × ℂ)
     (hid : X.logD Dp - X.logD Dm = X.jumpRHS γ v) (hΩ : X.Ω γ = 1)
     (hx : xv true p γ = -Complex.exp (-X.voros γ v)) (h0 : 1 + Complex.exp (-X.voros γ v) ≠ 0) :
@@ -1226,7 +1226,7 @@ wherever the factors are defined. The exponents are `1` (weight `Ω = 1`); with 
 replaced by `𝕌_γ^{1/2}` (the uniform weight `Ω/2`) the pentagon fails for every sign choice
 (checked by computer algebra to order 5; not part of this library).
 
-v3: l. 5911–5913; eq:pentagon, l. 4153 -/
+v3: l. 6344–6346; eq:pentagon, l. 4287 -/
 theorem pentagon_factors (x y : F) (σ : Γ) (h1 : 1 - y ≠ 0) (h2 : 1 - y + x * y ≠ 0)
     (hxσ : xv true (x, y) σ ≠ 0)
     (ha : 1 - xv true (x, y) (1, 0) ≠ 0) (hb : 1 - xv true (U true (1, 0) (x, y)) (0, 1) ≠ 0)
@@ -1250,7 +1250,7 @@ end Torus
 
 /-- **The coefficient pair.** `(1/24)∇ log Δ = (12a², 54b)/(24Δ) = (2a², 9b)/(4Δ)`.
 
-v3: rem:det-joyce, l. 4678 -/
+v3: rem:det-joyce, l. 4836 -/
 theorem joyce_coeffs {K : Type*} [Field K] [CharZero K] (a b : K)
     (_hΔ : 4 * a ^ 3 + 27 * b ^ 2 ≠ 0) :
     1 / 24 * (12 * a ^ 2 / (4 * a ^ 3 + 27 * b ^ 2)) = 2 * a ^ 2 / (4 * (4 * a ^ 3 + 27 * b ^ 2)) ∧
@@ -1260,7 +1260,7 @@ theorem joyce_coeffs {K : Type*} [Field K] [CharZero K] (a b : K)
 /-- **The display of `rem:det-joyce` determines the Joyce derivatives.** With
 `⟨γ₁, γ₂⟩ = 1`, `Z₂(γ_i) = ∑_j ⟨γ_i, γ_j⟩ J_j` holds iff `J₁ = −Z₂(γ₂)` and `J₂ = Z₂(γ₁)`.
 
-v3: rem:det-joyce, l. 4678 -/
+v3: rem:det-joyce, l. 4836 -/
 theorem joyce_pairing_inverse {K : Type*} [CommRing K] (z₁ z₂ J₁ J₂ : K) :
     (z₁ = (pair (1, 0) (1, 0) : K) * J₁ + (pair (1, 0) (0, 1) : K) * J₂ ∧
       z₂ = (pair (0, 1) (1, 0) : K) * J₁ + (pair (0, 1) (0, 1) : K) * J₂) ↔

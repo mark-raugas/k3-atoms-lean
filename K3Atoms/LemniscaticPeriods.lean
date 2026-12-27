@@ -7,7 +7,7 @@ import K3Atoms.GammaValues
 # The periods at the lemniscatic point `b = 0` as Beta values
 
 Supports, in arXiv:2608.12191 (v3), App. `app:det`, "Check at the lemniscatic point"
-(v3: l. 6433–6449): for `Q₀ = x³ + ax` with `a = −s² < 0` (roots `−s, 0, s`),
+(v3: l. 6875–6891): for `Q₀ = x³ + ax` with `a = −s² < 0` (roots `−s, 0, s`),
 `|A_i| = s^{−1/2} B(1/4, 1/2)`, `|B_i| = s^{1/2} B(3/4, 1/2)`, "the two cross terms add with equal
 phases", and "the Beta identity `B(1/4,1/2)B(3/4,1/2) = 4π` *is* the Legendre relation at this
 point". The paper says the period evaluations are not machine-checked; here they are.
@@ -64,7 +64,7 @@ theorem beta_integrand {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (a : ℝ) :
 
 /-- `∫₀¹ dt/√(t(1 − t²)) = B(1/4,1/2)/2` (the period `A` at `b = 0`).
 
-v3: l. 6434–6437 -/
+v3: l. 6876–6879 -/
 theorem integral_beta_one :
     ((∫ t in (0 : ℝ)..1, 1 / √(t * (1 - t ^ 2)) : ℝ) : ℂ) =
       Complex.betaIntegral (1 / 4) (1 / 2) / 2 := by
@@ -81,7 +81,7 @@ theorem integral_beta_one :
 
 /-- `∫₀¹ t dt/√(t(1 − t²)) = B(3/4,1/2)/2` (the period `B` at `b = 0`).
 
-v3: l. 6434–6437 -/
+v3: l. 6876–6879 -/
 theorem integral_beta_x :
     ((∫ t in (0 : ℝ)..1, t / √(t * (1 - t ^ 2)) : ℝ) : ℂ) =
       Complex.betaIntegral (3 / 4) (1 / 2) / 2 := by
@@ -138,7 +138,7 @@ theorem period_pt (hs : 0 < s) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (c : ℝ) 
 
 /-- The four real periods at `e = (−s, 0, s)`, scaled to integrals over `(0, 1)`.
 
-v3: l. 6434–6437 -/
+v3: l. 6876–6879 -/
 theorem real_periods_lemniscatic (hs : 0 < s) :
     ∫ x in (-s)..0, 1 / √(Qr (-s) 0 s x) = 1 / √s * ∫ t in (0 : ℝ)..1, 1 / √(t * (1 - t ^ 2)) ∧
     ∫ x in (-s)..0, x / √(Qr (-s) 0 s x) = -√s * ∫ t in (0 : ℝ)..1, t / √(t * (1 - t ^ 2)) ∧
@@ -174,7 +174,7 @@ roots `e = (−s, 0, s)` and the cycles `γ_A` around `[−s, 0]`, `γ_B` around
 `A(γ_A) = B(1/4,1/2)/√s`, `B(γ_A) = −√s B(3/4,1/2)`, `A(γ_B) = i B(1/4,1/2)/√s`,
 `B(γ_B) = i √s B(3/4,1/2)`. In particular `|A_i| = s^{−1/2}B(1/4,1/2)`, `|B_i| = s^{1/2}B(3/4,1/2)`.
 
-v3: l. 6433–6437 -/
+v3: l. 6875–6879 -/
 theorem lemniscatic_periods {Q : Polynomial ℂ} (hs : 0 < s)
     (hQ : ∀ z : ℂ, Q.eval z = (z - ((-s : ℝ) : ℂ)) * (z - ((0 : ℝ) : ℂ)) * (z - (s : ℂ))) :
     let h₁₂ : -s < 0 := by linarith
@@ -205,7 +205,7 @@ open Complex in
 `B(γ_A)A(γ_B) − A(γ_A)B(γ_B)` are equal ("add with equal phases"), and
 `B(γ_A)A(γ_B) − A(γ_A)B(γ_B) = −2i B(1/4,1/2)B(3/4,1/2)`.
 
-v3: l. 6437–6441 -/
+v3: l. 6879–6883 -/
 theorem lemniscatic_cross_terms {Q : Polynomial ℂ} (hs : 0 < s)
     (hQ : ∀ z : ℂ, Q.eval z = (z - ((-s : ℝ) : ℂ)) * (z - ((0 : ℝ) : ℂ)) * (z - (s : ℂ))) :
     let h₁₂ : -s < 0 := by linarith
@@ -232,7 +232,7 @@ for the periods (`LegendrePeriods.legendre_periods`) at `e = (−s, 0, s)`, toge
 evaluations of `lemniscatic_periods`, gives `B(1/4,1/2) B(3/4,1/2) = 4π`. This is a proof of the
 Beta identity independent of `GammaValues.beta_quarter_mul_beta_three_quarter`.
 
-v3: l. 6441–6444 -/
+v3: l. 6883–6886 -/
 theorem beta_identity_of_legendre :
     betaIntegral (1 / 4) (1 / 2) * betaIntegral (3 / 4) (1 / 2) = 4 * π := by
   set Q : Polynomial ℂ := Polynomial.X ^ 3 - Polynomial.C 1 * Polynomial.X
@@ -250,7 +250,7 @@ theorem beta_identity_of_legendre :
 
 /-- Consistency with the Gamma-function proof (`GammaValues`): both give `4π`.
 
-v3: l. 6441–6442 -/
+v3: l. 6883–6884 -/
 theorem beta_identity_consistent :
     Complex.betaIntegral (1 / 4) (1 / 2) * Complex.betaIntegral (3 / 4) (1 / 2)
       = 4 * π := GammaValues.beta_quarter_mul_beta_three_quarter

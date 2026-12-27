@@ -9,7 +9,7 @@ import K3Atoms.TauCeti.GL2PlusAction
 # The natural tail (Prop. `prop:natural-tail`), on Tau Ceti
 
 Formalizes, in arXiv:2608.12191 (v3), how Prop. `prop:natural-tail` (v3: prop:natural-tail,
-l. 3049) follows from the entry criterion (`K3Atoms.Gluing`), the perturbation
+l. 3183) follows from the entry criterion (`K3Atoms.Gluing`), the perturbation
 lemma `lem:qc-perturb` (`K3Atoms.QcPerturb`) and the explicit phase asymptotics of the central
 charges, for the natural glued path `σ_t = η_{−1,t} * τ_t * η_{0,t} * η_{1,t}` glued from
 `𝔻_θ = ⟨𝒪(−1), 𝒜_X, 𝒪, 𝒪(1)⟩` (and its threefold analogue `𝔻^Y_θ = ⟨𝒪(−1), Ku(Y), 𝒪⟩`).
@@ -102,7 +102,7 @@ universe u w
 
 /-- A continuous integer-valued function on `[t₁, ∞)` is constant.
 
-v3: beyond (cf. prop:natural-tail, l. 3049) -/
+v3: beyond (cf. prop:natural-tail, l. 3183) -/
 theorem eq_of_int_valued {g : ℝ → ℝ} {t₁ : ℝ} (hg : ContinuousOn g (Ici t₁))
     (hint : ∀ t ≥ t₁, ∃ m : ℤ, g t = m) : ∀ t ≥ t₁, g t = g t₁ := by
   intro t ht
@@ -136,7 +136,7 @@ lemma exp_eq_norm_mul (Λ : ℂ) : cexp Λ = ‖cexp Λ‖ * cexp (↑Λ.im * I)
 `|Im Λ(t) − π s t| ≤ K₀` there, and `φ_t` is a continuous determination of `π⁻¹ arg Z_t`
 (`Z_t = |Z_t| e^{iπφ_t}`), then `φ_t = s t + O(1)`.
 
-v3: prop:natural-tail, l. 3049; l. 3105–3110 -/
+v3: prop:natural-tail, l. 3183; l. 3239–3244 -/
 theorem phase_bounded_of_exp {Λ : ℝ → ℂ} {φ : ℝ → ℝ} {s K₀ t₁ : ℝ}
     (hΛ : ContinuousOn Λ (Ici t₁)) (hφ : ContinuousOn φ (Ici t₁))
     (hdet : ∀ t ≥ t₁, cexp (Λ t) = ‖cexp (Λ t)‖ * cexp (↑(Real.pi * φ t) * I))
@@ -187,7 +187,7 @@ noncomputable def wt (θ t : ℝ) : ℂ := ↑(-Real.log t) + ↑θ * I
 `[t₁, ∞)` (`ε(z) = O(z)`), and `φ_t` a continuous determination of `π⁻¹ arg Z_t`. Then
 `φ_t = c_u t + O(1)`, `c_u = −Im(u e^{−iθ})/π`.
 
-v3: prop:natural-tail, l. 3049; l. 3105–3110 -/
+v3: prop:natural-tail, l. 3183; l. 3239–3244 -/
 theorem phase_linear_simple_asym {θ d : ℝ} (hθ : θ ∈ Ioo (-Real.pi) Real.pi) {c u : ℂ}
     {ε : ℝ → ℂ} {φ : ℝ → ℝ} {t₁ : ℝ} (ht₁ : 0 < t₁)
     (hε : ContinuousOn ε (Ici t₁)) (hεb : ∀ t ≥ t₁, ‖ε t‖ ≤ 1) (hφ : ContinuousOn φ (Ici t₁))
@@ -251,7 +251,7 @@ lemma slicing_smul (g : GL2PlusCover) (σ : StabilityCondition vA) :
 /-- **The atom factor** `τ_t = w_t · (h̃_t · τ₀)`, `w_t = a(−log t + iθ)`, in Tau Ceti's
 parametrization `l = i w_t/π` of the `ℂ`-action.
 
-v3: prop:natural-tail, l. 3049 -/
+v3: prop:natural-tail, l. 3183 -/
 noncomputable def atomPath (τ₀ : StabilityCondition vA) (h : ℝ → GL2PlusCover) (a θ : ℝ)
     (t : ℝ) : StabilityCondition vA :=
   (I * (↑a * wt θ t) / ↑Real.pi) +ᵥ (h t • τ₀)
@@ -263,7 +263,7 @@ lemma re_atom_param (a θ t : ℝ) : (I * (↑a * wt θ t) / ↑Real.pi).re = -(
 
 /-- **`φ⁺_{τ_t}(B) = f_t(φ⁺_{τ₀}(B)) + aθ/π`**, `f_t` the phase map of `h̃_t`.
 
-v3: prop:natural-tail, l. 3049; l. 3096–3099 -/
+v3: prop:natural-tail, l. 3183; l. 3230–3233 -/
 theorem atomPath_phiPlus (τ₀ : StabilityCondition vA) (h : ℝ → GL2PlusCover) (a θ t : ℝ)
     {B : D} (hB : ¬ IsZero B) :
     (atomPath τ₀ h a θ t).slicing.phiPlus B =
@@ -274,7 +274,7 @@ theorem atomPath_phiPlus (τ₀ : StabilityCondition vA) (h : ℝ → GL2PlusCov
 
 /-- **`φ⁻_{τ_t}(B) = f_t(φ⁻_{τ₀}(B)) + aθ/π`**.
 
-v3: prop:natural-tail, l. 3049; l. 3096–3099 -/
+v3: prop:natural-tail, l. 3183; l. 3230–3233 -/
 theorem atomPath_phiMinus (τ₀ : StabilityCondition vA) (h : ℝ → GL2PlusCover) (a θ t : ℝ)
     {B : D} (hB : ¬ IsZero B) :
     (atomPath τ₀ h a θ t).slicing.phiMinus B =
@@ -292,7 +292,7 @@ lemma eventually_abs_le_of_tendsto {f : ℝ → ℝ} {L : ℝ} (hf : Tendsto f a
 /-- **The `τ_t`-phases are bounded for large `t`** when `h̃_t → h̃_∞`, at every object `B` (for a
 zero object Tau Ceti's extreme phases are `0`).
 
-v3: prop:natural-tail, l. 3049; l. 3099–3101 -/
+v3: prop:natural-tail, l. 3183; l. 3233–3235 -/
 theorem atomPath_phi_bounded (τ₀ : StabilityCondition vA) {h : ℝ → GL2PlusCover}
     {hInf : GL2PlusCover} (hh : Tendsto h atTop (𝓝 hInf)) (a θ : ℝ) (B : D) :
     ∃ L, ∀ᶠ t in atTop, |(atomPath τ₀ h a θ t).slicing.phiPlus B| ≤ L ∧
@@ -326,7 +326,7 @@ lemma tendsto_of_eventually_linear_lower {f : ℝ → ℝ} {r C : ℝ} (hr : 0 <
 factor and `E_p, …, E_{n−1}` after it, `g_{a,j} = φ(E_j) − φ⁺_τ(i^!E_j)` (`j ≥ p`),
 `g_{b,j} = φ⁻_τ(i^*E_j) − φ(E_j)` (`j < p`), `g_{c,ij} = φ(E_j) − φ(E_i)` (`i < j`).
 
-v3: prop:natural-tail, l. 3049; l. 3115–3125 -/
+v3: prop:natural-tail, l. 3183; l. 3249–3259 -/
 def GapsExceed {n : ℕ} (p : ℕ) (φE Bp Bm : Fin n → ℝ) (M : ℝ) : Prop :=
   (∀ j : Fin n, p ≤ j.val → φE j - Bp j > M) ∧ (∀ j : Fin n, j.val < p → Bm j - φE j > M) ∧
     (∀ i j : Fin n, i < j → φE j - φE i > M)
@@ -335,7 +335,7 @@ def GapsExceed {n : ℕ} (p : ℕ) (φE Bp Bm : Fin n → ℝ) (M : ℝ) : Prop 
 are bounded for large `t`, `c_j > 0` after the atom, `c_j < 0` before it, and `c` is increasing,
 then every gap tends to `+∞` (each is at least `κ t − K`, `κ` the least slope difference).
 
-v3: prop:natural-tail, l. 3049; l. 3115–3125 -/
+v3: prop:natural-tail, l. 3183; l. 3249–3259 -/
 theorem gaps_tendsto {n p : ℕ} (φE Bp Bm : ℝ → Fin n → ℝ) (c : Fin n → ℝ) {K t₁ : ℝ}
     (hφ : ∀ t ≥ t₁, ∀ j, |φE t j - c j * t| ≤ K)
     (hB : ∀ j, ∃ L, ∀ᶠ t in atTop, |Bp t j| ≤ L ∧ |Bm t j| ≤ L)
@@ -366,7 +366,7 @@ theorem gaps_tendsto {n p : ℕ} (φE Bp Bm : ℝ → Fin n → ℝ) (c : Fin n 
 /-- **All gaps exceed any `M` for large `t`** ("choose `t₀` such that all gaps are at least
 `3 + 2ε`").
 
-v3: prop:natural-tail, l. 3049; l. 3123–3125 -/
+v3: prop:natural-tail, l. 3183; l. 3257–3259 -/
 theorem gaps_eventually {n p : ℕ} (φE Bp Bm : ℝ → Fin n → ℝ) (c : Fin n → ℝ) {K t₁ : ℝ}
     (hφ : ∀ t ≥ t₁, ∀ j, |φE t j - c j * t| ≤ K)
     (hB : ∀ j, ∃ L, ∀ᶠ t in atTop, |Bp t j| ≤ L ∧ |Bm t j| ≤ L)
@@ -390,7 +390,7 @@ theorem gaps_eventually {n p : ℕ} (φE Bp Bm : ℝ → Fin n → ℝ) (c : Fin
 objects `E_0 = 𝒪(−1)` (before the atom, `p = 1`), `E_1 = 𝒪`, `E_2 = 𝒪(1)` have slopes
 `c = (c_{9ζ₃}, c_9, c_{9ζ₃²})` with `c_{9ζ₃} < 0 < c_9 < c_{9ζ₃²}`.
 
-v3: prop:natural-tail, l. 3049; l. 3115–3123 -/
+v3: prop:natural-tail, l. 3183; l. 3249–3257 -/
 theorem fourfold_rates {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 6) :
     let c : Fin 3 → ℝ := ![NaturalSOD.slope θ (9 * NaturalSOD.zeta3), NaturalSOD.slope θ 9,
       NaturalSOD.slope θ (9 * NaturalSOD.zeta3 ^ 2)]
@@ -408,7 +408,7 @@ theorem fourfold_rates {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 6) :
 /-- **The slope conditions for `𝔻^Y_θ = ⟨𝒪(−1), Ku(Y), 𝒪⟩`**, `T > 0`, `0 < θ < π`: the slopes of
 `E_0 = 𝒪(−1)` (`u = −T`, before `Ku(Y)`) and `E_1 = 𝒪` (`u = T`) are `∓T sin θ/π`.
 
-v3: prop:natural-tail, l. 3049; l. 3180–3189 -/
+v3: prop:natural-tail, l. 3183; l. 3314–3323 -/
 theorem threefold_rates {θ T : ℝ} (hT : 0 < T) (h0 : 0 < θ) (h1 : θ < Real.pi) :
     let c : Fin 2 → ℝ := ![NaturalSOD.slope θ ((-T : ℝ) : ℂ), NaturalSOD.slope θ (T : ℂ)]
     (∀ j : Fin 2, 1 ≤ j.val → 0 < c j) ∧ (∀ j : Fin 2, j.val < 1 → c j < 0) ∧
@@ -451,7 +451,7 @@ v3-note: Model on Tau Ceti stability conditions; the exceptional phase rates are
 hypothesis `hφ` (from `phase_linear_simple_asym` and eq. `eq:simple-asym`), and `τ₀`, `h̃` are
 parameters (BLMS, Lemma `lem:zero-sector`).
 
-v3: prop:natural-tail, l. 3049 -/
+v3: prop:natural-tail, l. 3183 -/
 theorem natural_tail_entry {n p : ℕ} (τ₀ : StabilityCondition vA) {h : ℝ → GL2PlusCover}
     {hInf : GL2PlusCover} (hh : Tendsto h atTop (𝓝 hInf)) (a θ : ℝ) (shriek star : Fin n → D)
     (φE : ℝ → Fin n → ℝ) (c : Fin n → ℝ) {K t₁ : ℝ}
@@ -482,7 +482,7 @@ environment of the four factors is an `EntryEnv` (`V t`, cited: adjunctions, the
 exceptional collection, phase vanishing) whose phase data are those of the path, then
 `Hom^{≤1}(𝒜_i, 𝒜_j) = 0` for `i < j` and all large `t`.
 
-v3: prop:natural-tail, l. 3049; l. 3127–3141 -/
+v3: prop:natural-tail, l. 3183; l. 3261–3275 -/
 theorem natural_tail_orthLe {n p : ℕ} (τ₀ : StabilityCondition vA) {h : ℝ → GL2PlusCover}
     {hInf : GL2PlusCover} (hh : Tendsto h atTop (𝓝 hInf)) (a θ : ℝ) (shriek star : Fin n → D)
     (φE : ℝ → Fin n → ℝ) (c : Fin n → ℝ) {K t₁ : ℝ}
@@ -515,7 +515,7 @@ theorem natural_tail_orthLe {n p : ℕ} (τ₀ : StabilityCondition vA) {h : ℝ
 gluability of the four factor conditions at `t` (the window estimate of [HLJR, Def. 3.7], cited,
 with `M = 3 + 2ε`), the factor conditions are strongly gluable for all large `t`.
 
-v3: prop:natural-tail, l. 3049; l. 3149–3151 -/
+v3: prop:natural-tail, l. 3183; l. 3283–3285 -/
 theorem natural_tail_gluable {n p : ℕ} (τ₀ : StabilityCondition vA) {h : ℝ → GL2PlusCover}
     {hInf : GL2PlusCover} (hh : Tendsto h atTop (𝓝 hInf)) (a θ : ℝ) (shriek star : Fin n → D)
     (φE : ℝ → Fin n → ℝ) (c : Fin n → ℝ) {K t₁ : ℝ}
@@ -559,7 +559,7 @@ the continuity of the glued path ([CP, Thm 4.3]); the continuity of `g ↦ g •
 action of Bridgeland, Lemma 8.2) is proved (`K3Atoms.TauCeti.GL2PlusAction`). `zᵢ` is in Tau
 Ceti's parametrization `l = i z/π`.
 
-v3: prop:natural-tail, l. 3049; l. 3164–3178 -/
+v3: prop:natural-tail, l. 3183; l. 3298–3312 -/
 theorem natural_tail_qc (G : Gluing v vi ι) (σ₀ : ∀ i, StabilityCondition (vi i))
     (h : Fin n → ℝ → GL2PlusCover) (hInf : Fin n → GL2PlusCover)
     (hh : ∀ i, Tendsto (h i) atTop (𝓝 (hInf i))) (hcont_h : ∀ i, Continuous (h i))
@@ -596,7 +596,7 @@ coefficients `ℓ = −u e^{−iθ}` of `z_{−1}, z_{𝒜_X}, z_0, z_1` (`u = 9
 differences `z_k − z_j = (ℓ_k − ℓ_j) t + O(log t)` converge to points of the open upper
 half-plane.
 
-v3: prop:natural-tail, l. 3049; l. 3171–3177 -/
+v3: prop:natural-tail, l. 3183; l. 3305–3311 -/
 theorem fourfold_directions {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 6) :
     let u : Fin 4 → ℂ := ![9 * NaturalSOD.zeta3, 0, 9, 9 * NaturalSOD.zeta3 ^ 2]
     ∀ j k : Fin 4, j < k → 0 < (-u k * cexp (↑(-θ) * I) - -u j * cexp (↑(-θ) * I)).im := by
@@ -610,7 +610,7 @@ theorem fourfold_directions {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 6) :
 /-- **The sign condition of [HLJR, Thm 3.15] for `𝔻^Y_θ`**, `T > 0`, `0 < θ < π`
 (`u = −T, 0, T` for `𝒪(−1), Ku(Y), 𝒪`).
 
-v3: prop:natural-tail, l. 3049; l. 3180–3189 -/
+v3: prop:natural-tail, l. 3183; l. 3314–3323 -/
 theorem threefold_directions {θ T : ℝ} (hT : 0 < T) (h0 : 0 < θ) (h1 : θ < Real.pi) :
     let u : Fin 3 → ℂ := ![(-T : ℝ), 0, (T : ℝ)]
     ∀ j k : Fin 3, j < k → 0 < (-u k * cexp (↑(-θ) * I) - -u j * cexp (↑(-θ) * I)).im := by

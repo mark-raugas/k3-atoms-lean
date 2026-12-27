@@ -6,10 +6,10 @@ import Mathlib
 General-purpose lemmas on the Beta function and the Mellin transform of `1/(1 + u)`, used in
 arXiv:2608.12191 (v3) in App. `app:det`:
 
-* Route α (v3: l. 6316–6319): the Mellin integral
+* Route α (v3: l. 6756–6759): the Mellin integral
   `∫₀^∞ u^{ρ−1}(1+u)^{−1} du = π/sin πρ`, "continued to `ρ = 5/4` through the genus-one
   subtraction";
-* the lemniscatic check of eq. `eq:app-symp` (v3: l. 6433–6449): period integrals as Beta values
+* the lemniscatic check of eq. `eq:app-symp` (v3: l. 6875–6891): period integrals as Beta values
   (`∫₀¹ x^{a−1}(1 − xⁿ)^{b−1} dx = B(a/n, b)/n`), and the Beta identity of
   `GammaValues.beta_quarter_mul_beta_three_quarter` in its general form.
 
@@ -151,7 +151,7 @@ theorem integral_cpow_mul_one_sub_rpow' {p : ℝ} (hp : 0 < p) (a b : ℂ) :
 `re a, re b > 0`, the integrand is interval integrable on `[0, 1]` and
 `∫₀¹ x^{a−1}(1 − x^p)^{b−1} dx = B(a/p, b)/p`.
 
-v3: beyond (cf. l. 6434–6437) -/
+v3: beyond (cf. l. 6876–6879) -/
 theorem integral_cpow_mul_one_sub_rpow {p : ℝ} (hp : 0 < p) {a b : ℂ} (ha : 0 < a.re)
     (hb : 0 < b.re) :
     IntervalIntegrable (fun x : ℝ ↦ (x : ℂ) ^ (a - 1) * (1 - ((x ^ p : ℝ) : ℂ)) ^ (b - 1))
@@ -251,7 +251,7 @@ theorem integrableOn_mellin_one_add {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1) 
 /-- **The Mellin integral** (App. `app:det`, Route α): for `0 < re s < 1`,
 `∫₀^∞ u^{s−1}/(1 + u) du = π / sin(πs)`.
 
-v3: l. 6316–6319 -/
+v3: l. 6756–6759 -/
 theorem integral_mellin_one_add {s : ℂ} (hs0 : 0 < s.re) (hs1 : s.re < 1) :
     ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) / (1 + u) = π / sin (π * s) := by
   change ∫ u in Ioi (0 : ℝ), mellinFun s u = _
@@ -285,7 +285,7 @@ used at `ρ = 5/4`): for `1 < re s < 2`,
 v3-note: The Mellin constant in eq:app-lindelof only; the Lindelöf asymptotic itself is not
 formalised.
 
-v3: l. 6316–6319; eq:app-lindelof, l. 6321 -/
+v3: l. 6756–6759; eq:app-lindelof, l. 6761 -/
 theorem integral_mellin_one_add_sub {s : ℂ} (hs1 : 1 < s.re) (hs2 : s.re < 2) :
     ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * (1 / (1 + u) - 1 / u) = π / sin (π * s) := by
   rw [setIntegral_congr_fun measurableSet_Ioi (fun u hu ↦ mellin_sub_eq hu),
@@ -300,7 +300,7 @@ theorem integral_mellin_one_add_sub {s : ℂ} (hs1 : 1 < s.re) (hs2 : s.re < 2) 
 v3-note: The Mellin constant in eq:app-lindelof only; the Lindelöf asymptotic itself is not
 formalised.
 
-v3: eq:app-lindelof, l. 6321 -/
+v3: eq:app-lindelof, l. 6761 -/
 theorem integral_mellin_five_quarters :
     ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ ((5 / 4 : ℂ) - 1) * (1 / (1 + u) - 1 / u)
       = -(π * Real.sqrt 2 : ℝ) := by
@@ -322,7 +322,7 @@ theorem integral_mellin_five_quarters :
 /-- **The general form of the Beta identity** `B(1/4,1/2)B(3/4,1/2) = 4π`: for `re s > 0`,
 `B(s, 1/2) · B(s + 1/2, 1/2) = π / s`.
 
-v3: beyond (cf. l. 6441–6442) -/
+v3: beyond (cf. l. 6883–6884) -/
 theorem betaIntegral_mul_betaIntegral_half {s : ℂ} (hs : 0 < s.re) :
     betaIntegral s (1 / 2) * betaIntegral (s + 1 / 2) (1 / 2) = π / s := by
   have hh : (0 : ℝ) < (1 / 2 : ℂ).re := by norm_num

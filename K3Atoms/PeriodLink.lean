@@ -809,7 +809,7 @@ theorem circleIntegral_one (h : ℂ → ℂ) :
 `∮_circle h dz/y = (2i/κ) ∫_{c−r}^{c+r} k(x) dx / √(r² − (x − c)²)`, the integrand being
 integrable (with the endpoint singularities `(x − c ∓ r)^{−1/2}`).
 
-v3: beyond (cf. l. 4596–4602) -/
+v3: beyond (cf. l. 4740–4746) -/
 theorem circle_collapse (h : ℂ → ℂ) (hh : DifferentiableOn ℂ h (Metric.ball (D.c : ℂ) D.d)) :
     IntervalIntegrable (fun x : ℝ ↦ h x / psqrt (D.ℓ x) / (√(D.r ^ 2 - (x - D.c) ^ 2) : ℂ))
         volume (D.c - D.r) (D.c + D.r) ∧
@@ -869,7 +869,7 @@ def Qr (e₁ e₂ e₃ x : ℝ) : ℝ := (x - e₁) * (x - e₂) * (x - e₃)
 /-- **Cycle `A` collapses onto `[e₁, e₂]`** (where `Q > 0`): for `h` entire with real values
 `m(x)` on `ℝ`, `∮_A h dz/y = 2 ∫_{e₁}^{e₂} m(x) dx/√Q(x)`, the integrand being integrable.
 
-v3: l. 4596–4602 -/
+v3: l. 4740–4746 -/
 theorem cycleA_collapse (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (h : ℂ → ℂ) (hh : Differentiable ℂ h)
     (m : ℝ → ℝ) (hm : ∀ x : ℝ, h x = m x) :
@@ -902,7 +902,7 @@ theorem cycleA_collapse (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
 /-- **Cycle `B` collapses onto `[e₂, e₃]`** (where `Q < 0`): for `h` entire with real values
 `m(x)` on `ℝ`, `∮_B h dz/y = 2i ∫_{e₂}^{e₃} m(x) dx/√(−Q(x))`, the integrand being integrable.
 
-v3: l. 4596–4602 -/
+v3: l. 4740–4746 -/
 theorem cycleB_collapse (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (h : ℂ → ℂ) (hh : Differentiable ℂ h)
     (m : ℝ → ℝ) (hm : ∀ x : ℝ, h x = m x) :
@@ -945,26 +945,26 @@ variable {Q : ℂ[X]} {e₁ e₂ e₃ : ℝ}
 
 /-- `A(γ) = ∮_γ dx/y` (§`subsec:det-qp`).
 
-v3: l. 4580–4581 -/
+v3: l. 4724–4725 -/
 noncomputable def perA {U : Set ℂ} (Y : Branch Q U) (γ : ClosedPath U) : ℂ :=
   pathIntegral γ (fun z ↦ 1 / Y.y z)
 
 /-- `B(γ) = ∮_γ x dx/y` (§`subsec:det-qp`).
 
-v3: l. 4580–4581 -/
+v3: l. 4724–4725 -/
 noncomputable def perB {U : Set ℂ} (Y : Branch Q U) (γ : ClosedPath U) : ℂ :=
   pathIntegral γ (fun z ↦ z / Y.y z)
 
 /-- `Z₂(γ) = ∮_γ s₂ dx`, with `s₂ = N₂/y⁵` (see `s2_eq`).
 
-v3: l. 4569–4570 -/
+v3: l. 4713–4714 -/
 noncomputable def perZ2 (a b : ℂ) {U : Set ℂ} (Y : Branch Q U) (γ : ClosedPath U) : ℂ :=
   pathIntegral γ (fun z ↦ (N2 a b).eval z / Y.y z ^ 5)
 
 /-- `s₂ = N₂/y⁵` is the paper's `s₂ = Q₀''/(8Q₀^{3/2}) − 5Q₀'²/(32Q₀^{5/2})`, with
 `Q₀^{1/2} = y`, `Q₀' = 3x² + a`, `Q₀'' = 6x`.
 
-v3: l. 4563–4566 -/
+v3: l. 4707–4710 -/
 theorem s2_eq {U : Set ℂ} (Y : Branch Q U) (a b : ℂ) (hQ : Q = cubic a b) {z : ℂ} (hz : z ∈ U) :
     (N2 a b).eval z / Y.y z ^ 5
       = 6 * z / (8 * Y.y z ^ 3) - 5 * (3 * z ^ 2 + a) ^ 2 / (32 * Y.y z ^ 5) := by
@@ -997,7 +997,7 @@ theorem disc_ne_zero_of_roots (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) (a
 /-- **eq. `eq:det-Z2red` in the paper's form**, for any branch and closed path, when `Δ ≠ 0`:
 `Z₂ = (a²/4Δ) A − (9b/8Δ) B`.
 
-v3: eq:det-Z2red, l. 4584 -/
+v3: eq:det-Z2red, l. 4728 -/
 theorem Z2red_paper {U : Set ℂ} (Y : Branch Q U) (a b : ℂ) (hQ : Q = cubic a b)
     (hΔ : disc a b ≠ 0) (γ : ClosedPath U) :
     perZ2 a b Y γ = a ^ 2 / (4 * disc a b) * perA Y γ - 9 * b / (8 * disc a b) * perB Y γ := by
@@ -1010,7 +1010,7 @@ theorem Z2red_paper {U : Set ℂ} (Y : Branch Q U) (a b : ℂ) (hQ : Q = cubic a
 /-- **eq. `eq:det-Z2red` on the real three-root locus**, on the explicit cycles `A`
 (around `[e₁, e₂]`) and `B` (around `[e₂, e₃]`), with `Δ ≠ 0` derived from the roots.
 
-v3: eq:det-Z2red, l. 4584; l. 4596–4602 -/
+v3: eq:det-Z2red, l. 4728; l. 4740–4746 -/
 theorem Z2red_paper_AB (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) (a b : ℂ) (hc : Q = cubic a b)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     (let D := cycleA h₁₂ h₂₃ hQ
@@ -1028,7 +1028,7 @@ theorem Z2red_paper_AB (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃) (a b : �
 `A(γ_B) = 2i∫_{e₂}^{e₃} dx/√(−Q)`, `B(γ_B) = 2i∫_{e₂}^{e₃} x dx/√(−Q)`,
 all four integrands being integrable on their intervals.
 
-v3: l. 4596–4602 -/
+v3: l. 4740–4746 -/
 theorem periods_AB_real (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     (let D := cycleA h₁₂ h₂₃ hQ
@@ -1200,7 +1200,7 @@ theorem deformed_sq {U : Set ℂ} (Y : Branch Q U) (a b : ℂ) (hQ : Q = cubic a
 `1 + δ/y²`, so `Z0` is the analytically continued period only for `(a′, b′)` close enough to
 `(a, b)` that `1 + δ/y²` stays off the cut along `γ`; only derivatives at `(a, b)` are used.
 
-v3: l. 4568–4570 -/
+v3: l. 4712–4714 -/
 noncomputable def Z0 {U : Set ℂ} (Y : Branch Q U) (γ : ClosedPath U) (a b a' b' : ℂ) : ℂ :=
   pathIntegral γ (yDef Y a b a' b')
 
@@ -1218,7 +1218,7 @@ derivative: `a′ = a` frozen).
 v3-note: Partial derivative at the base point (the total differential is `hasFDerivAt_Z0`).
 `a, b` label the base point; no hypothesis `Q = x³ + ax + b`.
 
-v3: l. 4589; l. 6375–6377 -/
+v3: l. 4733; l. 6816–6818 -/
 theorem hasDerivAt_Z0_b {U : Set ℂ} (Y : Branch Q U) (γ : ClosedPath U) (a b : ℂ) :
     HasDerivAt (fun b' ↦ Z0 Y γ a b a b') (perA Y γ / 2) b := by
   have hφ : ContinuousOn (fun z ↦ 1 / Y.y z ^ 2) U := by
@@ -1246,7 +1246,7 @@ joint derivative in `(a′, b′)` is `hasFDerivAt_Z0`).
 v3-note: Partial derivative at the base point (the total differential is `hasFDerivAt_Z0`).
 `a, b` label the base point; no hypothesis `Q = x³ + ax + b`.
 
-v3: l. 4589; l. 6404–6406 -/
+v3: l. 4733; l. 6846–6848 -/
 theorem hasDerivAt_Z0_a {U : Set ℂ} (Y : Branch Q U) (γ : ClosedPath U) (a b : ℂ) :
     HasDerivAt (fun a' ↦ Z0 Y γ a b a' b) (perB Y γ / 2) a := by
   have hφ : ContinuousOn (fun z ↦ z / Y.y z ^ 2) U := by
@@ -1276,7 +1276,7 @@ the shifts `a′ − a`, `b′ − b`, so `a, b` only label the base point; with
 v3-note: Partial derivatives at the base point (the total differential is `hasFDerivAt_Z0`).
 `a, b` label the base point; no hypothesis `Q = x³ + ax + b`.
 
-v3: l. 4589; l. 4602–4603 -/
+v3: l. 4733; l. 4746–4747 -/
 theorem two_deriv_Z0 {U : Set ℂ} (Y : Branch Q U) (γ : ClosedPath U) (a b : ℂ) :
     2 * deriv (fun b' ↦ Z0 Y γ a b a b') b = perA Y γ ∧
       2 * deriv (fun a' ↦ Z0 Y γ a b a' b) a = perB Y γ := by
@@ -1417,7 +1417,7 @@ Fréchet derivative `dZ₀ = ½ B da + ½ A db` (`A = perA`, `B = perB`). The pa
 v3-note: At the base point `(a, b)` (the only point where `Z0`, built from a principal root, is
 claimed to be the period); `a, b` label the base point, no hypothesis `Q = x³ + ax + b`.
 
-v3: l. 6404–6406; l. 4589 -/
+v3: l. 6846–6848; l. 4733 -/
 theorem hasFDerivAt_Z0 {U : Set ℂ} (Y : Branch Q U) (γ : ClosedPath U) (a b : ℂ) :
     HasFDerivAt (fun p : ℂ × ℂ ↦ Z0 Y γ a b p.1 p.2)
       ((perB Y γ / 2) • ContinuousLinearMap.fst ℂ ℂ ℂ

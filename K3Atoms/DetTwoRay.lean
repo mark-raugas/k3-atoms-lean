@@ -7,8 +7,8 @@ import K3Atoms.LevinNear
 /-!
 # The two-ray indicator of the determinant's canonical product
 
-Formalizes Lemma `lem:det-tworay` (v3: lem:det-tworay, l. 5203) and Remark `rem:det-oneray`
-(v3: rem:det-oneray, l. 5252) of arXiv:2608.12191: for `ρ = 5/4`, a genus-one canonical product
+Formalizes Lemma `lem:det-tworay` (v3: lem:det-tworay, l. 5470) and Remark `rem:det-oneray`
+(v3: rem:det-oneray, l. 5519) of arXiv:2608.12191: for `ρ = 5/4`, a genus-one canonical product
 `P` with zeros on the rays `arg a = π` and `arg a = 3π/5`, of counting function
 `n(r) = c r^ρ (1 + o(1))` on each, has completely regular growth with the three-arc indicator
 `h = A` on `[0, 3π/5]`, `A + C` on `[3π/5, π]`, `C` on `[π, 2π]`,
@@ -76,13 +76,13 @@ noncomputable def twoRayZeros (t₁ t₂ : ℕ → ℝ) : ℕ ⊕ ℕ → ℂ :=
 
 /-- The genus-one canonical product with zeros on the two rays `arg a = π`, `arg a = 3π/5`.
 
-v3: lem:det-tworay, l. 5203 -/
+v3: lem:det-tworay, l. 5470 -/
 noncomputable def twoRayProduct (t₁ t₂ : ℕ → ℝ) (z : ℂ) : ℂ :=
   ∏' i, weierstrassFactor 1 (z / twoRayZeros t₁ t₂ i)
 
 /-- **The two-ray canonical product is the product of the single-ray ones.**
 
-v3: beyond (cf. lem:det-tworay, l. 5203; l. 5234) -/
+v3: beyond (cf. lem:det-tworay, l. 5470; l. 5271) -/
 theorem twoRayProduct_eq_mul {ρ c : ℝ} {t₁ t₂ : ℕ → ℝ} (h₁ : RegularDensity ρ c t₁)
     (h₂ : RegularDensity ρ c t₂) (hρ0 : 0 < ρ) (hρ2 : ρ < 2) :
     twoRayProduct t₁ t₂ = rayProduct t₁ Real.pi * rayProduct t₂ (3 * Real.pi / 5) := by
@@ -113,7 +113,7 @@ theorem sin_three_pi_div_four : Real.sin (3 * Real.pi / 4) = √2 / 2 := by
 
 /-- **The prefactor**: for `ρ = 5/4`, `πc / sin πρ = −β/√2` with `β = 2πc`.
 
-v3: lem:det-tworay, l. 5203; l. 5234–5235 -/
+v3: lem:det-tworay, l. 5470; l. 5271–5272 -/
 theorem prefactor_eq (c : ℝ) :
     Real.pi * c / Real.sin (Real.pi * (5 / 4)) = -(2 * Real.pi * c / √2) := by
   rw [sin_five_pi_div_four]
@@ -122,7 +122,7 @@ theorem prefactor_eq (c : ℝ) :
 
 /-- Proof table, row 1 and 2, `h_π`: `h_π = −(β/√2) cos u` on `0 ≤ θ ≤ π`.
 
-v3: lem:det-tworay, l. 5203; l. 5236–5248 -/
+v3: lem:det-tworay, l. 5470; l. 5273–5285 -/
 theorem rayIndicator_pi_of_mem_Icc_zero_pi (c : ℝ) {θ : ℝ} (hθ : θ ∈ Icc 0 Real.pi) :
     rayIndicator (5 / 4) c Real.pi θ = -(2 * Real.pi * c / √2) * Real.cos (5 / 4 * θ) := by
   rw [rayIndicator_of_mem_Icc_sub ⟨by linarith [hθ.1, Real.pi_pos], hθ.2⟩, prefactor_eq]
@@ -130,7 +130,7 @@ theorem rayIndicator_pi_of_mem_Icc_zero_pi (c : ℝ) {θ : ℝ} (hθ : θ ∈ Ic
 
 /-- Proof table, row 3, `h_π`: `h_π = −(β/√2) sin u` on `π ≤ θ ≤ 2π`.
 
-v3: lem:det-tworay, l. 5203; l. 5236–5248 -/
+v3: lem:det-tworay, l. 5470; l. 5273–5285 -/
 theorem rayIndicator_pi_of_mem_Icc_pi_two_pi (c : ℝ) {θ : ℝ}
     (hθ : θ ∈ Icc Real.pi (2 * Real.pi)) :
     rayIndicator (5 / 4) c Real.pi θ = -(2 * Real.pi * c / √2) * Real.sin (5 / 4 * θ) := by
@@ -141,7 +141,7 @@ theorem rayIndicator_pi_of_mem_Icc_pi_two_pi (c : ℝ) {θ : ℝ}
 
 /-- Proof table, row 1, `h_{3π/5}`: `h_{3π/5} = (β/√2) sin u` on `0 ≤ θ ≤ 3π/5`.
 
-v3: lem:det-tworay, l. 5203; l. 5236–5248 -/
+v3: lem:det-tworay, l. 5470; l. 5273–5285 -/
 theorem rayIndicator_three_pi_div_five_of_mem_Icc_zero (c : ℝ) {θ : ℝ}
     (hθ : θ ∈ Icc 0 (3 * Real.pi / 5)) :
     rayIndicator (5 / 4) c (3 * Real.pi / 5) θ =
@@ -153,7 +153,7 @@ theorem rayIndicator_three_pi_div_five_of_mem_Icc_zero (c : ℝ) {θ : ℝ}
 
 /-- Proof table, rows 2 and 3, `h_{3π/5}`: `h_{3π/5} = −(β/√2) cos u` on `3π/5 ≤ θ ≤ 2π`.
 
-v3: lem:det-tworay, l. 5203; l. 5236–5248 -/
+v3: lem:det-tworay, l. 5470; l. 5273–5285 -/
 theorem rayIndicator_three_pi_div_five_of_mem_Icc (c : ℝ) {θ : ℝ}
     (hθ : θ ∈ Icc (3 * Real.pi / 5) (2 * Real.pi)) :
     rayIndicator (5 / 4) c (3 * Real.pi / 5) θ =
@@ -166,18 +166,18 @@ theorem rayIndicator_three_pi_div_five_of_mem_Icc (c : ℝ) {θ : ℝ}
 
 /-- `A(θ) = β cos (5θ/4 − 3π/4)`.
 
-v3: eq:det-threearc, l. 5209 -/
+v3: eq:det-threearc, l. 5476 -/
 noncomputable def arcA (β θ : ℝ) : ℝ := β * Real.cos (5 / 4 * θ - 3 * Real.pi / 4)
 
 /-- `C(θ) = β cos (5θ/4 − 5π/4)`.
 
-v3: eq:det-threearc, l. 5209 -/
+v3: eq:det-threearc, l. 5476 -/
 noncomputable def arcC (β θ : ℝ) : ℝ := β * Real.cos (5 / 4 * θ - 5 * Real.pi / 4)
 
 /-- **The three-arc indicator** eq. `eq:det-threearc` on `[0, 2π)`, extended `2π`-periodically:
 `A` on `[0, 3π/5]`, `A + C` on `(3π/5, π]`, `C` on `(π, 2π)`.
 
-v3: eq:det-threearc, l. 5209 -/
+v3: eq:det-threearc, l. 5476 -/
 noncomputable def threeArc (β θ : ℝ) : ℝ :=
   let x := toIcoMod Real.two_pi_pos 0 θ
   if x ≤ 3 * Real.pi / 5 then arcA β x
@@ -185,7 +185,7 @@ noncomputable def threeArc (β θ : ℝ) : ℝ :=
 
 /-- First arc: `h_π + h_{3π/5} = A` on `0 ≤ θ ≤ 3π/5`.
 
-v3: lem:det-tworay, l. 5203; l. 5249 -/
+v3: lem:det-tworay, l. 5470; l. 5286 -/
 theorem arc_sum_one (c : ℝ) {θ : ℝ} (hθ : θ ∈ Icc 0 (3 * Real.pi / 5)) :
     rayIndicator (5 / 4) c Real.pi θ + rayIndicator (5 / 4) c (3 * Real.pi / 5) θ =
       arcA (2 * Real.pi * c) θ := by
@@ -199,7 +199,7 @@ theorem arc_sum_one (c : ℝ) {θ : ℝ} (hθ : θ ∈ Icc 0 (3 * Real.pi / 5)) 
 
 /-- Second arc: `h_π + h_{3π/5} = A + C` on `3π/5 ≤ θ ≤ π`.
 
-v3: lem:det-tworay, l. 5203; l. 5249 -/
+v3: lem:det-tworay, l. 5470; l. 5286 -/
 theorem arc_sum_two (c : ℝ) {θ : ℝ} (hθ : θ ∈ Icc (3 * Real.pi / 5) Real.pi) :
     rayIndicator (5 / 4) c Real.pi θ + rayIndicator (5 / 4) c (3 * Real.pi / 5) θ =
       arcA (2 * Real.pi * c) θ + arcC (2 * Real.pi * c) θ := by
@@ -214,7 +214,7 @@ theorem arc_sum_two (c : ℝ) {θ : ℝ} (hθ : θ ∈ Icc (3 * Real.pi / 5) Rea
 
 /-- Third arc: `h_π + h_{3π/5} = C` on `π ≤ θ ≤ 2π`.
 
-v3: lem:det-tworay, l. 5203; l. 5249 -/
+v3: lem:det-tworay, l. 5470; l. 5286 -/
 theorem arc_sum_three (c : ℝ) {θ : ℝ} (hθ : θ ∈ Icc Real.pi (2 * Real.pi)) :
     rayIndicator (5 / 4) c Real.pi θ + rayIndicator (5 / 4) c (3 * Real.pi / 5) θ =
       arcC (2 * Real.pi * c) θ := by
@@ -228,7 +228,7 @@ theorem arc_sum_three (c : ℝ) {θ : ℝ} (hθ : θ ∈ Icc Real.pi (2 * Real.p
 
 /-- **The indicators add up to the three-arc formula**, for every `θ`.
 
-v3: lem:det-tworay, l. 5203; l. 5234–5249 -/
+v3: lem:det-tworay, l. 5470; l. 5271–5286 -/
 theorem rayIndicator_add_eq_threeArc (c : ℝ) :
     (fun θ ↦ rayIndicator (5 / 4) c Real.pi θ) +
         (fun θ ↦ rayIndicator (5 / 4) c (3 * Real.pi / 5) θ) =
@@ -247,7 +247,7 @@ theorem rayIndicator_add_eq_threeArc (c : ℝ) :
 
 /-- `h(0) = −β/√2`.
 
-v3: lem:det-tworay, l. 5203 -/
+v3: lem:det-tworay, l. 5470 -/
 theorem threeArc_zero (β : ℝ) : threeArc β 0 = -(β / √2) := by
   have h0 : toIcoMod Real.two_pi_pos 0 0 = 0 := (toIcoMod_eq_self _).2
     ⟨le_rfl, by linarith [Real.pi_pos]⟩
@@ -259,7 +259,7 @@ theorem threeArc_zero (β : ℝ) : threeArc β 0 = -(β / √2) := by
 
 /-- `h(π) = β`.
 
-v3: lem:det-tworay, l. 5203 -/
+v3: lem:det-tworay, l. 5470 -/
 theorem threeArc_pi (β : ℝ) : threeArc β Real.pi = β := by
   have h0 : toIcoMod Real.two_pi_pos 0 Real.pi = Real.pi := (toIcoMod_eq_self _).2
     ⟨Real.pi_pos.le, by linarith [Real.pi_pos]⟩
@@ -272,7 +272,7 @@ theorem threeArc_pi (β : ℝ) : threeArc β Real.pi = β := by
 /-- **Consistency**: the three-arc formula is continuous on the circle, as every indicator is
 (Levin, Ch. I §16): `C(3π/5) = 0`, `A(π) = 0`, and `C(2π) = A(0)`.
 
-v3: beyond (cf. eq:det-threearc, l. 5209) -/
+v3: beyond (cf. eq:det-threearc, l. 5476) -/
 theorem threeArc_continuous_at_seams (β : ℝ) :
     arcC β (3 * Real.pi / 5) = 0 ∧ arcA β Real.pi = 0 ∧ arcC β (2 * Real.pi) = arcA β 0 := by
   refine ⟨?_, ?_, ?_⟩
@@ -290,7 +290,7 @@ theorem threeArc_continuous_at_seams (β : ℝ) :
 (the single-ray theorem off the zero ray, `K3Atoms.LevinSingleRay`, for each factor; there the
 logarithms add without any product theorem).
 
-v3: lem:det-tworay, l. 5203; l. 5234–5249
+v3: lem:det-tworay, l. 5470; l. 5271–5286
 v3-note: The formula off the two zero rays, by the off-ray single-ray theorem alone; the full
 lemma (completely regular growth, all `θ`, including `h(π) = β`) is `det_tworay`. -/
 theorem indicator_twoRayProduct_of_off_rays {c : ℝ} {t₁ t₂ : ℕ → ℝ}
@@ -316,7 +316,7 @@ theorem indicator_twoRayProduct_of_off_rays {c : ℝ} {t₁ t₂ : ℕ → ℝ}
 
 /-- **`h(0) = −β/√2`, unconditionally**: the positive axis is off both zero rays.
 
-v3: lem:det-tworay, l. 5203; l. 5222 -/
+v3: lem:det-tworay, l. 5470; l. 5259 -/
 theorem indicator_twoRayProduct_zero {c : ℝ} {t₁ t₂ : ℕ → ℝ}
     (h₁ : RegularDensity (5 / 4) c t₁) (h₂ : RegularDensity (5 / 4) c t₂) :
     indicator (twoRayProduct t₁ t₂) (5 / 4) 0 = ((-(2 * Real.pi * c / √2) : ℝ) : EReal) := by
@@ -334,7 +334,7 @@ the zero ray this is `K3Atoms.LevinSingleRay.tendstoUniformlyOn_log_norm_rayProd
 it is `K3Atoms.LevinIndicator.indicator_rayProduct_self`; near the ray it is
 `K3Atoms.LevinNear.single_ray_near`.
 
-v3: lem:det-tworay, l. 5203; l. 5226–5234 -/
+v3: lem:det-tworay, l. 5470; l. 5263–5271 -/
 theorem single_ray {ρ c : ℝ} {t : ℕ → ℝ} (hρ1 : 1 < ρ)
     (hρ2 : ρ < 2) (h : RegularDensity ρ c t) (ψ : ℝ) :
     IsCRG (rayProduct t ψ) ρ (rayIndicator ρ c ψ) := by
@@ -372,7 +372,7 @@ theorem single_ray {ρ c : ℝ} {t : ℕ → ℝ} (hρ1 : 1 < ρ)
 `arg a = π` and `arg a = 3π/5`, of counting function `c r^{5/4} (1 + o(1))` on each, has
 completely regular growth with the three-arc indicator eq. `eq:det-threearc`, `β = 2πc`.
 
-v3: lem:det-tworay, l. 5203; l. 5234–5249 -/
+v3: lem:det-tworay, l. 5470; l. 5271–5286 -/
 theorem det_tworay {c : ℝ} {t₁ t₂ : ℕ → ℝ}
     (h₁ : RegularDensity (5 / 4) c t₁) (h₂ : RegularDensity (5 / 4) c t₂) :
     IsCRG (twoRayProduct t₁ t₂) (5 / 4) (threeArc (2 * Real.pi * c)) := by
@@ -384,7 +384,7 @@ theorem det_tworay {c : ℝ} {t₁ t₂ : ℕ → ℝ}
 
 /-- **`h(0) = −β/√2` and `h(π) = β`** for the indicator of the two-ray product.
 
-v3: lem:det-tworay, l. 5203; l. 5222 -/
+v3: lem:det-tworay, l. 5470; l. 5259 -/
 theorem det_tworay_values {c : ℝ} {t₁ t₂ : ℕ → ℝ}
     (h₁ : RegularDensity (5 / 4) c t₁) (h₂ : RegularDensity (5 / 4) c t₂) :
     indicator (twoRayProduct t₁ t₂) (5 / 4) 0 = ((-(2 * Real.pi * c / √2) : ℝ) : EReal) ∧
@@ -397,7 +397,7 @@ theorem det_tworay_values {c : ℝ} {t₁ t₂ : ℕ → ℝ}
 /-- The resonance family alone (zeros on `arg a = π`) has completely regular growth with indicator
 `h_π` (Levin's single-ray theorem, `single_ray`).
 
-v3: rem:det-oneray, l. 5252 -/
+v3: rem:det-oneray, l. 5519 -/
 theorem oneray {c : ℝ} {t : ℕ → ℝ}
     (h : RegularDensity (5 / 4) c t) :
     IsCRG (rayProduct t Real.pi) (5 / 4) (rayIndicator (5 / 4) c Real.pi) :=
@@ -405,14 +405,14 @@ theorem oneray {c : ℝ} {t : ℕ → ℝ}
 
 /-- `h_π(0) = −β/√2`.
 
-v3: rem:det-oneray, l. 5252 -/
+v3: rem:det-oneray, l. 5519 -/
 theorem oneray_pi_zero (c : ℝ) :
     rayIndicator (5 / 4) c Real.pi 0 = -(2 * Real.pi * c / √2) := by
   rw [rayIndicator_pi_of_mem_Icc_zero_pi c ⟨le_rfl, Real.pi_pos.le⟩]; simp
 
 /-- `h_π(π) = β/2`.
 
-v3: rem:det-oneray, l. 5252 -/
+v3: rem:det-oneray, l. 5519 -/
 theorem oneray_pi_pi (c : ℝ) : rayIndicator (5 / 4) c Real.pi Real.pi = 2 * Real.pi * c / 2 := by
   rw [rayIndicator_pi_of_mem_Icc_zero_pi c ⟨Real.pi_pos.le, le_rfl⟩,
     show 5 / 4 * Real.pi = 5 * Real.pi / 4 by ring, cos_five_pi_div_four]
@@ -421,13 +421,13 @@ theorem oneray_pi_pi (c : ℝ) : rayIndicator (5 / 4) c Real.pi Real.pi = 2 * Re
 
 /-- `h_{3π/5}(0) = 0`.
 
-v3: rem:det-oneray, l. 5252 -/
+v3: rem:det-oneray, l. 5519 -/
 theorem oneray_reflected_zero (c : ℝ) : rayIndicator (5 / 4) c (3 * Real.pi / 5) 0 = 0 := by
   rw [rayIndicator_three_pi_div_five_of_mem_Icc_zero c ⟨le_rfl, by positivity⟩]; simp
 
 /-- `h_{3π/5}(π) = β/2`.
 
-v3: rem:det-oneray, l. 5252 -/
+v3: rem:det-oneray, l. 5519 -/
 theorem oneray_reflected_pi (c : ℝ) :
     rayIndicator (5 / 4) c (3 * Real.pi / 5) Real.pi = 2 * Real.pi * c / 2 := by
   rw [rayIndicator_three_pi_div_five_of_mem_Icc c
@@ -440,7 +440,7 @@ theorem oneray_reflected_pi (c : ℝ) :
 the reflected family (`h_π(0) + h_{3π/5}(0) = h_π(0)`), while along the zero ray the corner height
 `h(π) = β` is twice the one-ray value `h_π(π) = β/2`.
 
-v3: rem:det-oneray, l. 5252 -/
+v3: rem:det-oneray, l. 5519 -/
 theorem oneray_comparison (c : ℝ) :
     threeArc (2 * Real.pi * c) 0 = rayIndicator (5 / 4) c Real.pi 0 ∧
       threeArc (2 * Real.pi * c) Real.pi = 2 * rayIndicator (5 / 4) c Real.pi Real.pi := by
@@ -450,7 +450,7 @@ theorem oneray_comparison (c : ℝ) :
 /-- **The positive axis, unconditionally**: the resonance family alone has indicator
 `h_π(0) = −β/√2` at `θ = 0`, the same as the two-ray product (`indicator_twoRayProduct_zero`).
 
-v3: rem:det-oneray, l. 5252 -/
+v3: rem:det-oneray, l. 5519 -/
 theorem indicator_oneray_zero {c : ℝ} {t : ℕ → ℝ} (h : RegularDensity (5 / 4) c t) :
     indicator (rayProduct t Real.pi) (5 / 4) 0 = ((-(2 * Real.pi * c / √2) : ℝ) : EReal) := by
   rw [LevinSingleRay.indicator_rayProduct h (by norm_num) (by norm_num), oneray_pi_zero]

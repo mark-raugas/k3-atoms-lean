@@ -3,14 +3,14 @@ import Mathlib
 /-!
 # Quantum periods of the cubic oscillator: the Z₂ and Z₄ reductions
 
-Supports §`subsec:det-qp` (v3: subsec:det-qp, l. 4557) of arXiv:2608.12191:
+Supports §`subsec:det-qp` (v3: subsec:det-qp, l. 4701) of arXiv:2608.12191:
 
 * the Riccati/WKB recursion `Q₀ = ħ P' + P²`, `s₂ = Q₀''/(8 Q₀^{3/2}) − 5 Q₀'²/(32 Q₀^{5/2})`
-  (v3: l. 4559–4566);
-* eq. `eq:det-Z2red` (v3: eq:det-Z2red, l. 4584): `Z₂ = (a²/(4Δ)) A − (9b/(8Δ)) B`;
-* the `Z₄` reduction (v3: l. 5058–5062):
+  (v3: l. 4703–4710);
+* eq. `eq:det-Z2red` (v3: eq:det-Z2red, l. 4728): `Z₂ = (a²/(4Δ)) A − (9b/(8Δ)) B`;
+* the `Z₄` reduction (v3: l. 5258–5262):
   `Δ³ α₄ = −(63/640) a b (788 a³ − 2457 b²)`, `Δ³ β₄ = −(21/320) a² (308 a³ − 5697 b²)`;
-* the footnote (v3: l. 5063–5071) comparing the coefficient `2457` of `b²` in `α₄` with the
+* the footnote (v3: l. 5263–5271) comparing the coefficient `2457` of `b²` in `α₄` with the
   value `2467` in Ito–Mariño–Shu (A.21): only `2457` admits a certificate.
 
 Conventions: `Q = x³ + a x + b`, `y² = Q`, `Δ = 4a³ + 27b²`, and
@@ -40,7 +40,7 @@ Conventions: `Q = x³ + a x + b`, `y² = Q`, `Δ = 4a³ + 27b²`, and
    `Z4_coeffs_unique`), and the IMS value `2467` admits no certificate whenever
    `Δ ≠ 0` and `a b ≠ 0` (`Z4_no_certificate_2467`). On the symmetric slice `b = 0`:
    `Z₂ = A/(16a)` and `Z₄ = −(1617/5120) a^{−4} B` at the level of coefficients
-   (`Z2_symmetric_slice`, `Z4_symmetric_slice`) (v3: l. 4638; l. 5072–5074); the
+   (`Z2_symmetric_slice`, `Z4_symmetric_slice`) (v3: l. 4796; l. 5272–5274); the
    period-level statements are `Periods.Z2_slice_period`, `Periods.Z4_slice_period`.
    Uniqueness is relative to the Griffiths–Dwork ansatz (exact part `d(R/y^e)` with `R`
    polynomial), not the cohomological independence of `dx/y`, `x dx/y`.
@@ -84,12 +84,12 @@ variable {K : Type*} [Field K]
 
 /-- The cubic `Q = x³ + a x + b`.
 
-v3: l. 4120 -/
+v3: l. 4254 -/
 noncomputable def cubic (a b : K) : K[X] := X ^ 3 + C a * X + C b
 
 /-- The discriminant `Δ = 4a³ + 27b²` (paper's normalisation).
 
-v3: l. 4129 -/
+v3: l. 4263 -/
 def disc (a b : K) : K := 4 * a ^ 3 + 27 * b ^ 2
 
 /-- Griffiths–Dwork operator: `d(R / y^e) = gdOp e R / y^(e+2)` where `y² = Q`. -/
@@ -182,24 +182,24 @@ noncomputable def dP4 (a b : K) : K[X] :=
 
 /-- `Δ Z₂ = α₂ A + β₂ B` (eq. `det-Z2red`).
 
-v3: eq:det-Z2red, l. 4584 -/
+v3: eq:det-Z2red, l. 4728 -/
 def alpha2 (a _b : K) : K := a ^ 2 / 4
 /-- `Δ Z₂ = α₂ A + β₂ B` (eq. `det-Z2red`).
 
-v3: eq:det-Z2red, l. 4584 -/
+v3: eq:det-Z2red, l. 4728 -/
 def beta2 (_a b : K) : K := -(9 / 8) * b
 
 /-- `Δ³ α₄` as printed in the paper: coefficient `2457`.
 
-v3: l. 5058–5062 -/
+v3: l. 5258–5262 -/
 def alpha4 (a b : K) : K := -(63 / 640) * a * b * (788 * a ^ 3 - 2457 * b ^ 2)
 /-- `Δ³ β₄`.
 
-v3: l. 5058–5062 -/
+v3: l. 5258–5262 -/
 def beta4 (a b : K) : K := -(21 / 320) * a ^ 2 * (308 * a ^ 3 - 5697 * b ^ 2)
 /-- The value printed in Ito–Mariño–Shu (A.21): coefficient `2467`.
 
-v3: l. 5063–5065 -/
+v3: l. 5263–5265 -/
 def alpha4IMS (a b : K) : K := -(63 / 640) * a * b * (788 * a ^ 3 - 2467 * b ^ 2)
 
 end Defs
@@ -284,7 +284,7 @@ variable {K : Type*} [Field K] [CharZero K] (a b : K)
 
 /-- Order `ħ¹`: `2 y s₁ = −s₀' = −Q'/(2y)`, i.e. `N₁ = −Q'/4`.
 
-v3: l. 4562 -/
+v3: l. 4706 -/
 theorem N1_eq : N1 a = C (-1 / 4) * derivative (cubic a b) := by
   apply Polynomial.funext; intro x
   simp [N1, cubic, derivative_pow]
@@ -292,7 +292,7 @@ theorem N1_eq : N1 a = C (-1 / 4) * derivative (cubic a b) := by
 
 /-- Order `ħ²` (paper: `s₂ = Q''/(8Q^{3/2}) − 5Q'²/(32Q^{5/2})`).
 
-v3: l. 4560–4566 -/
+v3: l. 4704–4710 -/
 theorem riccati_N2 : C 2 * N2 a b = -gdOp a b 2 (N1 a) - N1 a * N1 a := by
   apply Polynomial.funext; intro x
   simp [N1, N2, gdOp, cubic, derivative_pow]
@@ -300,7 +300,7 @@ theorem riccati_N2 : C 2 * N2 a b = -gdOp a b 2 (N1 a) - N1 a * N1 a := by
 
 /-- The closed form of `s₂` printed in the paper: `N₂ = (4 Q Q'' − 5 Q'²)/32`.
 
-v3: l. 4563–4566 -/
+v3: l. 4707–4710 -/
 theorem N2_eq_paper : N2 a b =
     C (1 / 32) * (C 4 * cubic a b * derivative (derivative (cubic a b))
       - C 5 * derivative (cubic a b) ^ 2) := by
@@ -310,7 +310,7 @@ theorem N2_eq_paper : N2 a b =
 
 /-- Order `ħ³`.
 
-v3: l. 4594–4596 -/
+v3: l. 4738–4740 -/
 theorem riccati_N3 :
     C 2 * N3 a b = -gdOp a b 5 (N2 a b) - (N1 a * N2 a b + N2 a b * N1 a) := by
   apply Polynomial.funext; intro x
@@ -319,7 +319,7 @@ theorem riccati_N3 :
 
 /-- Order `ħ⁴`.
 
-v3: l. 4594–4596 -/
+v3: l. 4738–4740 -/
 theorem riccati_N4 :
     C 2 * N4 a b = -gdOp a b 8 (N3 a b)
       - (N1 a * N3 a b + N2 a b * N2 a b + N3 a b * N1 a) := by
@@ -348,7 +348,7 @@ theorem derivative_P4 : derivative (P4 a b) = dP4 a b := by
 /-- Griffiths–Dwork certificate for `Z₂` (eq. `det-Z2red`):
 `Δ N₂ = (α₂ + β₂ x) Q² + P₂' Q − (3/2) P₂ Q'`, i.e. `Δ s₂ dx = (α₂ + β₂ x) dx/y + d(P₂/y³)`.
 
-v3: eq:det-Z2red, l. 4584; l. 4591–4594 -/
+v3: eq:det-Z2red, l. 4728; l. 4735–4738 -/
 theorem Z2_certificate :
     C (disc a b) * N2 a b
       = (C (alpha2 a b) + C (beta2 a b) * X) * cubic a b ^ 2 + gdOp a b 3 (P2 a b) := by
@@ -359,7 +359,7 @@ theorem Z2_certificate :
 /-- Griffiths–Dwork certificate for `Z₄` with the paper's `2457`:
 `Δ³ N₄ = (α₄ + β₄ x) Q⁵ + P₄' Q − (9/2) P₄ Q'`.
 
-v3: l. 4591–4594; l. 5058–5062 -/
+v3: l. 4735–4738; l. 5258–5262 -/
 theorem Z4_certificate :
     C (disc a b ^ 3) * N4 a b
       = (C (alpha4 a b) + C (beta4 a b) * X) * cubic a b ^ 5 + gdOp a b 9 (P4 a b) := by
@@ -407,7 +407,7 @@ theorem lhsZ4_expand (α β : K) : (C α + C β * X) * cubic a b ^ 5 =
 /-- If `Δ ≠ 0`, then `(α + β x) dx/y = d(R/y³)` forces `α = β = 0` (within the
 Griffiths–Dwork ansatz, `R` polynomial).
 
-v3: l. 4594–4596 -/
+v3: l. 4738–4740 -/
 theorem gd_unique_Z2 (hΔ : disc a b ≠ 0) (α β : K) (R : K[X])
     (h : (C α + C β * X) * cubic a b ^ 2 = gdOp a b 3 R) : α = 0 ∧ β = 0 := by
   have hdeg : R.natDegree ≤ 5 := by
@@ -458,7 +458,7 @@ theorem gd_unique_Z2 (hΔ : disc a b ≠ 0) (α β : K) (R : K[X])
 /-- If `Δ ≠ 0`, then `(α + β x) dx/y = d(R/y⁹)` forces `α = β = 0` (within the
 Griffiths–Dwork ansatz, `R` polynomial).
 
-v3: l. 4594–4596; l. 5068–5071 -/
+v3: l. 4738–4740; l. 5268–5271 -/
 theorem gd_unique_Z4 (hΔ : disc a b ≠ 0) (α β : K) (R : K[X])
     (h : (C α + C β * X) * cubic a b ^ 5 = gdOp a b 9 R) : α = 0 ∧ β = 0 := by
   have hdeg : R.natDegree ≤ 14 := by
@@ -537,7 +537,7 @@ theorem gd_unique_Z4 (hΔ : disc a b ≠ 0) (α β : K) (R : K[X])
 /-- The `Z₂` reduction coefficients are forced when `Δ ≠ 0` (within the Griffiths–Dwork
 ansatz).
 
-v3: l. 4594–4596 -/
+v3: l. 4738–4740 -/
 theorem Z2_coeffs_unique (hΔ : disc a b ≠ 0) (α β : K) (P : K[X])
     (h : C (disc a b) * N2 a b = (C α + C β * X) * cubic a b ^ 2 + gdOp a b 3 P) :
     α = alpha2 a b ∧ β = beta2 a b := by
@@ -551,7 +551,7 @@ theorem Z2_coeffs_unique (hΔ : disc a b ≠ 0) (α β : K) (P : K[X])
 /-- The `Z₄` reduction coefficients are forced when `Δ ≠ 0` (within the Griffiths–Dwork
 ansatz): `Δ³ α₄` has the coefficient `2457`.
 
-v3: l. 5068–5071 -/
+v3: l. 5268–5271 -/
 theorem Z4_coeffs_unique (hΔ : disc a b ≠ 0) (α β : K) (P : K[X])
     (h : C (disc a b ^ 3) * N4 a b = (C α + C β * X) * cubic a b ^ 5 + gdOp a b 9 P) :
     α = alpha4 a b ∧ β = beta4 a b := by
@@ -565,7 +565,7 @@ theorem Z4_coeffs_unique (hΔ : disc a b ≠ 0) (α β : K) (P : K[X])
 /-- The value `2467` of Ito–Mariño–Shu (A.21) admits no Griffiths–Dwork certificate at any
 `(a, b)` with `Δ ≠ 0` and `a b ≠ 0`, whatever `β` and `P`.
 
-v3: l. 5068–5071 -/
+v3: l. 5268–5271 -/
 theorem Z4_no_certificate_2467 (hΔ : disc a b ≠ 0) (hab : a * b ≠ 0) :
     ¬ ∃ (β : K) (P : K[X]),
       C (disc a b ^ 3) * N4 a b = (C (alpha4IMS a b) + C β * X) * cubic a b ^ 5 + gdOp a b 9 P := by
@@ -579,7 +579,7 @@ theorem Z4_no_certificate_2467 (hΔ : disc a b ≠ 0) (hab : a * b ≠ 0) :
 /-- Symmetric slice `b = 0` of eq. `det-Z2red`: `Z₂ = A/(16a)`, as coefficients (the period
 statement is `Periods.Z2_slice_period`).
 
-v3: l. 4638; l. 5072–5074 -/
+v3: l. 4796; l. 5272–5274 -/
 theorem Z2_symmetric_slice (ha : a ≠ 0) :
     alpha2 a 0 / disc a 0 = 1 / (16 * a) ∧ beta2 a (0 : K) / disc a 0 = 0 := by
   refine ⟨?_, by simp [beta2]⟩
@@ -591,7 +591,7 @@ theorem Z2_symmetric_slice (ha : a ≠ 0) :
 `Z₄ = −(1617/5120) a^{−4} B`, as coefficients (the period statement is
 `Periods.Z4_slice_period`).
 
-v3: l. 5072–5073 -/
+v3: l. 5272–5273 -/
 theorem Z4_symmetric_slice (ha : a ≠ 0) :
     alpha4 a (0 : K) / disc a 0 ^ 3 = 0 ∧ beta4 a 0 / disc a 0 ^ 3 = -(1617 / 5120) / a ^ 4 := by
   refine ⟨by simp [alpha4], ?_⟩
@@ -640,14 +640,14 @@ variable {a b}
 
 /-- Order `ħ⁰` of `Q = ħ P' + P²`: `s₀² = Q`.
 
-v3: l. 4560–4562 -/
+v3: l. 4704–4706 -/
 theorem wkb_riccati_0 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
     wkb a b 0 x ^ 2 = (cubic a b).eval x :=
   Real.sq_sqrt hx.le
 
 /-- Order `ħ¹`: `s₀' + 2 s₀ s₁ = 0`.
 
-v3: l. 4560–4562 -/
+v3: l. 4704–4706 -/
 theorem wkb_riccati_1 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
     deriv (wkb a b 0) x + ∑ i ∈ Finset.range 2, wkb a b i x * wkb a b (1 - i) x = 0 := by
   have hd := ((cubic a b).hasDerivAt x).sqrt hx.ne'
@@ -661,7 +661,7 @@ theorem wkb_riccati_1 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
 
 /-- Order `ħ²`: `s₁' + 2 s₀ s₂ + s₁² = 0`.
 
-v3: l. 4560–4566 -/
+v3: l. 4704–4710 -/
 theorem wkb_riccati_2 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
     deriv (wkb a b 1) x + ∑ i ∈ Finset.range 3, wkb a b i x * wkb a b (2 - i) x = 0 := by
   have hd := hasDerivAt_div_sqrt_pow a b (N1 a) 2 hx
@@ -679,7 +679,7 @@ theorem wkb_riccati_2 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
 
 /-- Order `ħ³`: `s₂' + 2 s₀ s₃ + 2 s₁ s₂ = 0`.
 
-v3: l. 4594–4596 -/
+v3: l. 4738–4740 -/
 theorem wkb_riccati_3 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
     deriv (wkb a b 2) x + ∑ i ∈ Finset.range 4, wkb a b i x * wkb a b (3 - i) x = 0 := by
   have hd := hasDerivAt_div_sqrt_pow a b (N2 a b) 5 hx
@@ -697,7 +697,7 @@ theorem wkb_riccati_3 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
 
 /-- Order `ħ⁴`: `s₃' + 2 s₀ s₄ + 2 s₁ s₃ + s₂² = 0`.
 
-v3: l. 4594–4596 -/
+v3: l. 4738–4740 -/
 theorem wkb_riccati_4 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
     deriv (wkb a b 3) x + ∑ i ∈ Finset.range 5, wkb a b i x * wkb a b (4 - i) x = 0 := by
   have hd := hasDerivAt_div_sqrt_pow a b (N3 a b) 8 hx
@@ -718,7 +718,7 @@ theorem wkb_riccati_4 {x : ℝ} (hx : 0 < (cubic a b).eval x) :
 /-- `Δ s₂ = (α₂ + β₂ x)/y + d/dx (P₂ / y³)` on `{Q > 0}`: integrating over a cycle gives
 eq. `det-Z2red`.
 
-v3: eq:det-Z2red, l. 4584; l. 4591–4594 -/
+v3: eq:det-Z2red, l. 4728; l. 4735–4738 -/
 theorem Z2_exact_form {x : ℝ} (hx : 0 < (cubic a b).eval x) :
     disc a b * wkb a b 2 x
       = (alpha2 a b + beta2 a b * x) / √((cubic a b).eval x)
@@ -737,7 +737,7 @@ theorem Z2_exact_form {x : ℝ} (hx : 0 < (cubic a b).eval x) :
 
 /-- `Δ³ s₄ = (α₄ + β₄ x)/y + d/dx (P₄ / y⁹)` on `{Q > 0}` (coefficient `2457`).
 
-v3: l. 4591–4594; l. 5058–5062 -/
+v3: l. 4735–4738; l. 5258–5262 -/
 theorem Z4_exact_form {x : ℝ} (hx : 0 < (cubic a b).eval x) :
     disc a b ^ 3 * wkb a b 4 x
       = (alpha4 a b + beta4 a b * x) / √((cubic a b).eval x)

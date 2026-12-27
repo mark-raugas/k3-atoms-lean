@@ -44,7 +44,7 @@ imports `Mathlib`. The joint continuity of `(T, z) ↦ T z` on `GL⁺(2, ℝ) ×
 `Matrix.GLPos.continuous_toComplexEnd_apply`.
 
 Used in arXiv:2608.12191 (v3), Prop. `prop:natural-tail` (v3: beyond (cf. prop:natural-tail,
-l. 3049)), for `h̃_t · τ₀ → h̃_∞ · τ₀`, through `K3Atoms.NaturalTail.natural_tail_qc`.
+l. 3183)), for `h̃_t · τ₀ → h̃_∞ · τ₀`, through `K3Atoms.NaturalTail.natural_tail_qc`.
 
 ## References
 

@@ -4,7 +4,7 @@ import K3Atoms.LegendrePeriods
 /-!
 # The Legendre relation and eq. `eq:app-symp` for complex roots
 
-Supports, in arXiv:2608.12191 (v3), App. `app:det`, "The symplectic constant" (v3: l. 6402–6449),
+Supports, in arXiv:2608.12191 (v3), App. `app:det`, "The symplectic constant" (v3: l. 6844–6891),
 for complex `(a, b)` with `Δ ≠ 0`, extending `LegendrePeriods` (real three-root locus).
 
 ## Main definitions
@@ -229,12 +229,12 @@ theorem rad_lt {ρ : ℂ} (h : ‖ρ‖ < 1) : ‖ρ‖ * rad ρ < 1 := by
 /-- `F(ρ) = ∮_{|w|=s} dw/(w √(1 − w⁻²) √(1 − ρw))` for `|ρ| < 1` (any `1 < s < 1/|ρ|`,
 `F_eq_Fs`).
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 noncomputable def F (ρ : ℂ) : ℂ := Fs ρ (rad ρ)
 
 /-- `G(ρ) = ∮_{|w|=s} dw/(√(1 − w⁻²) √(1 − ρw))`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 noncomputable def G (ρ : ℂ) : ℂ := Gs ρ (rad ρ)
 
 /-- `F′(ρ)` (`hasDerivAt_F`). -/
@@ -465,7 +465,7 @@ theorem integral_exact_zero {ρ : ℂ} {s : ℝ} (hs : 1 < s) (h : ‖ρ‖ * s 
 
 /-- **Picard–Fuchs, first equation**: `(1 − ρ²) F′(ρ) = (ρF(ρ) − G(ρ))/2` for `|ρ| < 1`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem pf_F {ρ : ℂ} (hρ : ‖ρ‖ < 1) : (1 - ρ ^ 2) * Fd ρ = (ρ * F ρ - G ρ) / 2 := by
   have hs := one_lt_rad hρ
   have h := rad_lt hρ
@@ -480,7 +480,7 @@ theorem pf_F {ρ : ℂ} (hρ : ‖ρ‖ < 1) : (1 - ρ ^ 2) * Fd ρ = (ρ * F ρ
 
 /-- **Picard–Fuchs, second equation**: `ρ(1 − ρ²) G′(ρ) = (ρF(ρ) − (2 − ρ²)G(ρ))/2`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem pf_G {ρ : ℂ} (hρ : ‖ρ‖ < 1) :
     ρ * (1 - ρ ^ 2) * Gd ρ = (ρ * F ρ - (2 - ρ ^ 2) * G ρ) / 2 := by
   have hs := one_lt_rad hρ
@@ -506,7 +506,7 @@ noncomputable def ρB (lam : ℂ) : ℂ := (1 - lam) / (1 + lam)
 the closed disc on `[e₁, e₂]` and `e₁` outside the closed disc on `[e₂, e₃]` (both angles of the
 root triangle at `e₁` and `e₃` acute). Contains the real three-root locus `λ > 1`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 def domain : Set ℂ := {lam | 0 < lam.re ∧ 1 / 2 < ‖lam - 1 / 2‖}
 
 /-- Numerator of the Legendre combination in normalised form. -/
@@ -658,7 +658,7 @@ theorem alg_div (D N P R : ℂ) (hP : P ≠ 0) (hR : R ≠ 0)
 
 /-- **`L′(λ) = 0`** on the domain (Picard–Fuchs; the Wronskian of the system is constant).
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem hasDerivAt_Lfun {lam : ℂ} (h : lam ∈ domain) : HasDerivAt Lfun 0 lam := by
   have h0 := domain_ne_zero h
   have h1 : lam - 1 ≠ 0 := sub_ne_zero.mpr (domain_ne_one h)
@@ -762,7 +762,7 @@ theorem re_mul_conj_self (v : ℂ) : (v * (starRingEnd ℂ) v).re = ‖v‖ ^ 2 
 
 /-- **`L` is constant on the domain**: `L(λ) = L(2)`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem Lfun_eq_two {lam : ℂ} (h : lam ∈ domain) : Lfun lam = Lfun 2 := by
   set H₁ : Set ℂ := {z | 1 < z.re}
   have oH₁ : IsOpen H₁ := isOpen_lt continuous_const continuous_re
@@ -859,7 +859,7 @@ third root lies outside the disc `|z − c| ≤ |r|`. In `w = (z − c)/r` the b
 `y = κ r w √(1 − w⁻²) √(1 − ρw)` on `1 < |w| < 1/|ρ|`, and the cycle is the circle
 `z = c + r w`, `|w| = rad ρ`, once around (positively oriented in `w`).
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 structure PairCycle (Q : ℂ[X]) where
   /-- Midpoint of the pair of roots. -/
   c : ℂ
@@ -911,7 +911,7 @@ theorem yfun_ne {z : ℂ} (hz : z ∈ D.U) : D.yfun z ≠ 0 :=
 
 /-- The branch of `√Q` on `U`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 noncomputable def branch : Branch Q D.U where
   y := D.yfun
   y' := deriv D.yfun
@@ -935,7 +935,7 @@ theorem circle_mem (θ : ℝ) : D.c + D.r * circleMap 0 (rad D.ρ) θ ∈ D.U :=
 
 /-- The circle `z = c + r w`, `|w| = rad ρ`, once around, as a closed path in `U`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 noncomputable def circle : ClosedPath D.U where
   γ θ := D.c + D.r * circleMap 0 (rad D.ρ) θ
   γ' θ := D.r * (circleMap 0 (rad D.ρ) θ * I)
@@ -966,7 +966,7 @@ theorem yfun_circle {w : ℂ} : D.yfun (D.c + D.r * w) = D.κ * (D.r * w) * S w 
 
 /-- **`A = F(ρ)/κ`** over the pair cycle.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem perA_eq : perA D.branch D.circle = F D.ρ / D.κ := by
   have hs := one_lt_rad D.ρ_lt
   rw [perA, pathIntegral_circle, F, Fs, div_eq_inv_mul, ← circleIntegral.integral_const_mul]
@@ -982,7 +982,7 @@ theorem perA_eq : perA D.branch D.circle = F D.ρ / D.κ := by
 
 /-- **`B = (c F(ρ) + r G(ρ))/κ`** over the pair cycle.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem perB_eq : perB D.branch D.circle = (D.c * F D.ρ + D.r * G D.ρ) / D.κ := by
   have hs := one_lt_rad D.ρ_lt
   have hsph : sphere (0 : ℂ) (rad D.ρ) ⊆ ann D.ρ := fun w hw ↦
@@ -1032,7 +1032,7 @@ theorem σ_ne (hσ : σ ^ 2 = e₂ - e₁) (hl : lamOf e₁ e₂ e₃ ∈ domain
 
 /-- The cycle around `[e₁, e₂]` (third root `e₃`), with `κ = σ i √(λ − ½)`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 noncomputable def pairA (hσ : σ ^ 2 = e₂ - e₁) (hl : lamOf e₁ e₂ e₃ ∈ domain)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) : PairCycle Q where
   c := (e₁ + e₂) / 2
@@ -1057,7 +1057,7 @@ noncomputable def pairA (hσ : σ ^ 2 = e₂ - e₁) (hl : lamOf e₁ e₂ e₃ 
 
 /-- The cycle around `[e₂, e₃]` (third root `e₁`), with `κ = σ √((1 + λ)/2)`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 noncomputable def pairB (hσ : σ ^ 2 = e₂ - e₁) (hl : lamOf e₁ e₂ e₃ ∈ domain)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) : PairCycle Q where
   c := (e₂ + e₃) / 2
@@ -1093,7 +1093,7 @@ noncomputable def pairB (hσ : σ ^ 2 = e₂ - e₁) (hl : lamOf e₁ e₂ e₃ 
 
 /-- The bilinear combination for the two pair cycles equals `L(λ)`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem combination_eq_Lfun (hσ : σ ^ 2 = e₂ - e₁) (hl : lamOf e₁ e₂ e₃ ∈ domain)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     perB (pairA hσ hl hQ).branch (pairA hσ hl hQ).circle
@@ -1153,7 +1153,7 @@ theorem lt12 : (1 : ℝ) < 2 := one_lt_two
 /-- At `λ = 2` (roots `0, 1, 2`), `L(2) = B(γ_A)A(γ_B) − A(γ_A)B(γ_B)` for the real-locus circles
 of `RealPeriods`, which is `−8πi` by `LegendrePeriods.legendre_periods`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem Lfun_two : Lfun 2 = -8 * π * I := by
   set DA := cycleA lt01 lt12 roots012
   set DB := cycleB lt01 lt12 roots012
@@ -1308,7 +1308,7 @@ square root `σ` of `e₂ − e₁`), roots labelled so that `λ ∈ domain` (al
 `LegendreMonodromy.relabel_SL2`). Flipping the sign of one branch flips the sign, as in the
 paper's `±`; that the two circles form a symplectic basis of `H₁` is not formalised.
 
-v3: eq:app-symp, l. 6407; l. 6431–6433 -/
+v3: eq:app-symp, l. 6849; l. 6873–6875 -/
 theorem legendre_periods_complex (hσ : σ ^ 2 = e₂ - e₁) (hl : lamOf e₁ e₂ e₃ ∈ domain)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) :
     perB (pairA hσ hl hQ).branch (pairA hσ hl hQ).circle
@@ -1328,7 +1328,7 @@ v3-note: Explicit cycles, roots labelled with `λ ∈ domain` (see `legendre_per
 base point; `a, b` label the base point (for the paper's family take `Q = x³ + ax + b`, as in
 `app_symp_cubic`).
 
-v3: eq:app-symp, l. 6407; l. 6404–6406 -/
+v3: eq:app-symp, l. 6849; l. 6846–6848 -/
 theorem app_symp_complex (hσ : σ ^ 2 = e₂ - e₁) (hl : lamOf e₁ e₂ e₃ ∈ domain)
     (hQ : ∀ z : ℂ, Q.eval z = (z - e₁) * (z - e₂) * (z - e₃)) (a b : ℂ) :
     let YA := (pairA hσ hl hQ).branch
@@ -1387,7 +1387,7 @@ theorem side_mem_domain {p q u : ℂ} (hpq : p ≠ q) (h1 : ‖q - p‖ ≤ ‖u
 /-- **Every triple of distinct roots can be labelled with `λ ∈ domain`** (take a shortest side
 of the root triangle as `[e₁, e₂]`, oriented so that `Re λ ≥ ½`).
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem exists_labelling {x y t : ℂ} (hxy : x ≠ y) (hxt : x ≠ t) (hyt : y ≠ t) :
     ∃ e₁ e₂ e₃ : ℂ, (∀ z : ℂ, (z - x) * (z - y) * (z - t) = (z - e₁) * (z - e₂) * (z - e₃)) ∧
       lamOf e₁ e₂ e₃ ∈ domain := by
@@ -1413,7 +1413,7 @@ theorem exists_labelling {x y t : ℂ} (hxy : x ≠ y) (hxt : x ≠ t) (hyt : y 
 
 /-- The roots of `x³ + ax + b` and the discriminant: `Δ = 4a³ + 27b² = −∏(e_i − e_j)²`.
 
-v3: beyond (cf. l. 6402–6406) -/
+v3: beyond (cf. l. 6844–6848) -/
 theorem cubic_roots (a b : ℂ) : ∃ e₁ e₂ e₃ : ℂ,
     (∀ z : ℂ, (cubic a b).eval z = (z - e₁) * (z - e₂) * (z - e₃)) ∧
       disc a b = -((e₁ - e₂) * (e₁ - e₃) * (e₂ - e₃)) ^ 2 := by
@@ -1442,7 +1442,7 @@ they form a symplectic basis of `H₁(E_{a,b})` is not formalised. Total differe
 point. Relabelling and transport along paths: `LegendreMonodromy.relabel_SL2`,
 `LegendreMonodromy.transport_cubic`.
 
-v3: eq:app-symp, l. 6407; l. 6402–6406 -/
+v3: eq:app-symp, l. 6849; l. 6844–6848 -/
 theorem app_symp_cubic (a b : ℂ) (hΔ : disc a b ≠ 0) :
     ∃ (e₁ e₂ e₃ : ℂ) (hQ : ∀ z : ℂ, (cubic a b).eval z = (z - e₁) * (z - e₂) * (z - e₃))
       (hl : lamOf e₁ e₂ e₃ ∈ domain),

@@ -41,20 +41,20 @@ variable {F : Type*} [Field F]
 
 /-- The pairing `⟨(m,n),(m',n')⟩ = mn' − m'n`.
 
-v3: l. 4097–4098 -/
+v3: l. 4231–4232 -/
 def pair (γ β : ℤ × ℤ) : ℤ := γ.1 * β.2 - γ.2 * β.1
 
 /-- The torus character `x_γ` at the point `p = (x₁, x₂)`; `twisted = true` gives
 `(−1)^{mn} x₁^m x₂^n`, `false` gives `x₁^m x₂^n`.
 
-v3: l. 4147–4152 -/
+v3: l. 4281–4286 -/
 def xv (twisted : Bool) (p : F × F) (γ : ℤ × ℤ) : F :=
   (if twisted then (-1 : F) ^ (γ.1 * γ.2) else 1) * p.1 ^ γ.1 * p.2 ^ γ.2
 
 /-- The point map of `𝕌_γ` (eq. `eq:jump`, `Ω = 1`): `x_β ↦ x_β (1 − x_γ)^{⟨γ,β⟩}` on the
 generators `β = (1,0), (0,1)`.
 
-v3: eq:jump, l. 4223 -/
+v3: eq:jump, l. 4357 -/
 def U (twisted : Bool) (γ : ℤ × ℤ) (p : F × F) : F × F :=
   (p.1 * (1 - xv twisted p γ) ^ pair γ (1, 0), p.2 * (1 - xv twisted p γ) ^ pair γ (0, 1))
 
@@ -77,7 +77,7 @@ theorem U_11_untwisted (p : F × F) :
 `P_{(0,1)} ∘ P_{(1,0)} = P_{(1,0)} ∘ P_{(1,1)} ∘ P_{(0,1)}`, i.e.
 `𝕌_{γ₁} 𝕌_{γ₂} = 𝕌_{γ₂} 𝕌_{γ₁+γ₂} 𝕌_{γ₁}` as automorphisms.
 
-v3: eq:pentagon, l. 4153 -/
+v3: eq:pentagon, l. 4287 -/
 theorem pentagon (x y : F) (h1 : 1 - y ≠ 0) (h2 : 1 - y + x * y ≠ 0) :
     U true (0, 1) (U true (1, 0) (x, y)) =
       U true (1, 0) (U true (1, 1) (U true (0, 1) (x, y))) := by
@@ -97,7 +97,7 @@ theorem pentagon (x y : F) (h1 : 1 - y ≠ 0) (h2 : 1 - y + x * y ≠ 0) :
 
 /-- The identity fails on the **untwisted** torus (at `x₁ = 2`, `x₂ = 3` over `ℚ`).
 
-v3: beyond (cf. eq:pentagon, l. 4153) -/
+v3: beyond (cf. eq:pentagon, l. 4287) -/
 theorem pentagon_fails_untwisted :
     U false (0, 1) (U false (1, 0) ((2 : ℚ), 3)) ≠
       U false (1, 0) (U false (1, 1) (U false (0, 1) ((2 : ℚ), 3))) := by
@@ -107,7 +107,7 @@ theorem pentagon_fails_untwisted :
 /-- The identity fails on the twisted torus with the **opposite composition order** (i.e. read
 as an identity of point maps rather than of automorphisms).
 
-v3: beyond (cf. eq:pentagon, l. 4153) -/
+v3: beyond (cf. eq:pentagon, l. 4287) -/
 theorem pentagon_fails_reversed :
     U true (1, 0) (U true (0, 1) ((2 : ℚ), 3)) ≠
       U true (0, 1) (U true (1, 1) (U true (1, 0) ((2 : ℚ), 3))) := by
@@ -117,7 +117,7 @@ theorem pentagon_fails_reversed :
 /-- **Pentagon at the generic point.** In `K = FractionRing ℚ[x₁, x₂]` the identity holds at
 `(x₁, x₂)` itself, i.e. as an identity of birational automorphisms of the twisted torus.
 
-v3: eq:pentagon, l. 4153 -/
+v3: eq:pentagon, l. 4287 -/
 theorem pentagon_generic :
     let K := FractionRing (MvPolynomial (Fin 2) ℚ)
     let x : K := algebraMap (MvPolynomial (Fin 2) ℚ) K (MvPolynomial.X 0)

@@ -6,9 +6,9 @@ import K3Atoms.GapMonotone
 # The factorisation `γ₁ = g₁`, `γ₂ = g₂` and the single wall at resonance, derived
 
 Supports, in arXiv:2608.12191 (v3), the step "By eq:prodZ and Lemma lem:prod-path, `γ₁ = g₁` and
-`γ₂ = g₂`, so at resonance `γ₁ ≡ γ₂ ≡ g`" (v3: l. 1858–1863), the clause `γ₁ ≡ γ₂ ≡ g` of
+`γ₂ = g₂`, so at resonance `γ₁ ≡ γ₂ ≡ g`" (v3: l. 1992–1997), the clause `γ₁ ≡ γ₂ ≡ g` of
 Prop. `prop:prod-entry`, the phase-locking of Lemma `lem:swap`(2), and through them the single wall
-at resonance (v3: l. 454–456).
+at resonance (v3: l. 516–518).
 
 `EntryTime.resonance_single_wall` takes `γ₁ = γ₂ = g` as hypotheses. Here they are **derived** from
 the data the paper uses (`ProdPhaseData`).
@@ -150,7 +150,7 @@ theorem eq_zero_of_two_int {d : ℝ → ℝ} (hc : ContinuousOn d (Ioi 0))
 lifted phases. The parameter `τ > 0` is the path parameter; `Zf j τ k = Z⁽ʲ⁾_τ(𝒪(k))` for factor
 `j ∈ {0, 1}` and `k ∈ {0, 1}`; `Z τ a b = Z_τ(𝒪(a, b))`.
 
-v3: eq:prodZ, l. 1677; l. 1858–1863 -/
+v3: eq:prodZ, l. 1811; l. 1992–1997 -/
 structure ProdPhaseData where
   /-- Factor central charges `Z⁽ʲ⁾(𝒪(k))`. -/
   Zf : Fin 2 → ℝ → Fin 2 → ℂ
@@ -183,7 +183,7 @@ variable (D : ProdPhaseData)
 
 /-- The gap `g_j = φ⁽ʲ⁾(𝒪(1)) − φ⁽ʲ⁾(𝒪)` of factor `j` (eq. `eq:gap`).
 
-v3: eq:gap, l. 1314 -/
+v3: eq:gap, l. 1448 -/
 def gap (j : Fin 2) (τ : ℝ) : ℝ := D.φf j τ 1 - D.φf j τ 0
 
 /-- `γ₁ = φ(B) − φ(𝒪)`, with `φ(B) = φ(𝒪(1,0))`. -/
@@ -200,7 +200,7 @@ theorem cong_of_ratio {τ : ℝ} (hτ : 0 < τ) {a₁ b₁ a₂ b₂ : Fin 2} {j
   exact phase_diff_cong (D.m_pos τ a₁ b₁ hτ) (D.m_pos τ a₂ b₂ hτ) (D.mf_pos j τ k₁ hτ)
     (D.mf_pos j τ k₂ hτ) h
 
-/-- **`γ₁ = g₁`** (v3: l. 1858–1863). -/
+/-- **`γ₁ = g₁`** (v3: l. 1992–1997). -/
 theorem γ₁_eq : ∀ τ, 0 < τ → D.γ₁ τ = D.gap 0 τ := by
   have key := eq_zero_of_two_int (d := fun τ ↦ D.γ₁ τ - D.gap 0 τ)
     (((D.φ_cont 1 0).sub (D.φ_cont 0 0)).sub ((D.φf_cont 0 1).sub (D.φf_cont 0 0)))
@@ -209,7 +209,7 @@ theorem γ₁_eq : ∀ τ, 0 < τ → D.γ₁ τ = D.gap 0 τ := by
   intro τ hτ
   linarith [key τ hτ]
 
-/-- **`γ₂ = g₂`** (v3: l. 1858–1863). -/
+/-- **`γ₂ = g₂`** (v3: l. 1992–1997). -/
 theorem γ₂_eq : ∀ τ, 0 < τ → D.γ₂ τ = D.gap 1 τ := by
   have hlim : Tendsto (fun τ ↦ D.γ₂ τ - D.gap 1 τ) (𝓝[>] 0) (𝓝 0) := by
     have := ((D.phase_lim 1 1).sub (D.phase_lim 1 0)).sub (D.gap_lim 1)
@@ -241,7 +241,7 @@ theorem gap_eq_of_resonance (hres : D.Resonant) : ∀ τ, 0 < τ → D.gap 0 τ 
 
 /-- **eq. `eq:locking`** from eq. `eq:prodZ` at resonance: `Z(𝒪(1,0)) = Z(𝒪(0,1))`.
 
-v3: eq:locking, l. 1789 -/
+v3: eq:locking, l. 1923 -/
 theorem locking (hres : D.Resonant) : ∀ τ, 0 < τ → D.Z τ 1 0 = D.Z τ 0 1 := by
   intro τ hτ
   rw [D.prodZ τ 1 0 hτ, D.prodZ τ 0 1 hτ, hres τ 1 hτ, hres τ 0 hτ]; ring
@@ -251,7 +251,7 @@ theorem locking (hres : D.Resonant) : ∀ τ, 0 < τ → D.Z τ 1 0 = D.Z τ 0 1
 v3-note: Equal lifted phases, from eq:locking, continuity and the normalisation at `0⁺`; the
 stability of the two objects (Lemma `lem:prod-path`(5)) is not modelled.
 
-v3: lem:swap, l. 1783; l. 1813–1818 -/
+v3: lem:swap, l. 1917; l. 1947–1952 -/
 theorem phase_locked (hres : D.Resonant) : ∀ τ, 0 < τ → D.φ τ 1 0 = D.φ τ 0 1 := by
   have key := eq_zero_of_two_int (d := fun τ ↦ D.φ τ 1 0 - D.φ τ 0 1)
     ((D.φ_cont 1 0).sub (D.φ_cont 0 1))
@@ -271,7 +271,7 @@ theorem phase_locked (hres : D.Resonant) : ∀ τ, 0 < τ → D.φ τ 1 0 = D.φ
 /-- **Prop. `prop:prod-entry`: `γ₁ ≡ γ₂ ≡ g` at resonance**, derived from eq. `eq:prodZ`, the lifted
 phases and their normalisation at `0⁺`.
 
-v3: prop:prod-entry, l. 1913; l. 1858–1863 -/
+v3: prop:prod-entry, l. 2047; l. 1992–1997 -/
 theorem γ_eq_gap (hres : D.Resonant) :
     ∀ τ, 0 < τ → D.γ₁ τ = D.gap 0 τ ∧ D.γ₂ τ = D.gap 0 τ := fun τ hτ ↦
   ⟨D.γ₁_eq τ hτ, (D.γ₂_eq τ hτ).trans (D.gap_eq_of_resonance hres τ hτ).symm⟩
@@ -285,7 +285,7 @@ v3-note: Conditional on `GapHyp` for the factor gap (as `EntryTime.resonance_sin
 `ProdPhaseData` (eq:prodZ with lifted phases, continuous and normalised at `0⁺`); `γ₁ = γ₂ = g`
 is derived. Wall-time and region bookkeeping of parts (2)-(3) only.
 
-v3: prop:prod-entry, l. 1913; lem:prod-path, l. 1690; l. 454–456 -/
+v3: prop:prod-entry, l. 2047; lem:prod-path, l. 1824; l. 516–518 -/
 theorem resonance_single_wall (hres : D.Resonant) (H : EntryTime.GapHyp (D.gap 0)) :
     {τ | 0 < τ ∧ (D.γ₁ τ = 1 ∨ D.γ₂ τ = 1)} = {H.τ₀} ∧
       {τ | 0 < τ ∧ 1 < D.γ₁ τ ∧ 1 < D.γ₂ τ} = Ioi H.τ₀ := by
@@ -307,7 +307,7 @@ for the factor gap), with `γ₁ = γ₂ = g` derived.
 v3-note: Conditional on `K0Input` for the factor gap and on `ProdPhaseData`; `γ₁ = γ₂ = g` is
 derived. Wall-time and region bookkeeping of parts (2)-(3) only.
 
-v3: prop:prod-entry, l. 1913; lem:prod-path, l. 1690; l. 454–456 -/
+v3: prop:prod-entry, l. 2047; lem:prod-path, l. 1824; l. 516–518 -/
 theorem resonance_single_wall_K0 (hres : D.Resonant) {ψ : ℝ}
     (H : GapMonotone.K0Input (D.gap 0) ψ) :
     {τ | 0 < τ ∧ (D.γ₁ τ = 1 ∨ D.γ₂ τ = 1)} = {H.toBesselGapInput.toGapHyp.τ₀} ∧
@@ -353,7 +353,7 @@ theorem exampleData_gap : exampleData.gap 0 = id := by
 
 /-- In the instance, the single wall is at `τ₀ = 1`.
 
-v3: beyond (cf. prop:prod-entry, l. 1913) -/
+v3: beyond (cf. prop:prod-entry, l. 2047) -/
 theorem example_resonance :
     {τ | 0 < τ ∧ (exampleData.γ₁ τ = 1 ∨ exampleData.γ₂ τ = 1)} = {1} := by
   have H : EntryTime.GapHyp (exampleData.gap 0) := exampleData_gap ▸ EntryTime.gapHypId

@@ -4,8 +4,8 @@ import K3Atoms.QuasiConvergence
 /-!
 # Perturbed gluing paths are quasi-convergent (Lemma `lem:qc-perturb`), on Tau Ceti
 
-Formalizes Lemma `lem:qc-perturb` of arXiv:2608.12191 (v3: lem:qc-perturb, l. 3010;
-l. 3023–3042) in a model built on Tau Ceti's Bridgeland stability library: stability conditions
+Formalizes Lemma `lem:qc-perturb` of arXiv:2608.12191 (v3: lem:qc-perturb, l. 3144;
+l. 3157–3176) in a model built on Tau Ceti's Bridgeland stability library: stability conditions
 `TauCeti.StabilityCondition`, their slicings, extreme phases and masses, the slicing distance
 (`TauCeti.Slicing.instEMetricSpace`), the topology on stability conditions, and the `ℂ`-action
 `l +ᵥ σ`. The quasi-convergence notions of Halpern-Leistner–Jiang–Robotis [HLJR] and the transfer
@@ -42,7 +42,7 @@ lemma are in `K3Atoms.QuasiConvergence`.
 `C` is the glued category and `D i` (`i : Fin n`) the factors `𝒞ᵢ`, each an essentially small
 pretriangulated category with a class map `vᵢ : K₀(𝒞ᵢ) → Λᵢ`, with functors `ι i : D i ⥤ C` (the
 inclusions of the factors). The `ℂ`-action is Tau Ceti's: `(l +ᵥ σ).Z = e^{-iπl} Z` and
-`(l +ᵥ σ).P(φ) = P(φ + Re l)`. The paper's convention (v3: l. 6505–6506) is HLJR's,
+`(l +ᵥ σ).P(φ) = P(φ + Re l)`. The paper's convention (v3: l. 9410–9411) is HLJR's,
 `w · (Z, P) = (e^w Z, P(· - Im w/π))`; the two agree for `l = i w / π`, so the paper's `zᵢ(t)`
 is `l = i zᵢ(t)/π` here (`z` below is in Tau Ceti's parametrization).
 
@@ -100,7 +100,7 @@ variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C
 
 /-- **The `ℂ`-action does not change slicing distances**: `d_slice(l · σ, l · τ) = d_slice(σ, τ)`.
 
-v3: lem:qc-perturb, l. 3010; l. 3026–3027 -/
+v3: lem:qc-perturb, l. 3144; l. 3160–3161 -/
 theorem edist_slicing_vadd (l : ℂ) (σ τ : StabilityCondition v) :
     edist (l +ᵥ σ).slicing (l +ᵥ τ).slicing = edist σ.slicing τ.slicing := by
   rw [StabilityCondition.slicing_vadd, StabilityCondition.slicing_vadd,
@@ -125,7 +125,7 @@ variable (v vi ι) in
 elsewhere are irrelevant); `edist_gl` is [HLJR, Lemma 3.8]; `Z_gl` says the glued central charge
 restricts to the `i`-th one on the `i`-th factor.
 
-v3: lem:qc-perturb, l. 3010; l. 3007–3008; l. 3026–3030 -/
+v3: lem:qc-perturb, l. 3144; l. 3141–3142; l. 3160–3164 -/
 structure Gluing where
   /-- Strong gluability [HLJR, Def. 3.7]. -/
   Gluable : (∀ i, StabilityCondition (vi i)) → Prop
@@ -144,7 +144,7 @@ variable (G : Gluing v vi ι)
 
 /-- The glued path `t ↦ gl((zᵢ(t) · τᵢ,t)ᵢ)`.
 
-v3: lem:qc-perturb, l. 3010 -/
+v3: lem:qc-perturb, l. 3144 -/
 noncomputable def path (z : Fin n → ℝ → ℂ) (τ : ∀ i, ℝ → StabilityCondition (vi i)) :
     ℝ → StabilityCondition v :=
   fun t ↦ G.gl fun i ↦ z i t +ᵥ τ i t
@@ -154,7 +154,7 @@ noncomputable def path (z : Fin n → ℝ → ℂ) (τ : ∀ i, ℝ → Stabilit
 `⟨𝒞₁, …, 𝒞ₙ⟩`, the `𝒞ᵢ` being the essential images of the `ι i`; and, from its proof, every limit
 semistable object lies in one factor.
 
-v3: lem:qc-perturb, l. 3010; l. 3023–3026; l. 3036–3038; l. 3045–3046 -/
+v3: lem:qc-perturb, l. 3144; l. 3157–3160; l. 3170–3172; l. 3179–3180 -/
 structure HLJRPath (σ₀ : ∀ i, StabilityCondition (vi i)) (z : Fin n → ℝ → ℂ) : Prop where
   gluable : ∀ᶠ t in atTop, G.Gluable fun i ↦ z i t +ᵥ σ₀ i
   continuousOn : ∃ t₀, ContinuousOn (G.path z fun i _ ↦ σ₀ i) (Set.Ici t₀)
@@ -168,7 +168,7 @@ structure HLJRPath (σ₀ : ∀ i, StabilityCondition (vi i)) (z : Fin n → ℝ
 `(zᵢ(t) · σ'ᵢ,t)ᵢ` strongly gluable for `t ≫ 0`, and `σ_t = gl((zᵢ(t) · σ'ᵢ,t)ᵢ)` continuous
 for large `t`.
 
-v3: lem:qc-perturb, l. 3010 -/
+v3: lem:qc-perturb, l. 3144 -/
 structure QcPerturbData where
   /-- The stability conditions `σᵢ` on the factors. -/
   σ₀ : ∀ i, StabilityCondition (vi i)
@@ -196,7 +196,7 @@ noncomputable abbrev σt : ℝ → StabilityCondition v := G.path d.z fun i _ �
 /-- By [HLJR, Lemma 3.8] and `ℂ`-invariance, `d_slice(σ_t, σ̃_t) = maxᵢ d_slice(σ'ᵢ,t, σᵢ)` for
 `t ≫ 0`.
 
-v3: lem:qc-perturb, l. 3010; l. 3028–3030 -/
+v3: lem:qc-perturb, l. 3144; l. 3162–3164 -/
 theorem eventually_edist_eq : ∀ᶠ t in atTop,
     edist (d.σ t).slicing (d.σt t).slicing = ⨆ i, edist (d.σ' i t).slicing (d.σ₀ i).slicing := by
   filter_upwards [d.gluable, d.hljr.gluable] with t h1 h2
@@ -204,7 +204,7 @@ theorem eventually_edist_eq : ∀ᶠ t in atTop,
 
 /-- `d_slice(σ_t, σ̃_t) → 0`.
 
-v3: lem:qc-perturb, l. 3010; l. 3029–3030 -/
+v3: lem:qc-perturb, l. 3144; l. 3163–3164 -/
 theorem tendsto_edist :
     Tendsto (fun t ↦ edist (d.σ t).slicing (d.σt t).slicing) atTop (𝓝 0) := by
   have hi : ∀ i, Tendsto (fun t ↦ edist (d.σ' i t).slicing (d.σ₀ i).slicing) atTop (𝓝 0) :=
@@ -237,7 +237,7 @@ lemma limitSemistable_iff {X : C} :
 `Z_{σ_t}(X) / Z_{σ̃_t}(X) = Z_{σ'ᵢ,t}(E) / Z_{σᵢ}(E) → 1`, so by [HLJR, Lemma 2.5]
 `log m_{σ_t}(X) - log m_{σ̃_t}(X) → 0`.
 
-v3: lem:qc-perturb, l. 3010; l. 3036–3041 -/
+v3: lem:qc-perturb, l. 3144; l. 3170–3175 -/
 theorem tendsto_logMass_sub {X : C} (hX : (ofPath d.σ).LimitSemistable X) :
     Tendsto (fun t ↦ Real.log ((d.σ t).mass X) - Real.log ((d.σt t).mass X)) atTop (𝓝 0) := by
   have hXt := d.limitSemistable_iff.1 hX
@@ -288,7 +288,7 @@ theorem tendsto_logMass_sub {X : C} (hX : (ofPath d.σ).LimitSemistable X) :
 /-- **The two paths are close**: phases agree up to `o(1)` (slicing distance `→ 0`), log masses
 agree up to `o(1)` on limit semistable objects.
 
-v3: lem:qc-perturb, l. 3010; l. 3031–3041 -/
+v3: lem:qc-perturb, l. 3144; l. 3165–3175 -/
 theorem close : (ofPath d.σ).Close (ofPath d.σt) where
   phiPlus := d.tendsto_phiPlus_sub
   phiMinus := d.tendsto_phiMinus_sub
@@ -304,7 +304,7 @@ conclusions of [HLJR, Thm 3.15] are hypotheses (`Gluing`, `HLJRPath`); SODs are 
 data of [HLJR, Prop. 2.21] (`InducesSOD`); `φ⁺` stands for HLJR's average phase
 (`close_withPhase`).
 
-v3: lem:qc-perturb, l. 3010 -/
+v3: lem:qc-perturb, l. 3144 -/
 theorem qc_perturb : (ofPath d.σ).QuasiConvergent ∧
     (ofPath d.σ).InducesSOD fun i ↦ (ι i).essImage :=
   ⟨d.close.quasiConvergent_iff.2 d.hljr.quasiConvergent,
@@ -315,7 +315,7 @@ end QcPerturbData
 /-- **Consistency**: the unperturbed case `σ'ᵢ,t = σᵢ` satisfies the hypotheses of the lemma
 whenever the cited setting does (continuous `zᵢ` and [HLJR, Thm 3.15]).
 
-v3: beyond (cf. lem:qc-perturb, l. 3010) -/
+v3: beyond (cf. lem:qc-perturb, l. 3144) -/
 def HLJRPath.toQcPerturbData {σ₀ : ∀ i, StabilityCondition (vi i)} {z : Fin n → ℝ → ℂ}
     (h : G.HLJRPath σ₀ z) (hz : ∀ i, Continuous (z i)) : G.QcPerturbData where
   σ₀ := σ₀

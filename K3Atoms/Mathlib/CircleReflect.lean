@@ -7,7 +7,7 @@ The point reflection through the centre maps the circle `C(c, R)` onto itself, p
 orientation (it is the rotation by `π`); since `d(2c − z) = −dz`,
 `∮ z in C(c, R), f (2c − z) = −∮ z in C(c, R), f z`.
 
-Used in arXiv:2608.12191 (v3), App. `app:det` (v3: beyond (cf. eq:app-symp, l. 6407)), through
+Used in arXiv:2608.12191 (v3), App. `app:det` (v3: beyond (cf. eq:app-symp, l. 6849)), through
 `K3Atoms.LegendreMonodromy` (reversing the orientation label of a pair of roots).
 
 ## Main results
@@ -37,7 +37,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- `∮ (−f) = −∮ f` (not in Mathlib, which has `integral_const_mul`, `integral_smul_const`).
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem integral_neg (f : ℂ → E) (c : ℂ) (R : ℝ) :
     (∮ z in C(c, R), -f z) = -∮ z in C(c, R), f z := by
   simp only [circleIntegral, smul_neg, intervalIntegral.integral_neg]
@@ -49,7 +49,7 @@ theorem circleMap_add_pi (c : ℂ) (R θ : ℝ) : circleMap c R (θ + π) = 2 * 
 
 /-- **Point reflection in a circle integral**: `∮ z in C(c, R), f (2c − z) = −∮ z in C(c, R), f z`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem integral_comp_reflect (f : ℂ → E) (c : ℂ) (R : ℝ) :
     (∮ z in C(c, R), f (2 * c - z)) = -∮ z in C(c, R), f z := by
   set h : ℝ → E := fun θ ↦ deriv (circleMap c R) θ • f (circleMap c R θ) with hh
@@ -70,7 +70,7 @@ theorem integral_comp_reflect (f : ℂ → E) (c : ℂ) (R : ℝ) :
 
 /-- **`∮ f(−z) dz = −∮ f(z) dz`** over a circle centred at `0`.
 
-v3: beyond (cf. eq:app-symp, l. 6407) -/
+v3: beyond (cf. eq:app-symp, l. 6849) -/
 theorem integral_comp_neg (f : ℂ → E) (R : ℝ) :
     (∮ z in C(0, R), f (-z)) = -∮ z in C(0, R), f z := by
   have := integral_comp_reflect f 0 R

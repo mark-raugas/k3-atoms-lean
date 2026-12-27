@@ -64,7 +64,7 @@ variable {ι : Type*}
 limit), for some `n ∈ ℤ` the remainder `logCanonProd λ a − canonTerms Z₀ 0 (−D′(0)/D(0)) 0
 (w − log D(0) − 2πin) a` is eventually equal to `F(a) − Z₀ a^{5/4}`.
 
-v3: l. 5530–5540 -/
+v3: lem:det-mellin, l. 7271 -/
 theorem logCanonProd_sub_eventuallyEq_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ}
     (hδ : 0 < δ) (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {D : ℂ → ℂ}
     (hD : Differentiable ℂ D) {ρ : ℝ} (hρ : ρ < 2) (hDo : TauCeti.OrderLE D ρ)
@@ -101,7 +101,7 @@ theorem logCanonProd_sub_eventuallyEq_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 
 some `n ∈ ℤ`, `logCanonProd λ a = Z₀ a^{5/4} − (D′(0)/D(0)) a + (w − log D(0) − 2πin) + O(a^{−η})`
 (no `a log a` and no `log a` term).
 
-v3: l. 5530–5540 -/
+v3: lem:det-mellin, l. 7271 -/
 theorem isBigO_logCanonProd_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {D : ℂ → ℂ} (hD : Differentiable ℂ D) {ρ : ℝ}
     (hρ : ρ < 2) (hDo : TauCeti.OrderLE D ρ)
@@ -122,7 +122,7 @@ whose domain contains `{Re s > −η} \ {5/4}` (Theorem C, `zetaContinuationOfLo
 v3-note: only the first-order remainder of the WKB expansion is used, so only the first pole
 `5/4` of the paper's `5/4 − 5k/2` is reached; the sector hypothesis on the zeros is added.
 
-v3: l. 4830–4835 -/
+v3: l. 4988–4994 -/
 theorem exists_zetaContinuation_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {D : ℂ → ℂ} (hD : Differentiable ℂ D) {ρ : ℝ}
     (hρ : ρ < 2) (hDo : TauCeti.OrderLE D ρ)
@@ -167,9 +167,9 @@ Liouville–Green theorem, Olver, *Asymptotics and Special Functions*, Ch. 6 §1
 `η = 5/4`; see `WKBLead`); it is taken as a hypothesis here.
 
 v3-note: the sector hypothesis on the zeros is added; `(H_WKB)` only at leading order on the
-positive axis (`WKBLead`), weaker than v3's all-orders, sectorial (H_WKB).
+positive axis (`WKBLead`), taken as a hypothesis (v3 proves it, Theorem `thm:det-lg`).
 
-v3: l. 4830–4835; eq:det-zeta0, l. 4835; prop:det-log2, l. 5496; cor:det-golden, l. 5543 -/
+v3: l. 4988–4994; eq:det-zeta0, l. 4994; prop:det-log2, l. 5791; cor:det-golden, l. 5824 -/
 theorem det_log2_golden_of_lead (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {D : ℂ → ℂ} (hD : Differentiable ℂ D)
     {ρ : ℝ} (hρ : ρ < 2) (hDo : TauCeti.OrderLE D ρ)
@@ -203,7 +203,7 @@ v3-note: the sector hypothesis on the zeros is added; of `(H_WKB)` (as in `HypWK
 decomposition `D = e^{F + w}`, `|e^w| = 2` and the first-order remainder of the expansion are
 used.
 
-v3: l. 4830–4835; eq:det-zeta0, l. 4835; prop:det-log2, l. 5496; cor:det-golden, l. 5543 -/
+v3: l. 4988–4994; eq:det-zeta0, l. 4994; prop:det-log2, l. 5791; cor:det-golden, l. 5824 -/
 theorem det_log2_golden_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {D : ℂ → ℂ} (hD : Differentiable ℂ D)
     {ρ : ℝ} (hρ : ρ < 2) (hDo : TauCeti.OrderLE D ρ)
@@ -224,7 +224,7 @@ theorem det_log2_golden_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} 
 under the hypotheses of `det_log2_golden_of_lead`, for the continuation constructed there,
 `5κ₀ ≡ log 32 + iπ/2 (mod 2πi)` (`assembly_const_of_zeros_lead`).
 
-v3: l. 5587–5589 -/
+v3: l. 5939–5942 -/
 theorem assembly_const_of_lead (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {D : ℂ → ℂ} (hD : Differentiable ℂ D)
     {ρ : ℝ} (hρ : ρ < 2) (hDo : TauCeti.OrderLE D ρ)
@@ -242,7 +242,7 @@ theorem assembly_const_of_lead (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} 
 `det_log2_golden_of_wkb`, for the continuation constructed there,
 `5κ₀ ≡ log 32 + iπ/2 (mod 2πi)`; a corollary of `assembly_const_of_lead`.
 
-v3: l. 5587–5589 -/
+v3: l. 5939–5942 -/
 theorem assembly_const_of_wkb (Z : ZeroData ι) (hσ : Z.σ₀ < 2) {δ : ℝ} (hδ : 0 < δ)
     (hsec : ∀ i, |arg (Z.lam i)| ≤ Real.pi - δ) {D : ℂ → ℂ} (hD : Differentiable ℂ D)
     {ρ : ℝ} (hρ : ρ < 2) (hDo : TauCeti.OrderLE D ρ)
