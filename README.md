@@ -63,17 +63,18 @@ section and line, with a caveat column where the Lean statement differs from the
 | §6 The perturbed resonance | `WallSplitting`, `SplittingTaylor`, `MirrorModels` |
 | §7 The cubic fourfold | `Centroid`, `KrzSelection`, `CubicKTheory`, `NaturalSOD`, `G3Inequalities`, `CYIndec`, `DualSlicing`, `GluedGeometric`, `Gluing`, `QuasiConvergence`, `QcPerturb`, `Reduction`, `NaturalTail` |
 | §8 The coupled case: `A₂`, the cubic oscillator, Painlevé I | `Pentagon`, `WKBAlgebra`, `QuantumPeriods` |
-| §9 The determinant line at `A₂` | `QuantumPeriods`, `Periods`, `RealPeriods`, `PeriodLink`, `HWKB`, `HWKBConsequences`, `SpecialValues`, `StripLemma`, `ZetaSign`, `WronskianConjugation`, `PainleveLaurent`, `GammaValues`, `DetAmbiguity`, `DetTwoRay` and the `Levin*` modules |
+| §9 The determinant line at `A₂` | `QuantumPeriods`, `Periods`, `RealPeriods`, `PeriodLink`, `HWKB`, `HWKBConsequences`, `SpecialValues`, `StripLemma`, `ZetaSign`, `WronskianConjugation`, `PainleveLaurent`, `GammaValues`, `DetAmbiguity`, `DetTwoRay`, `DetHadamard`, `ZetaReflection`, the `Levin*` modules, the `Voros*` modules, `HWKBVoros` and `HWKBVorosNoCont` |
 | §10 Outlook | `ConjJumps` (a statement) |
 | App. A The resonant product in detail | `KunnethTables`, `WallSplitting`, `SplittingTaylor`, `MirrorModels` |
 | App. B The determinant–period check | `GammaValues`, `LegendrePeriods`, `LemniscaticPeriods`, `PeriodLink`, `Mathlib.BetaMellin` |
 
-Fifteen modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which provides
-stability conditions on triangulated categories with their topology and the action of the
-universal cover of `GL⁺(2, ℝ)`, and results on entire functions and canonical products:
+Twenty-six modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which
+provides stability conditions on triangulated categories with their topology and the action of
+the universal cover of `GL⁺(2, ℝ)`, and results on entire functions and canonical products:
 `QuasiConvergence`, `QcPerturb`, `Reduction`, `NaturalTail` and `TauCeti.GL2PlusAction` (§§3, 7),
-and `DetAmbiguity`, `DetTwoRay` and the `Levin*` modules other than `LevinSector` (§9). The rest
-of the library uses Mathlib only.
+and in §9 `DetAmbiguity`, `DetHadamard`, `DetTwoRay`, the `Levin*` modules other than
+`LevinSector`, the `Voros*` modules, and `HWKB`, `HWKBConsequences`, `HWKBVoros` and
+`HWKBVorosNoCont` (through `DetHadamard`). The rest of the library uses Mathlib only.
 
 `K3Atoms/Mathlib/` holds general results (Beta and Mellin integrals, complete elliptic integrals
 and Legendre's relation) written as candidates for Mathlib. The results map also lists the
@@ -110,12 +111,15 @@ builds the library, prints the axioms used by every declaration of `K3Atoms.*`, 
 **Paper references.** The paper is at <https://arxiv.org/abs/2608.12191v3>. Download its TeX
 source from <https://arxiv.org/e-print/2608.12191v3> (a gzipped tar archive), extract `main.tex`,
 optionally check that its SHA-256 is
-`da58b9c991db8c4729c288461cce01daf019b1bf1703c45a5cf855ae88a9582a`, and run
+`f8f11a4c2de807c0737996327041698a21b0e3d3fe3d2b177a9954164c5e0518`, and run
 
     python3 scripts/check_v3_refs.py path/to/main.tex
 
 It checks that every `v3:` tag names a label on the stated line (or a nonblank span of lines),
 and with `--map docs/V3-RESULTS-MAP.md` regenerates the results map.
+(The first upload of v3, whose `main.tex` has SHA-256 `da58b9c9…9582a`, differs only by a
+corrected normalisation in the proof of Proposition `prop:det-log2`, with the same lines; every
+tag holds for both.)
 
 The continuous-integration workflow (`.github/workflows/ci.yml`) fetches both caches, builds the
 library and runs the axiom check.
@@ -152,6 +156,23 @@ Not yet released; the next release comes with the published version of the paper
 * Renamed, without the `LevinInputs` argument: `LevinInputs.single_ray` → `single_ray`,
   `LevinInputs.det_tworay` → `det_tworay`, `LevinInputs.det_tworay_values` →
   `det_tworay_values`, `LevinInputs.oneray` → `oneray` (all in `K3Atoms.DetTwoRay`).
+* The Hadamard factorisation eq:det-kappa, with `Δ_ζ` Voros's product eq:det-zetanorm
+  (`DetHadamard`), and the reflection eq:det-zeta-refl of `ζ_D` (`ZetaReflection`) are derived
+  from the zero family, together with the regularity of `ζ_D` at `0`. The determinant data are
+  split accordingly: `DetDataCore`/`DetAsympCore` extend `DetDataBase`/`DetAsympBase`, the fields
+  `zeta_hasDerivAt`, `zeta_refl`, `zeta_refl_one` sit in `DetData`/`DetAsymp`, and the
+  constructors `…Base.ofZeroData`, `…Core.ofZeros` (which now takes `ζ'₀ = deriv ζ 0`) and
+  `…Base.ofZeroFamily` derive these fields.
+* The Voros–Mellin dictionary (`VorosKernel`, `VorosSum`, `VorosMellin`, `VorosDictionary`): a
+  canonical large-`a` expansion of `log Δ_ζ` forces regularity of `ζ_D` at `1` and determines
+  `ζ_D(0)`, `ζ_D(1)` and `ζ_D'(0)`. It replaces Voros's canonical expansion as an input
+  (`HWKBVoros`). The continuation of `ζ_D` past `s = 1` and `s = 0` is an output
+  (`VorosContinuation`, `HWKBVorosNoCont`), and the zeta-regularised form of eq:det-zetanorm is
+  proved on the positive axis (`VorosZetaReg`).
+* (H_WKB) is needed only at leading order (`WKBLead`): `det_log2_golden_of_lead` proves
+  eq:det-zeta0, Proposition `prop:det-log2`, eq:det-zeta-real and Corollary `cor:det-golden` from
+  the zero family, `D` entire of order `< 2` with those zeros, Sibuya's value `D(0)` and
+  `WKBLead`. The all-orders versions are corollaries.
 
 The line tags still refer to the arXiv v3 source; no anchor moved.
 

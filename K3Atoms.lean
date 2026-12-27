@@ -13,6 +13,7 @@ import K3Atoms.Pentagon
 import K3Atoms.MirrorModels
 import K3Atoms.Gluing
 import K3Atoms.EntryTime
+import K3Atoms.ZetaReflection
 import K3Atoms.HWKB
 import K3Atoms.Periods
 import K3Atoms.WKBAlgebra
@@ -55,6 +56,15 @@ import K3Atoms.BesselK0Gap
 import K3Atoms.BesselK0Estimates
 import K3Atoms.RotationSymmetry
 import K3Atoms.DetAmbiguity
+import K3Atoms.DetHadamard
+import K3Atoms.VorosKernel
+import K3Atoms.VorosSum
+import K3Atoms.VorosMellin
+import K3Atoms.VorosDictionary
+import K3Atoms.HWKBVoros
+import K3Atoms.VorosContinuation
+import K3Atoms.HWKBVorosNoCont
+import K3Atoms.VorosZetaReg
 import K3Atoms.LevinIntegrals
 import K3Atoms.LevinGrowth
 import K3Atoms.LevinAbel
@@ -160,7 +170,63 @@ BPS structure, WKB and the Painlevé I determinant line:
 * `K3Atoms.Pentagon`: the pentagon identity eq. `eq:pentagon` on the twisted torus.
 * `K3Atoms.WKBAlgebra`: the Poisson form of `Z₂`, Lemma `lem:apparent` and the flow eq. `eq:PIflow`.
 * `K3Atoms.HWKB`, `K3Atoms.HWKBConsequences`: results conditional on `(H_WKB)` and cited classical
-  facts.
+  facts. Only the leading-order form of `(H_WKB)` is used (`WKBLead`: `D = e^{F + w}` on the
+  positive axis, `|e^w| = 2`, `F − Z₀ a^{5/4} = O(a^{−η})`), a theorem of classical asymptotics
+  in the paper's setting (Olver's complex Liouville–Green theorem, *Asymptotics and Special
+  Functions*, Ch. 6 and Ch. 10) taken as a hypothesis; the all-orders `HypWKB` and `WKBData`
+  imply it (`HypWKB.toWKBLead`, `WKBData.toWKBLead`).
+* `K3Atoms.ZetaReflection`: the reflection `ζ_D(s) = ω^s conj ζ_D(s̄)` (eq. `eq:det-zeta-refl`)
+  from the `ι`-invariance of the zero family (Lemma `lem:det-reflection`) and the identity
+  theorem; with it the two reflection fields of the determinant data are derived
+  (`DetDataCore.ofZeros`, `DetAsympCore.ofZeros`).
+* `K3Atoms.DetHadamard`: the Hadamard factorisation `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)`
+  (eq. `eq:det-kappa`), with `Δ_ζ` Voros's genus-one product over the zeros (eq. `eq:det-zetanorm`)
+  and the paper's `κ₀`, `κ₁`; with it the fields `hadamard` and `zetanorm_zero` of the determinant
+  data are derived (`DetDataBase.ofZeroData`, `DetAsympBase.ofZeroData`); `…ofZeroFamily` derives
+  these, the regularity of `ζ_D` at `0` and its reflection together.
+* `K3Atoms.VorosKernel`: the first step of the Mellin dictionary between the expansion of
+  `log Δ_ζ` and `ζ_D` (the sentence before eq. `eq:det-zeta0`): the kernel `Log (1 + w) − w`
+  of the genus-one factor, its uniform bound in closed sectors, and its Mellin transform along a
+  ray, `∫₀^∞ (Log (1 + a/λ) − a/λ) a^{−s−1} da = λ^{−s} π / (s sin πs)` for `1 < s < 2`, with
+  a bound uniform in the sector for the sum over the zeros (a Tau Ceti module).
+* `K3Atoms.VorosSum`: the second step: for a zero family with `σ₀ < 2` in a closed sector,
+  `logCanonProd λ a = ∑ (Log (1 + a/λ_i) − a/λ_i)` is the logarithm of the canonical product on
+  `[0, ∞)` vanishing at `0`, `voroLog` the branch of `log Δ_ζ` with value `−ζ_D′(0)` at `0`,
+  `logCanonProd = O(a²)` at `0⁺`, and `∫₀^∞ logCanonProd λ a · a^{−s−1} da = ζ(s) π / (s sin πs)`
+  for `max σ₀ 1 < s < 2` (non-vacuous: the two-ray model).
+* `K3Atoms.VorosMellin`: the third step: for `f = O(a²)` at `0⁺` with a canonical expansion
+  `f = b a^{5/4} + d a log a + c₁ a + c_log log a + c₀ + o(1)` at `+∞`, the Mellin transform
+  `∫₀^∞ f(a) a^{−s−1} da` continues holomorphically to `{0 < Re s < 2} \ {1, 5/4}` (a
+  preconnected domain), and the coefficients are Abelian limits at `s = 0` and `s = 1` (a Tau
+  Ceti module).
+* `K3Atoms.VorosDictionary`: the Voros–Mellin dictionary (the sentence before eq. `eq:det-zeta0`,
+  Prop. `prop:det-log2` step (iii)): if `logCanonProd` has the canonical expansion and `ζ_D`
+  continues to `{0 < Re s < 2} \ {1, 5/4}`, then `d = 0`, `ζ_D(1) = −c₁`, `ζ_D(0) = c_log`,
+  `ζ_D′(0) = c₀` (`voros_dictionary`); for the pinned branch `voroLog` of `log Δ_ζ` the `a` and
+  `a⁰` coefficients vanish and the `log a` coefficient is `ζ_D(0)` (`voros_log_canonical`);
+  consistency check on finite families (`ζ(0) = #ι`, e.g. `2` for the two-point model).
+* `K3Atoms.HWKBVoros`: the Voros fields of the determinant data derived: Theorem B
+  (`tendsto_logCanonProd_of_wkb`: the WKB form `D = e^{F + w}` and the Hadamard factorisation give
+  the canonical expansion of `log Δ_ζ`), the constructors `DetAsympBase.ofVoros`,
+  `DetAsymp.ofVoros` (`voros_log`, `voros_canonical` from the dictionary, for the pinned branch
+  `voroLog`) and `DetAsymp.ofWKBLead` (also `voros_expansion`, under `(H_WKB)` at leading order
+  as `WKBLead D`), and `det_log2_golden_of_zeros_lead`: Prop. `prop:det-log2` and
+  Cor. `cor:det-golden` from the zero family, its continuation, `D`, Sibuya's `D(0)` and the
+  leading-order `(H_WKB)`, with no Voros input (`det_log2_golden_of_zeros`: under `WKBData D`).
+* `K3Atoms.VorosContinuation`: Theorem C, the continuation of `ζ_D` as an output (the sentence
+  before eq. `eq:det-zeta0`, up to the first pole): if `logCanonProd` has the canonical expansion
+  with remainder `O(a^{−η})` and no `a log a` term, then `F̃(s) · s sin(πs)/π`, glued with `ζ` on
+  `Re s > σ₀`, is a `ZetaContinuation` with domain containing `{Re s > −η} \ {5/4}`, regular at
+  `0` and `1` (`zetaContinuationOfLogCanonProd`); non-vacuity on finite families (`η = 1`).
+* `K3Atoms.HWKBVorosNoCont`: Theorem B with a power remainder, and `det_log2_golden_of_lead`:
+  Prop. `prop:det-log2` and Cor. `cor:det-golden` from the leading-order `(H_WKB)` alone
+  (`WKBLead D`), with the continuation of `ζ_D` constructed from the leading-order remainder, not
+  assumed (`det_log2_golden_of_wkb`: under `WKBData D`).
+* `K3Atoms.VorosZetaReg`: the second equality of eq. `eq:det-zetanorm` on the positive axis: for
+  `a ≥ 0`, `∑ (λ + a)^{−s} = ζ(s) − s a ζ(s + 1) + (holomorphic on Re s > σ₀ − 2)`, so the
+  shifted zeta function continues near `0` and Voros's product is
+  `Δ_ζ(a) = exp(−∂_s|_{s=0} ∑ (λ + a)^{−s})` (`zetaDet_eq_exp_neg_deriv_regCont`), for any
+  continuation of the shifted series (`zetaDet_eq_exp_neg_deriv_of_eqOn`).
 * `K3Atoms.WronskianConjugation`, `K3Atoms.ZetaSign`, `K3Atoms.StripLemma`,
   `K3Atoms.SpecialValues`, `K3Atoms.PainleveLaurent`: the conjugation argument, the sign of the
   zeta-normalised determinant, the arithmetic core of Lemma `lem:det-strip`, the special values at
