@@ -4,7 +4,7 @@ Line numbers refer to `main.tex` of the arXiv **v3** source of arXiv:2608.12191 
 
 A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled span of text containing the claim. "Beyond" lists Lean results with no printed counterpart in v3, with the passage they relate to. The Caveat column copies the `v3-note:` of a declaration: how its statement relates to the tagged claim (inputs taken as hypotheses, weaker forms, what is not modelled). Rows without a caveat formalize the tagged claim as stated, in the setting described by the module docstring (an abstract model, or cited classical inputs taken as hypotheses).
 
-918 tagged declarations, 395 paper references, 232 beyond-the-paper tags.
+926 tagged declarations, 395 paper references, 240 beyond-the-paper tags.
 
 ## 1 Introduction
 
@@ -815,6 +815,14 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.VorosContinuation.zetaContinuationOfExpansion` | K3Atoms.VorosContinuation | cf. l. 4830–4835 |  |
 | `K3Atoms.VorosDictionary.mellin_dictionary` | K3Atoms.VorosDictionary | cf. l. 4830–4838 |  |
 | `K3Atoms.VorosDictionary.voros_dictionary_fintype` | K3Atoms.VorosDictionary | cf. l. 4830–4838 |  |
+| `K3Atoms.VorosExample.exContinuation` | K3Atoms.VorosExample | cf. l. 4830–4838 |  |
+| `K3Atoms.VorosExample.exZero_zeta` | K3Atoms.VorosExample | cf. `eq:det-zeta-refl`, l. 5408 |  |
+| `K3Atoms.VorosExample.exZeta_zero` | K3Atoms.VorosExample | cf. `eq:det-zeta0`, l. 4835 |  |
+| `K3Atoms.VorosExample.exists_zetaContinuation_exZero` | K3Atoms.VorosExampleShift | cf. l. 4830–4838 |  |
+| `K3Atoms.VorosExample.isLittleO_logCanonProd_exZero` | K3Atoms.VorosExampleShift | cf. l. 4830–4838 |  |
+| `K3Atoms.VorosExample.voros_dictionary_exZero` | K3Atoms.VorosExampleShift | cf. l. 4830–4838 |  |
+| `K3Atoms.VorosExample.exDet_zero_ne_sibuya` | K3Atoms.VorosExampleWKB | cf. `prop:det-log2`, l. 5496; `cor:det-golden`, l. 5543 |  |
+| `K3Atoms.VorosExample.voros_of_wkb_exDet` | K3Atoms.VorosExampleWKB | cf. `prop:det-log2`, l. 5496 |  |
 | `K3Atoms.VorosKernel.exp_voroKernel` | K3Atoms.VorosKernel | cf. `eq:det-zetanorm`, l. 4850 |  |
 | `K3Atoms.VorosKernel.integral_voroKernel_div_mul_cpow` | K3Atoms.VorosKernel | cf. `eq:det-zetanorm`, l. 4850; l. 4829–4835 |  |
 | `K3Atoms.VorosKernel.voroKernel` | K3Atoms.VorosKernel | cf. `eq:det-zetanorm`, l. 4850 |  |

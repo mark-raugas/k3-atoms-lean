@@ -65,6 +65,9 @@ import K3Atoms.HWKBVoros
 import K3Atoms.VorosContinuation
 import K3Atoms.HWKBVorosNoCont
 import K3Atoms.VorosZetaReg
+import K3Atoms.VorosExample
+import K3Atoms.VorosExampleShift
+import K3Atoms.VorosExampleWKB
 import K3Atoms.LevinIntegrals
 import K3Atoms.LevinGrowth
 import K3Atoms.LevinAbel
@@ -227,6 +230,15 @@ BPS structure, WKB and the Painlevé I determinant line:
   shifted zeta function continues near `0` and Voros's product is
   `Δ_ζ(a) = exp(−∂_s|_{s=0} ∑ (λ + a)^{−s})` (`zetaDet_eq_exp_neg_deriv_regCont`), for any
   continuation of the shifted series (`zetaDet_eq_exp_neg_deriv_of_eqOn`).
+* `K3Atoms.VorosExample`, `K3Atoms.VorosExampleShift`, `K3Atoms.VorosExampleWKB`: a genuine
+  infinite zero family on the two rays, `λ = (n + 1/2)^{4/5}` and its reflection, with
+  `ζ_D(s) = (1 + ω^s)(2^{4s/5} − 1) ζ(4s/5)` (`ζ_D(0) = 0`, one pole at `5/4`); the complex
+  Mellin transform of `logCanonProd`; the converse dictionary on this family by Mellin inversion
+  and a line shift (`isLittleO_logCanonProd_exZero`:
+  `logCanonProd(a) = b a^{5/4} − ζ_D(1) a + ζ_D′(0) + o(a^{−1/2})`); hence Theorems A and C and
+  the leading-order `(H_WKB)` hold for `D = e^w Δ_ζ`, and every hypothesis of
+  `det_log2_golden_of_lead` except Sibuya's `D(0)`, which fails (`exDet_zero_ne_sibuya`). Tau Ceti
+  modules.
 * `K3Atoms.WronskianConjugation`, `K3Atoms.ZetaSign`, `K3Atoms.StripLemma`,
   `K3Atoms.SpecialValues`, `K3Atoms.PainleveLaurent`: the conjugation argument, the sign of the
   zeta-normalised determinant, the arithmetic core of Lemma `lem:det-strip`, the special values at

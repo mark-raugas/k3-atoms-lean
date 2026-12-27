@@ -68,7 +68,7 @@ section and line, with a caveat column where the Lean statement differs from the
 | App. A The resonant product in detail | `KunnethTables`, `WallSplitting`, `SplittingTaylor`, `MirrorModels` |
 | App. B The determinant–period check | `GammaValues`, `LegendrePeriods`, `LemniscaticPeriods`, `PeriodLink`, `Mathlib.BetaMellin` |
 
-Twenty-six modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which
+Twenty-nine modules build on [Tau Ceti](https://github.com/TauCetiProject/TauCeti), which
 provides stability conditions on triangulated categories with their topology and the action of
 the universal cover of `GL⁺(2, ℝ)`, and results on entire functions and canonical products:
 `QuasiConvergence`, `QcPerturb`, `Reduction`, `NaturalTail` and `TauCeti.GL2PlusAction` (§§3, 7),
@@ -111,15 +111,17 @@ builds the library, prints the axioms used by every declaration of `K3Atoms.*`, 
 **Paper references.** The paper is at <https://arxiv.org/abs/2608.12191v3>. Download its TeX
 source from <https://arxiv.org/e-print/2608.12191v3> (a gzipped tar archive), extract `main.tex`,
 optionally check that its SHA-256 is
-`f8f11a4c2de807c0737996327041698a21b0e3d3fe3d2b177a9954164c5e0518`, and run
+`d4de354edc38d02ad7b36fe5e514e82b7180b08f3de2ae12afa3784f3244a311`, and run
 
     python3 scripts/check_v3_refs.py path/to/main.tex
 
 It checks that every `v3:` tag names a label on the stated line (or a nonblank span of lines),
 and with `--map docs/V3-RESULTS-MAP.md` regenerates the results map.
-(The first upload of v3, whose `main.tex` has SHA-256 `da58b9c9…9582a`, differs only by a
-corrected normalisation in the proof of Proposition `prop:det-log2`, with the same lines; every
-tag holds for both.)
+(v3 was replaced twice before it was announced, with the same lines each time, and every tag
+holds for all three texts. The earlier two, with `main.tex` SHA-256 `da58b9c9…9582a` and
+`f8f11a4c…0518`, lack the index shift between Sibuya's and Kapaev's Stokes multipliers in the
+tronquée passage; the first also lacks a corrected normalisation in the proof of Proposition
+`prop:det-log2`.)
 
 The continuous-integration workflow (`.github/workflows/ci.yml`) fetches both caches, builds the
 library and runs the axiom check.
@@ -173,6 +175,12 @@ Not yet released; the next release comes with the published version of the paper
   eq:det-zeta0, Proposition `prop:det-log2`, eq:det-zeta-real and Corollary `cor:det-golden` from
   the zero family, `D` entire of order `< 2` with those zeros, Sibuya's value `D(0)` and
   `WKBLead`. The all-orders versions are corollaries.
+* These hypotheses are consistent (`VorosExample`, `VorosExampleShift`, `VorosExampleWKB`): for
+  the zeros `(n + 1/2)^{4/5}` and their reflections, `ζ_D(s) = (1 + ω^s)(2^{4s/5} − 1) ζ(4s/5)`,
+  the expansion of `log Δ_ζ` follows by Mellin inversion and a line shift, and `e^w Δ_ζ` with
+  `|e^w| = 2` satisfies every hypothesis of `det_log2_golden_of_lead` except Sibuya's `D(0)`
+  (`exDet_hypotheses_lead`), which fails for it (`exDet_zero_ne_sibuya`): it gives
+  `ζ_D′(0) = −(4/5) log 2`.
 
 The line tags still refer to the arXiv v3 source; no anchor moved.
 

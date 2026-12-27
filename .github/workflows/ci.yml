@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Mathlib (~8 GB) plus the Tau Ceti clone and its prebuilt files (~5.5 GB) need more disk
       # than a fresh runner leaves free; remove preinstalled toolchains this job does not use.
