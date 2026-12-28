@@ -23,9 +23,9 @@ Usage:
     check_v3_refs.py MAIN_TEX [LEAN_ROOT ...] [--map OUT.md] [--quiet]
 
 MAIN_TEX is the main.tex of the arXiv v3 source tarball of arXiv:2608.12191, as replaced on
-2026-12-27/28 (download "TeX source" from the arXiv abstract page of v3; SHA-256
-b80f99ac7fda9be009ec9f968d0fd60d2c0d2eac004442b8b88a93bdc6437247; earlier uploads of v3 have
-other line numbers).  LEAN_ROOT defaults to
+2026-12-27/28, last replacement v3r5 (download "TeX source" from the arXiv abstract page of v3; SHA-256
+ad511b62b562c3e3c7a4341d9312f3fff015d138153072fb994c818007dff80d; earlier uploads of v3 have
+other line numbers or text).  LEAN_ROOT defaults to
 K3Atoms (directories are searched recursively for *.lean; files may be given too).
 
 Errors (exit status 1): unparseable tag; label missing, duplicated, or not on line N;
@@ -291,9 +291,9 @@ def write_map(tex, rows, beyond_rows, out, notes=None):
     with open(out, "w", encoding="utf-8") as f:
         f.write("# K3Atoms ↔ arXiv:2608.12191v3: results map\n\n")
         f.write("Line numbers refer to `main.tex` of the arXiv **v3** source of arXiv:2608.12191 "
-                "as replaced on 2026-12-27/28 (the \"TeX source\" download of v3; `main.tex` "
-                "SHA-256 `b80f99ac7fda9be009ec9f968d0fd60d2c0d2eac004442b8b88a93bdc6437247`; "
-                "earlier uploads of v3 have other line numbers). Generated from the `v3:` tags in the Lean "
+                "as replaced on 2026-12-27/28, last replacement v3r5 (the \"TeX source\" download of v3; `main.tex` "
+                "SHA-256 `ad511b62b562c3e3c7a4341d9312f3fff015d138153072fb994c818007dff80d`; "
+                "earlier uploads of v3 have other line numbers or text). Generated from the `v3:` tags in the Lean "
                 "docstrings by `scripts/check_v3_refs.py MAIN_TEX --map %s`; do not edit by hand.\n\n"
                 % (out if not os.path.isabs(out) else os.path.basename(out)))
         f.write("A label row gives the line of its `\\label`; a row `l. N–M` is an unlabelled span "

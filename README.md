@@ -112,7 +112,7 @@ builds the library, prints the axioms used by every declaration of `K3Atoms.*`, 
 **Paper references.** The paper is at <https://arxiv.org/abs/2608.12191v3>. Download its TeX
 source from <https://arxiv.org/e-print/2608.12191v3> (a gzipped tar archive), extract `main.tex`,
 optionally check that its SHA-256 is
-`b80f99ac7fda9be009ec9f968d0fd60d2c0d2eac004442b8b88a93bdc6437247`, and run
+`ad511b62b562c3e3c7a4341d9312f3fff015d138153072fb994c818007dff80d`, and run
 
     python3 scripts/check_v3_refs.py path/to/main.tex
 

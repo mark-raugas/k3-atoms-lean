@@ -1,6 +1,6 @@
 # K3Atoms ↔ arXiv:2608.12191v3: results map
 
-Line numbers refer to `main.tex` of the arXiv **v3** source of arXiv:2608.12191 as replaced on 2026-12-27/28 (the "TeX source" download of v3; `main.tex` SHA-256 `b80f99ac7fda9be009ec9f968d0fd60d2c0d2eac004442b8b88a93bdc6437247`; earlier uploads of v3 have other line numbers). Generated from the `v3:` tags in the Lean docstrings by `scripts/check_v3_refs.py MAIN_TEX --map docs/V3-RESULTS-MAP.md`; do not edit by hand.
+Line numbers refer to `main.tex` of the arXiv **v3** source of arXiv:2608.12191 as replaced on 2026-12-27/28, last replacement v3r5 (the "TeX source" download of v3; `main.tex` SHA-256 `ad511b62b562c3e3c7a4341d9312f3fff015d138153072fb994c818007dff80d`; earlier uploads of v3 have other line numbers or text). Generated from the `v3:` tags in the Lean docstrings by `scripts/check_v3_refs.py MAIN_TEX --map docs/V3-RESULTS-MAP.md`; do not edit by hand.
 
 A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled span of text containing the claim. "Beyond" lists Lean results with no printed counterpart in v3, with the passage they relate to. The Caveat column copies the `v3-note:` of a declaration: how its statement relates to the tagged claim (inputs taken as hypotheses, weaker forms, what is not modelled). Rows without a caveat formalize the tagged claim as stated, in the setting described by the module docstring (an abstract model, or cited classical inputs taken as hypotheses).
 

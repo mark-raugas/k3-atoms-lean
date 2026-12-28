@@ -30,7 +30,7 @@ leading-order form `WKBLead X.D` and is proved for it (`WKBLead.zetanorm_canonic
   (v3: l. 5933–5941);
 * `HypWKB.assembly_const`, `HypWKB.assembly_wkb`: under `(H_WKB)` the assembly is canonically
   normalised with constant `5κ₀ ≡ log 32 + iπ/2 (mod 2πi)`, `e^{5κ₀} = 32i`
-  (v3: l. 5939–5942; l. 321–322; l. 6091–6092).
+  (v3: l. 5939–5942; l. 326–327; l. 6091–6092).
 
 ## Implementation notes
 
