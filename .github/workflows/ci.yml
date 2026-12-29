@@ -33,8 +33,11 @@ jobs:
       - name: Tau Ceti cache
         run: lake cache get --package=TauCeti || lake cache get --package=TauCeti
 
+      # K3Atoms.lean imports every module of the library.
       - name: Build
         run: lake build K3Atoms
+
+      # Only propext, Classical.choice and Quot.sound, and no sorry, in every K3Atoms declaration.
 
       - name: Axiom check
         run: scripts/check_axioms.sh

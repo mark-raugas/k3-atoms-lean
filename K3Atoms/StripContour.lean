@@ -57,7 +57,7 @@ integral as `upperPath` (Cauchy in the upper half-plane, the trajectory not wind
 on the double cover). (c) The trajectory topology: where the Stokes curves end, the existence of
 the strip domain `Σ`, and the hypotheses of the cited existence theorem.
 
-The printed constants, signs and branch of v3 agree with these computations (no discrepancy).
+The printed constants, signs and branch of v3 agree with these computations.
 
 ## References
 

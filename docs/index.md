@@ -6,11 +6,15 @@ title: Overview
 This repository holds the Lean 4 formalization for the paper
 
 > Mark Raugas, *K3 atoms of the cubic fourfold and the BPS structure of the Painlevé I
-> determinant line*, [arXiv:2608.12191](https://arxiv.org/abs/2608.12191) (v3).
+> determinant line*, [arXiv:2608.12191](https://arxiv.org/abs/2608.12191) (v4).
 
-Archived on Zenodo: version `arxiv-v3`,
-[doi:10.5281/zenodo.25664022](https://doi.org/10.5281/zenodo.25664022)
-(all versions: [doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25664021)).
+Release 4.0.0 accompanies arXiv v4. Besides the Lean, it contains the paper itself
+(`papers/k3-atoms-v4.pdf`) and the scripts and certificates of its numerical and
+computer-assisted claims (`numerics/`, BSD 3-Clause), the paper's ancillary files.
+
+<!-- ZENODO DOI: version DOI of release 4.0.0 goes here -->
+Archived on Zenodo; all versions:
+[doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25664021).
 
 The source code is on [GitHub](https://github.com/mark-raugas/k3-atoms-lean).
 
@@ -25,6 +29,25 @@ A second paper, on quantum error-correcting codes built from the protected opera
 gauge theories, is [arXiv:2612.38381](https://arxiv.org/abs/2612.38381). Its blog post is
 [Quantum Error Correction in Quiver Gauge Theories](https://morphism.io/writing/quiver-codes.html).
 This repository contains the Lean for the first paper only.
+
+## v4 and the papers that follow it
+
+Version 4 of the paper corrects and extends v3, and it lists in
+its Formalization paragraph which of its statements are checked here and how. Release 4.0.0
+adds the modules for the checks that v4 lists as new since release 3.1.0.
+
+Two papers continue the work, each with its own Lean repository:
+
+- *Atoms of cubic threefolds and fourfolds under blow-up* (in preparation) proves the selection
+  rule for the blow-ups of a cubic fourfold at a point and along a line, along a plane when the
+  fourfold is very general among the cubics containing one, and for the blow-up of a cubic
+  threefold at a point. Its Lean will be in
+  [cubic-blowup-atoms-lean](https://github.com/mark-raugas/cubic-blowup-atoms-lean), which
+  depends on this repository as a Lake package pinned to a release tag, so it can use every
+  result here.
+- A companion paper on the cubic oscillator (in preparation) continues the study of the
+  cubic oscillator and its determinant line. Its Lean will also have its own repository. A few
+  modules here, imported by the v4 modules, already support it.
 
 ## What is checked
 
@@ -45,13 +68,17 @@ of three kinds:
 
 The docstring of each module says which kind each result is and what it takes as input.
 
-## Tied to the paper by line
+## Tied to the paper
+
+The [v4 results map](V4-RESULTS-MAP.html) lists, section by section of v4, the labels of the
+paper that Lean declarations are tied to, with the status of each (*proved outright*, or with
+*hypotheses*) and a caveat where the Lean statement differs from the printed one.
 
 Each Lean result that formalizes a statement of the paper ends its docstring with a tag such as
 `v3: lem:gap-monotone, l. 1378`, giving the `\label` and the line of `main.tex` in the arXiv
-v3 source (as replaced on 2026-12-27/28). The [results map](V3-RESULTS-MAP.html) lists every tagged declaration by section and
-line, with a caveat where the Lean statement differs from the printed one. A script checks the
-tags against the arXiv source.
+v3 source; v4 keeps these labels. The [v3 results map](V3-RESULTS-MAP.html) lists every tagged
+declaration by section and line of v3. Scripts check the tags against the arXiv sources and
+regenerate both maps.
 
 ## Building the Lean
 
@@ -81,12 +108,14 @@ bash scripts/check_axioms.sh
 
 ## Numerics
 
-The paper's Python numerics (numerical and symbolic checks, with reference outputs) are not in
-this repository. They are in the paper's arXiv ancillary files, in the "Ancillary files" list on
-[arXiv:2608.12191](https://arxiv.org/abs/2608.12191), licensed there under the BSD 3-Clause
-License.
+The folder `numerics/` holds the paper's Python scripts for its numerical, symbolic and
+computer-assisted claims, with reference outputs, certificates and their checkers; they are also
+the ancillary files of arXiv v4. Its README explains the setup and which folder checks which
+claim.
 
 ## License
 
-The repository is licensed under the Apache License 2.0, the licence of Mathlib and Tau Ceti.
-See the `LICENSE` and `NOTICE` files in the repository.
+The Lean code is licensed under the Apache License 2.0, the licence of Mathlib and Tau Ceti, and
+the numerics under the BSD 3-Clause License; the paper is distributed on arXiv under the arXiv
+licence. See the `LICENSE` and
+`NOTICE` files in the repository.

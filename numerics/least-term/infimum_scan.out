@@ -1,0 +1,9 @@
+switch N=8 -> 9 at |a| = 8.282026
+8.262026  N=8  rho=0.5737  meas 0.04173  formula 0.04163  (err/e^X 4e-06)
+8.272026  N=8  rho=0.5534  meas 0.03952  formula 0.03943  (err/e^X 4e-06)
+8.277026  N=8  rho=0.5432  meas 0.03842  formula 0.03833  (err/e^X 1e-05)
+8.280026  N=8  rho=0.5371  meas 0.03776  formula 0.03767  (err/e^X 6e-06)
+8.281026  N=8  rho=0.5351  meas 0.03754  formula 0.03745  (err/e^X 4e-06)
+8.281526  N=8  rho=0.5341  meas 0.03743  formula 0.03734  (err/e^X 2e-06)
+8.281926  N=8  rho=0.5333  meas 0.03734  formula 0.03725  (err/e^X 5e-06)
+8.282016  N=8  rho=0.5331  meas 0.03732  formula 0.03723  (err/e^X 3e-06)

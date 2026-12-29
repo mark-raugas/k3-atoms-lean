@@ -5,7 +5,12 @@ import Mathlib
 
 Supports Lemma `lem:CY-indec` (v3: lem:CY-indec, l. 2379) of arXiv:2608.12191, used in the
 introduction (v3: l. 240–243), in Prop. `prop:terminality`(2) (v3: l. 2423–2427) and in two later
-passages (v3: l. 3846; l. 4569).
+passages (v3: l. 3846; l. 4569). In arXiv:2608.12191v4, Prop. `prop:terminality`(2) is restricted
+to refinements by semiorthogonal decompositions into admissible subcategories (the refinements of
+[HLJR, Prop. 2.21] and the admissible multi-scale decompositions of [RobAug, Def. 3.29]), to
+which the lemma applies as stated; the mass-ratio filtration of [HLJR, Thm. 2.30], which it does
+not cover, is treated along the glued quantum paths by Lemma `lem:single-scale` and
+Prop. `prop:fourfold-single-scale` of v4 (`K3Atoms.SingleMassScale`).
 
 Mathlib has neither triangulated categories with Serre functors nor Hochschild cohomology, so the
 lemma is proved in an abstract model whose fields are exactly the facts the paper's proof uses.

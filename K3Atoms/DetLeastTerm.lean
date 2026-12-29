@@ -18,6 +18,8 @@ Theorem `thm:lt-ray`(i)–(iii)) are hypotheses.
 * `leastTerm_window`: if the ratio `r_k = a_{k+1}/(a_k v²)` is within relative error
   `η ≤ 1/(4Λ²)` of `2k(2k−1)/Λ²`, the first `k ≥ Λ/4` with `r_k > 1` has
   `M = 2k ∈ (Λ + ½, Λ + 5/2 + 3/(8Λ)]`, i.e. `ρ = M − Λ ∈ (½, 5/2] + O(Λ⁻¹)`;
+* `no_early_ascent`: if all `a_k > 0`, no `k < Λ/4` has ratio `> 1` (the bound
+  `C₀β²k₀²Λ⁻²` for `k < k₀`, the large-order bound for `k₀ ≤ k < Λ/4`) (arXiv v4);
 * `leastTerm_bounds`: with (iii) in the form `R/e^X = (ρ − 1/6 + E)/√(2πΛ)`, `|E| ≤ ε`, this
   gives `(1/3 − ε)/√(2πΛ) < R/e^X ≤ (7/3 + 3/(8Λ) + ε)/√(2πΛ)`.
 -/
@@ -149,5 +151,56 @@ theorem leastTerm_ray {Λ η ε E x : ℝ} (hΛ : 1 ≤ Λ) (hη0 : 0 ≤ η) (h
   obtain ⟨h1, h2⟩ := leastTerm_window hΛ hη0 hη hr hkΛ hk hmin
   exact leastTerm_bounds (ρ := 2 * k - Λ) (δ := 3 / (8 * Λ)) (by linarith) (by linarith)
     (by linarith) hE hx
+
+/-- **No ascent before `Λ/4`** (Theorem `thm:lt-ray`(iv), the clause "if all `𝖺_k` are
+positive"): let `𝖺_k > 0` for all `k`, `v = Λ/β`, `C₀ ≥ 𝖺_{k+1}/(k²𝖺_k)` for `1 ≤ k < k₀`, and
+`C₀β²k₀² < Λ²`. If for `k ≥ k₀` the ratio `𝖺_{k+1}/(𝖺_kv²)` is at most `(1 + δ)2k(2k − 1)/Λ²`
+with `δ < 3`, then the ratio is `< 1` for every `1 ≤ k < Λ/4`: for `k < k₀` it is at most
+`C₀β²k₀²Λ⁻²`, for `k₀ ≤ k < Λ/4` at most `(1 + δ)/4`.
+
+v3: beyond (cf. thm:lt-ray, l. 8686)
+
+v3-note: the large-order bound for `k ≥ k₀` (from `cor:sr-largeorder`) is a hypothesis. -/
+theorem no_early_ascent {a : ℕ → ℝ} (ha : ∀ k, 0 < a k) {β Λ C₀ δ : ℝ} {k₀ : ℕ}
+    (hβ : 0 < β) (hΛ : 0 < Λ)
+    (hC : ∀ k : ℕ, 1 ≤ k → k < k₀ → a (k + 1) / ((k : ℝ) ^ 2 * a k) ≤ C₀)
+    (hlarge : C₀ * β ^ 2 * (k₀ : ℝ) ^ 2 < Λ ^ 2)
+    (hasym : ∀ k : ℕ, k₀ ≤ k →
+      a (k + 1) / (a k * (Λ / β) ^ 2) ≤ (1 + δ) * (2 * k * (2 * k - 1)) / Λ ^ 2)
+    (hδ : δ < 3) :
+    ∀ k : ℕ, 1 ≤ k → (k : ℝ) < Λ / 4 → a (k + 1) / (a k * (Λ / β) ^ 2) < 1 := by
+  intro k hk1 hkΛ
+  have hk1' : (1 : ℝ) ≤ k := by exact_mod_cast hk1
+  have hak := ha k
+  rcases Nat.lt_or_ge k k₀ with hlt | hge
+  · -- `k < k₀`: the ratio is `(𝖺_{k+1}/(k²𝖺_k)) · k²β²/Λ²`
+    have hr := hC k hk1 hlt
+    have hr0 : 0 < a (k + 1) / ((k : ℝ) ^ 2 * a k) := by
+      have := ha (k + 1); positivity
+    have hC0 : 0 ≤ C₀ := hr0.le.trans hr
+    have e : a (k + 1) / (a k * (Λ / β) ^ 2)
+        = a (k + 1) / ((k : ℝ) ^ 2 * a k) * ((k : ℝ) ^ 2 * β ^ 2 / Λ ^ 2) := by
+      field_simp
+    have hkk : (k : ℝ) ^ 2 ≤ (k₀ : ℝ) ^ 2 := by
+      have : (k : ℝ) ≤ k₀ := by exact_mod_cast hlt.le
+      nlinarith
+    rw [e, show (1 : ℝ) = Λ ^ 2 / Λ ^ 2 by field_simp]
+    have hΛ2 : 0 < Λ ^ 2 := by positivity
+    calc a (k + 1) / ((k : ℝ) ^ 2 * a k) * ((k : ℝ) ^ 2 * β ^ 2 / Λ ^ 2)
+        ≤ C₀ * ((k₀ : ℝ) ^ 2 * β ^ 2 / Λ ^ 2) := by
+          apply mul_le_mul hr _ (by positivity) hC0
+          apply div_le_div_of_nonneg_right _ hΛ2.le
+          exact mul_le_mul_of_nonneg_right hkk (by positivity)
+      _ = C₀ * β ^ 2 * (k₀ : ℝ) ^ 2 / Λ ^ 2 := by ring
+      _ < Λ ^ 2 / Λ ^ 2 := div_lt_div_of_pos_right hlarge hΛ2
+  · -- `k₀ ≤ k < Λ/4`: `2k(2k − 1) < Λ²/4`
+    refine lt_of_le_of_lt (hasym k hge) ?_
+    have hX0 : 0 ≤ 2 * (k : ℝ) * (2 * k - 1) := by nlinarith
+    have hX : 2 * (k : ℝ) * (2 * k - 1) < Λ ^ 2 / 4 := by nlinarith
+    have hΛ2 : 0 < Λ ^ 2 := by positivity
+    rw [div_lt_one hΛ2]
+    rcases le_or_gt (1 + δ) 0 with hd | hd
+    · nlinarith
+    · nlinarith
 
 end K3Atoms.DetLeastTerm

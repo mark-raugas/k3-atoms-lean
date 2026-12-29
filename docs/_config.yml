@@ -1,10 +1,11 @@
 # GitHub Pages site for k3-atoms-lean (served from /docs on the main branch).
 title: "K3 atoms: Lean formalization"
-description: "Machine-checked statements for arXiv:2608.12191"
+description: "Machine-checked statements for arXiv:2608.12191v4"
 author: Mark Raugas
 theme: minima
 markdown: kramdown
 github_username: mark-raugas
 header_pages:
   - index.md
+  - V4-RESULTS-MAP.md
   - V3-RESULTS-MAP.md

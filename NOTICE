@@ -1,7 +1,9 @@
-K3Atoms: Lean 4 formalization for arXiv:2608.12191
+K3Atoms: Lean 4 formalization for arXiv:2608.12191v4
 Copyright 2026 Mark Raugas
 
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The Lean code, scripts and documentation are licensed under the Apache License, Version 2.0
+(see LICENSE). The code in numerics/ is licensed under the BSD 3-Clause License (see
+numerics/LICENSE). The paper in papers/ is distributed on arXiv under the arXiv licence.
 
 This product includes two Lean files from quantum-topology
 (https://github.com/formal-math-library/quantum-topology), modified, under the Apache License,
@@ -9,10 +11,17 @@ Version 2.0. They are in vendor/quantum-topology/, with that project's LICENSE a
 changes are listed in vendor/quantum-topology/VENDORED.md.
 
 This product depends on the following software, which it does not include. The build tool
-downloads it at the revisions named in lean-toolchain and lake-manifest.json.
+downloads the Lean dependencies at the revisions named in lean-toolchain and lake-manifest.json;
+the Python dependencies of numerics/ are listed in its requirements files.
 
 Apache License, Version 2.0:
   Lean 4, Mathlib, Tau Ceti, batteries, aesop, Qq, ProofWidgets4, import-graph,
   LeanSearchClient, plausible
 MIT License:
-  Cli
+  Cli, python-flint
+BSD 3-Clause License:
+  NumPy, SciPy, SymPy, mpmath
+BSD 2-Clause License:
+  Numba
+Matplotlib License (PSF-based):
+  Matplotlib

@@ -1,0 +1,10 @@
+k <= 120: Im S_k = 0, one base per k, q_k > 0 for all k (exact).  358 s
+max relative difference from k2k.txt: 2.67e-51
+1 G1 1/16
+2 G3 1617/1280
+3 G1 435149/229376
+4 G3 2822232963/5242880
+
+real	5m58.363s
+user	5m58.285s
+sys	0m0.017s

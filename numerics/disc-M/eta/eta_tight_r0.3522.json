@@ -1,0 +1,9 @@
+{
+ "rho": 0.3522,
+ "target": 1.1694,
+ "certified": true,
+ "eta_upper": 1.1693997699767351,
+ "eta_sampled": 1.1692892160572745,
+ "pieces": 3354,
+ "seconds": 24.1
+}

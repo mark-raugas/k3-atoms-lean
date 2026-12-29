@@ -4,7 +4,7 @@ Line numbers refer to `main.tex` of the arXiv **v3** source of arXiv:2608.12191 
 
 A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled span of text containing the claim. "Beyond" lists Lean results with no printed counterpart in v3, with the passage they relate to. The Caveat column copies the `v3-note:` of a declaration: how its statement relates to the tagged claim (inputs taken as hypotheses, weaker forms, what is not modelled). Rows without a caveat formalize the tagged claim as stated, in the setting described by the module docstring (an abstract model, or cited classical inputs taken as hypotheses).
 
-1283 tagged declarations, 414 paper references, 517 beyond-the-paper tags.
+1581 tagged declarations, 422 paper references, 800 beyond-the-paper tags.
 
 ## 1 Introduction
 
@@ -235,13 +235,15 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | l. 2725 | 2725 | `K3Atoms.NaturalSOD.slope_9` | K3Atoms.NaturalSOD |  |
 | l. 2725–2726 | 2725–2726 | `K3Atoms.NaturalSOD.slope_9z2`, `K3Atoms.NaturalSOD.slope_9_lt_9z2_iff` | K3Atoms.NaturalSOD |  |
 | l. 2727–2728 | 2727–2728 | `K3Atoms.NaturalSOD.FourfoldData.serre_O_two` | K3Atoms.NaturalSOD |  |
-| `lem:zero-sector` | 2765 | `K3Atoms.CubicKTheory.xi1`, `K3Atoms.CubicKTheory.xi2`, `K3Atoms.CubicKTheory.xi_mem`, `K3Atoms.CubicKTheory.xi_span` | K3Atoms.CubicKTheory |  |
+| `lem:zero-sector` | 2765 | `K3Atoms.CubicKTheory.xi1`, `K3Atoms.CubicKTheory.xi2`, `K3Atoms.CubicKTheory.xi_mem`, `K3Atoms.CubicKTheory.xi_span`, `K3Atoms.KuzA2Lattice.comp_Psi_eq_smul_iff` | K3Atoms.CubicKTheory, K3Atoms.KuzA2Lattice |  |
 | l. 2792–2795 | 2792–2795 | `K3Atoms.CubicKTheory.xi1`, `K3Atoms.CubicKTheory.xi2`, `K3Atoms.CubicKTheory.xi_mem`, `K3Atoms.CubicKTheory.xi_span` | K3Atoms.CubicKTheory |  |
-| l. 2875–2877 | 2875–2877 | `K3Atoms.CubicKTheory.chi_A2` | K3Atoms.CubicKTheory |  |
+| l. 2875–2877 | 2875–2877 | `K3Atoms.CubicKTheory.chi_A2`, `K3Atoms.KuzA2Lattice.chi`, `K3Atoms.KuzA2Lattice.chi4_emb` | K3Atoms.CubicKTheory, K3Atoms.KuzA2Lattice |  |
 | l. 2877–2878 | 2877–2878 | `K3Atoms.CubicKTheory.gram_xi`, `K3Atoms.CubicKTheory.gram_xi_det` | K3Atoms.CubicKTheory |  |
-| l. 2881–2882 | 2881–2882 | `K3Atoms.CubicKTheory.Psi4`, `K3Atoms.CubicKTheory.Psi3` | K3Atoms.CubicKTheory |  |
-| l. 2892–2893 | 2892–2893 | `K3Atoms.CubicKTheory.Psi4_lam1`, `K3Atoms.CubicKTheory.Psi4_lam2` | K3Atoms.CubicKTheory |  |
+| l. 2881–2882 | 2881–2882 | `K3Atoms.CubicKTheory.Psi4`, `K3Atoms.CubicKTheory.Psi3`, `K3Atoms.KuzA2Lattice.Psi4_emb` | K3Atoms.CubicKTheory, K3Atoms.KuzA2Lattice |  |
+| l. 2891–2894 | 2891–2894 | `K3Atoms.KuzA2Lattice.comp_Psi_eq_smul_iff` | K3Atoms.KuzA2Lattice |  |
+| l. 2892–2893 | 2892–2893 | `K3Atoms.CubicKTheory.Psi4_lam1`, `K3Atoms.CubicKTheory.Psi4_lam2`, `K3Atoms.KuzA2Lattice.Psi`, `K3Atoms.KuzA2Lattice.Psi4_emb` | K3Atoms.CubicKTheory, K3Atoms.KuzA2Lattice |  |
 | l. 2892–2894 | 2892–2894 | `K3Atoms.CubicKTheory.Psi3_xi1`, `K3Atoms.CubicKTheory.Psi3_xi2` | K3Atoms.CubicKTheory |  |
+| l. 2898–2899 | 2898–2899 | `K3Atoms.KuzA2Lattice.im_conj_mul_zeta3`, `K3Atoms.KuzA2Lattice.orient_of_zeta3` | K3Atoms.KuzA2Lattice |  |
 | l. 2898–2904 | 2898–2904 | `K3Atoms.CubicKTheory.orient_A2` | K3Atoms.CubicKTheory |  |
 | l. 2902–2903 | 2902–2903 | `K3Atoms.CubicKTheory.charge_PL` | K3Atoms.CubicKTheory |  |
 | l. 2904–2906 | 2904–2906 | `K3Atoms.G3Inequalities.orient_xi` | K3Atoms.G3Inequalities |  |
@@ -620,8 +622,19 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 
 | Reference | v3 line | Lean declaration(s) | Module | Caveat |
 |---|---|---|---|---|
+| `thm:det-lg` | 6978 | `K3Atoms.DetLGOrder.lgOrder_of_dunster`, `K3Atoms.DetLGOrder.det_lg_allorders` | K3Atoms.DetLGOrder | `lgOrder_of_dunster`: Dunster's theorem and Lemma `lem:det-lg-coeff`(b), (c) are hypotheses (`DunsterLG`, `LGCoeffPeriods`), with the geometric input `LiouvilleNormalForm` as in part (i).; `det_lg_allorders`: Dunster's theorem and Lemma `lem:det-lg-coeff`(b), (c) are hypotheses (`DunsterLG`, `LGCoeffPeriods`); `D` is continuous (it is entire). |
+| `eq:lg-log` | 6989 | `K3Atoms.DetLGOrder.det_lg_allorders` | K3Atoms.DetLGOrder | `det_lg_allorders`: Dunster's theorem and Lemma `lem:det-lg-coeff`(b), (c) are hypotheses (`DunsterLG`, `LGCoeffPeriods`); `D` is continuous (it is entire). |
+| `eq:lg-allorders` | 6997 | `K3Atoms.DetLGOrder.lgOrder_of_dunster`, `K3Atoms.DetLGOrder.det_lg_allorders` | K3Atoms.DetLGOrder | `lgOrder_of_dunster`: Dunster's theorem and Lemma `lem:det-lg-coeff`(b), (c) are hypotheses (`DunsterLG`, `LGCoeffPeriods`), with the geometric input `LiouvilleNormalForm` as in part (i).; `det_lg_allorders`: Dunster's theorem and Lemma `lem:det-lg-coeff`(b), (c) are hypotheses (`DunsterLG`, `LGCoeffPeriods`); `D` is continuous (it is entire). |
 | `eq:lg-V` | 7041 | `K3Atoms.DetLG.totalVar`, `K3Atoms.DetLG.LiouvilleNormalForm.V` | K3Atoms.DetLG |  |
 | `lem:det-mellin` | 7271 | `K3Atoms.HWKB.tendsto_logCanonProd_of_wkb`, `K3Atoms.HWKB.voros_of_wkb`, `K3Atoms.HWKB.logCanonProd_sub_eventuallyEq_of_wkb`, `K3Atoms.HWKB.isBigO_logCanonProd_of_wkb`, `K3Atoms.HWKB.WKBLead.coeffs_core`, `K3Atoms.HWKB.WKBLead.toHypBase`, `K3Atoms.HWKB.WKBLead.coeffs`, `K3Atoms.HWKB.WKBLead.toHyp`, `K3Atoms.HWKB.HypWKB.coeffs`, `K3Atoms.HWKB.HypWKB.toHyp`, `K3Atoms.HWKB.DetAsymp.ofWKBLead`, `K3Atoms.HWKB.DetAsymp.ofWKB` | K3Atoms.HWKBVoros, K3Atoms.HWKBVorosNoCont, K3Atoms.HWKB | `voros_of_wkb`: the continuation of `ζ_D` and the sector hypothesis are inputs, as for `voros_dictionary`; the WKB form of `D` enters only at leading order. |
+
+### C.2 The Stokes jump on the ray
+
+| Reference | v3 line | Lean declaration(s) | Module | Caveat |
+|---|---|---|---|---|
+| `thm:det-stokes` | 8056 | `K3Atoms.DetBorelStep.BorelStrip.eqOn`, `K3Atoms.DetBorelStep.BorelStrip.eqOn_of_sectorial`, `K3Atoms.DetBorelStep.BorelStrip.tendsto_lateral_plus`, `K3Atoms.DetBorelStep.BorelStrip.tendsto_lateral_minus`, `K3Atoms.DetBorelStep.lateral_jump`, `K3Atoms.DetBorelStep.slice_jump` | K3Atoms.DetBorelStep | `eqOn`: the continuation of the Borel transform (`BorelSector`) and the representation in one direction (`BorelStrip`) are hypotheses.; `eqOn_of_sectorial`: the continuation of the Borel transform (`BorelSector`) and the representation in one direction (`BorelStrip`) are hypotheses.; `tendsto_lateral_plus`: the continuation of the Borel transform and the representation in one direction are hypotheses.; `tendsto_lateral_minus`: as `tendsto_lateral_plus`.; `lateral_jump`: the continuations of the Borel transforms and the representations in one direction are hypotheses; the relation between `gp` and `gm` is the `T`-system.; `slice_jump`: the continuations of the Borel transform (Theorem `thm:det-stokes`(i)) and the representations in one direction are hypotheses; the relation between `gp` and `gm` is a hypothesis here (it is the `T`-system of `K3Atoms.DetTSystem` with the reflection). |
+| `eq:sr-sum` | 8072 | `K3Atoms.DetBorelStep.BorelStrip.eqOn`, `K3Atoms.DetBorelStep.BorelStrip.eqOn_of_sectorial` | K3Atoms.DetBorelStep | `eqOn`: the continuation of the Borel transform (`BorelSector`) and the representation in one direction (`BorelStrip`) are hypotheses.; `eqOn_of_sectorial`: the continuation of the Borel transform (`BorelSector`) and the representation in one direction (`BorelStrip`) are hypotheses. |
+| `eq:sr-jump` | 8084 | `K3Atoms.DetBorelStep.BorelStrip.tendsto_lateral_plus`, `K3Atoms.DetBorelStep.BorelStrip.tendsto_lateral_minus`, `K3Atoms.DetBorelStep.lateral_jump`, `K3Atoms.DetBorelStep.slice_jump` | K3Atoms.DetBorelStep | `tendsto_lateral_plus`: the continuation of the Borel transform and the representation in one direction are hypotheses.; `tendsto_lateral_minus`: as `tendsto_lateral_plus`.; `lateral_jump`: the continuations of the Borel transforms and the representations in one direction are hypotheses; the relation between `gp` and `gm` is the `T`-system.; `slice_jump`: the continuations of the Borel transform (Theorem `thm:det-stokes`(i)) and the representations in one direction are hypotheses; the relation between `gp` and `gm` is a hypothesis here (it is the `T`-system of `K3Atoms.DetTSystem` with the reflection). |
 
 ## Beyond the paper
 
@@ -680,6 +693,13 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetBetaBound.betaConst_eq` | K3Atoms.DetBetaBound | cf. `lem:det-lg-eff`, l. 9169 |  |
 | `K3Atoms.DetBetaBound.betaConst_le` | K3Atoms.DetBetaBound | cf. `lem:det-lg-eff`, l. 9169 |  |
 | `K3Atoms.DetBetaBound.betaIntegral_eq` | K3Atoms.DetBetaBound | cf. `lem:det-lg-eff`, l. 9169 |  |
+| `K3Atoms.DetBetaContiguous.betaLM` | K3Atoms.DetBetaContiguous | cf. `thm:det-lg`, l. 6978 |  |
+| `K3Atoms.DetBetaContiguous.betaLM_contig_one` | K3Atoms.DetBetaContiguous | cf. `thm:det-lg`, l. 6978 |  |
+| `K3Atoms.DetBetaContiguous.betaLM_contig_two` | K3Atoms.DetBetaContiguous | cf. `thm:det-lg`, l. 6978 |  |
+| `K3Atoms.DetBetaContiguous.contig_unique` | K3Atoms.DetBetaContiguous | cf. `thm:det-lg`, l. 6978 |  |
+| `K3Atoms.DetBetaContiguous.loopInt` | K3Atoms.DetBetaContiguous | cf. `thm:det-lg`, l. 6978 |  |
+| `K3Atoms.DetBetaContiguous.loopInt_eq_betaLM` | K3Atoms.DetBetaContiguous | cf. `thm:det-lg`, l. 6978 |  |
+| `K3Atoms.DetBetaContiguous.loop_eq_beta` | K3Atoms.DetBetaContiguous | cf. `thm:det-lg`, l. 6978 | (R1), (R2) and (S) for the loop periods (the contour part) are hypotheses. |
 | `K3Atoms.DetTSystem.Zp_polar` | K3Atoms.DetBohrSommerfeld | cf. `cor:det-bs`, l. 7785 |  |
 | `K3Atoms.DetTSystem.Zp_wall` | K3Atoms.DetBohrSommerfeld | cf. `cor:det-bs`, l. 7785 |  |
 | `K3Atoms.DetTSystem.aBS` | K3Atoms.DetBohrSommerfeld | cf. `cor:det-bs`, l. 7785 |  |
@@ -689,6 +709,9 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetTSystem.location_of_eq_zero_one` | K3Atoms.DetBohrSommerfeld | cf. `cor:det-bs`, l. 7785 |  |
 | `K3Atoms.DetTSystem.norm_Zp_sub_le_of_eq_zero` | K3Atoms.DetBohrSommerfeld | cf. `cor:det-bs`, l. 7785 |  |
 | `K3Atoms.DetTSystem.re_Zp_polar` | K3Atoms.DetBohrSommerfeld | cf. `cor:det-bs`, l. 7785 |  |
+| `K3Atoms.DetBorelStep.BorelSector` | K3Atoms.DetBorelStep | cf. `thm:det-stokes`, l. 8056 |  |
+| `K3Atoms.DetBorelStep.BorelStrip` | K3Atoms.DetBorelStep | cf. `prop:det-borel`, l. 7361; `thm:det-stokes`, l. 8056 |  |
+| `K3Atoms.DetBorelStep.SectorialExpansion` | K3Atoms.DetBorelStep | cf. `thm:det-stokes`, l. 8056 |  |
 | `K3Atoms.DetCensusWall.census_beta` | K3Atoms.DetCensusBeta | cf. `thm:det-census`, l. 9321 |  |
 | `K3Atoms.DetCensusWall.wall_census_beta` | K3Atoms.DetCensusBeta | cf. `prop:det-zeros-eff`, l. 9240 |  |
 | `K3Atoms.DetCensusWall.EffBound` | K3Atoms.DetCensusChart | cf. `lem:det-lg-eff`, l. 9169 |  |
@@ -735,6 +758,11 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetCensusWall.wall_deriv_margin` | K3Atoms.DetCensusWall | cf. `prop:det-zeros-eff`, l. 9240 |  |
 | `K3Atoms.DetCensusWall.wall_rouche` | K3Atoms.DetCensusWall | cf. `prop:det-zeros-eff`, l. 9240; `cor:det-bs`, l. 7785 |  |
 | `K3Atoms.DetCensusWall.wall_rouche_comp` | K3Atoms.DetCensusWall | cf. `prop:det-zeros-eff`, l. 9240; `cor:det-bs`, l. 7785 |  |
+| `K3Atoms.DetDiscM.cos_pos_of_sin` | K3Atoms.DetDiscM | — |  |
+| `K3Atoms.DetDiscM.disc_harmonic_step` | K3Atoms.DetDiscM | — | the maximum principle is a hypothesis (`hmax`). |
+| `K3Atoms.DetDiscM.exists_branch` | K3Atoms.DetDiscM | — |  |
+| `K3Atoms.DetDiscM.zn_eq_loop` | K3Atoms.DetDiscM | cf. `thm:det-lg`, l. 6978 | (R1), (R2) and (S) for the loop periods (the contour part) are hypotheses. |
+| `K3Atoms.DetDiscM.zn_zero` | K3Atoms.DetDiscM | cf. `thm:det-lg`, l. 6978 |  |
 | `K3Atoms.DetLG.LGPair` | K3Atoms.DetLG | cf. `prop:det-log2`, l. 5791 |  |
 | `K3Atoms.DetLG.LGPair.norm_rho_le` | K3Atoms.DetLG | cf. `prop:det-log2`, l. 5791 |  |
 | `K3Atoms.DetLG.LGPair.wronskian_eq_rho` | K3Atoms.DetLG | cf. `prop:det-log2`, l. 5791 |  |
@@ -773,6 +801,13 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetLG.scale_hasDerivAt` | K3Atoms.DetLGLiouville | cf. `prop:det-log2`, l. 5791 |  |
 | `K3Atoms.DetLG.scale_wronskian` | K3Atoms.DetLGLiouville | cf. `prop:det-log2`, l. 5791 |  |
 | `K3Atoms.DetLG.schwarzian_eq` | K3Atoms.DetLGLiouville | cf. `lem:det-strip`, l. 5717 |  |
+| `K3Atoms.DetLGOrder.DunsterLG` | K3Atoms.DetLGOrder | cf. `thm:det-lg`, l. 6978; `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetLGOrder.DunsterPair` | K3Atoms.DetLGOrder | cf. `thm:det-lg`, l. 6978 |  |
+| `K3Atoms.DetLGOrder.LGCoeffPeriods` | K3Atoms.DetLGOrder | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetLGOrder.det_eq_dunster` | K3Atoms.DetLGOrder | cf. `thm:det-lg`, l. 6978 |  |
+| `K3Atoms.DetLGOrder.eq_zero_iff_of_dunster` | K3Atoms.DetLGOrder | cf. `cor:det-bs`, l. 7785 | Dunster's theorem and Lemma `lem:det-lg-coeff`(b), (c) are hypotheses. |
+| `K3Atoms.DetLGOrder.sum_periods` | K3Atoms.DetLGOrder | cf. `thm:det-lg`, l. 6978; `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetLGOrder.twoterm_of_dunster` | K3Atoms.DetLGOrder | cf. `thm:det-twoterm`, l. 7622 | Dunster's theorem and Lemma `lem:det-lg-coeff`(b), (c) are hypotheses. |
 | `K3Atoms.DetLG.exists_sector_of_lg` | K3Atoms.DetLGSector | cf. `prop:det-log2`, l. 5791 | this is the sector hypothesis of the Lean versions of Prop. prop:det-log2 (absent from v3, where it is implicit in the zero data), here derived. |
 | `K3Atoms.DetLG.LiouvilleData` | K3Atoms.DetLGStrip | cf. `lem:det-strip`, l. 5717; `eq:beta-period`, l. 4305; `prop:det-log2`, l. 5791 |  |
 | `K3Atoms.DetLG.LiouvilleData.isRecessiveBot` | K3Atoms.DetLGStrip | cf. `prop:det-log2`, l. 5791 |  |
@@ -796,6 +831,7 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetLeastTerm.leastTerm_bounds` | K3Atoms.DetLeastTerm | cf. `thm:lt-ray`, l. 8686 |  |
 | `K3Atoms.DetLeastTerm.leastTerm_ray` | K3Atoms.DetLeastTerm | cf. `thm:lt-ray`, l. 8686 |  |
 | `K3Atoms.DetLeastTerm.leastTerm_window` | K3Atoms.DetLeastTerm | cf. `thm:lt-ray`, l. 8686 |  |
+| `K3Atoms.DetLeastTerm.no_early_ascent` | K3Atoms.DetLeastTerm | cf. `thm:lt-ray`, l. 8686 | the large-order bound for `k ≥ k₀` (from `cor:sr-largeorder`) is a hypothesis. |
 | `K3Atoms.DetLeastTerm.partial_fraction` | K3Atoms.DetLeastTerm | cf. `lem:lt-median`, l. 8509 |  |
 | `K3Atoms.DetLeastTerm.subst_q` | K3Atoms.DetLeastTerm | cf. `lem:lt-median`, l. 8509 |  |
 | `K3Atoms.DetLeastTermPos.Kslice` | K3Atoms.DetLeastTermPos | cf. `rem:lt-positivity`, l. 8858 |  |
@@ -815,6 +851,79 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetTSystem.rotation_rate` | K3Atoms.DetOffSlice | cf. `lem:det-R`, l. 8977 |  |
 | `K3Atoms.DetTSystem.step6_ratio` | K3Atoms.DetOffSlice | cf. `thm:det-lg-b`, l. 9033 |  |
 | `K3Atoms.DetTSystem.wronskian_normalisation` | K3Atoms.DetOffSlice | cf. `thm:det-lg-b`, l. 9033 |  |
+| `K3Atoms.DetPhase.BorelStrip.eqOn_of_sectorial_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `thm:det-stokes`, l. 8056 | the continued Borel transform (`BorelSector`), the representation in one direction (`BorelStrip`) and the sectorial expansion (`SectorialExpansion`) at the rotated point are hypotheses. |
+| `K3Atoms.DetPhase.BorelStrip.eqOn_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `thm:det-stokes`, l. 8056 | the continued Borel transform (`BorelSector`) and the representation in one direction (`BorelStrip`) at the rotated point are hypotheses. |
+| `K3Atoms.DetPhase.Dcov` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `eq:ob-D`, l. 8937 |  |
+| `K3Atoms.DetPhase.Dcov_add_five_pi` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.Dcov_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.Dlog_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.E_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.LGCover` | K3Atoms.DetPhase | cf. `thm:det-lg-b`, l. 9033 | the Liouville–Green asymptotics are a hypothesis. |
+| `K3Atoms.DetPhase.LGCover.Dlog_ne_zero` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | Theorem `thm:det-lg-b`(i) (`LGCover`) is a hypothesis. |
+| `K3Atoms.DetPhase.LGCover.ne_zero` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | Theorem `thm:det-lg-b`(i) (`LGCover`) is a hypothesis. |
+| `K3Atoms.DetPhase.LGCover.ne_zero_sector` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | Theorem `thm:det-lg-b`(i) at the two phases (`LGCover`) is a hypothesis. |
+| `K3Atoms.DetPhase.LGCover.ofRot` | K3Atoms.DetPhase | cf. `thm:det-lg-b`, l. 9033; `prop:det-borel-b`, l. 9097 | Theorem `thm:det-lg-b` at the phase `0` (`LGCover`) is a hypothesis. |
+| `K3Atoms.DetPhase.LGCover.two_mul_exp_sub_one_lt` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.PhaseGeometry` | K3Atoms.DetPhase | cf. `def:det-R`, l. 8950; `prop:det-borel-b`, l. 9097 | the trajectory geometry, the transport by the pull-back and the scaling `s_k[λ²Q] = λ^{1−k}s_k[Q]` are hypotheses. |
+| `K3Atoms.DetPhase.PhaseGeometry.RegionChart` | K3Atoms.DetPhase | cf. `lem:det-R`, l. 8977; `prop:det-borel-b`, l. 9097 | the chart `lem:det-R`(a), `π < A − B < 2π` and the symmetry of `A₊` are hypotheses. |
+| `K3Atoms.DetPhase.PhaseGeometry.RegionChart.J_eq` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `lem:det-R`, l. 8977 | the chart `lem:det-R`(a) (`RegionChart`) and the transport of the strips (`PhaseGeometry`) are hypotheses. |
+| `K3Atoms.DetPhase.PhaseGeometry.RegionChart.mem_J_iff` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `lem:det-R`, l. 8977 | the chart `lem:det-R`(a) (`RegionChart`) and the transport of the strips (`PhaseGeometry`) are hypotheses. |
+| `K3Atoms.DetPhase.PhaseGeometry.Triangulation` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `def:det-R`, l. 8950 | [BS, Lemma 10.1] and the countability of the saddle phases are hypotheses. |
+| `K3Atoms.DetPhase.PhaseGeometry.Triangulation.J_nonempty` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | [BS, Lemma 10.1] (`Triangulation`) is a hypothesis. |
+| `K3Atoms.DetPhase.PhaseGeometry.Triangulation.mem_J` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | [BS, Lemma 10.1] (`Triangulation`) is a hypothesis. |
+| `K3Atoms.DetPhase.PhaseGeometry.Z_add_five_pi` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | the transport of the periods by the pull-back is the hypothesis `PhaseGeometry`. |
+| `K3Atoms.DetPhase.PhaseGeometry.ZeroStable` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | the trajectory argument at the phase `0` is a hypothesis. |
+| `K3Atoms.DetPhase.PhaseGeometry.ZeroStable.eq_of_isPreconnected` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | the trajectory argument at the phase `0` (`ZeroStable`) is a hypothesis. |
+| `K3Atoms.DetPhase.PhaseGeometry.ZeroStable.eq_of_mem_connectedComponentIn` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | the trajectory argument at the phase `0` (`ZeroStable`) is a hypothesis. |
+| `K3Atoms.DetPhase.PhaseGeometry.ZeroStable.isOpen` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | the trajectory argument at the phase `0` (`ZeroStable`) is a hypothesis. |
+| `K3Atoms.DetPhase.PhaseGeometry.add_int_pi_mem_J` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `def:det-R`, l. 8950 |  |
+| `K3Atoms.DetPhase.PhaseGeometry.height_add_five_pi` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.PhaseGeometry.height_formula` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `lem:det-R`, l. 8977 |  |
+| `K3Atoms.DetPhase.PhaseGeometry.mem_J_add_five_pi` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 | the transport of the strips by the pull-back is the hypothesis `PhaseGeometry`. |
+| `K3Atoms.DetPhase.PhaseGeometry.mem_J_iff_zero_mem` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.PhaseGeometry.mem_J_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `def:det-R`, l. 8950 | the transport of the strips by the pull-back is the hypothesis `PhaseGeometry`. |
+| `K3Atoms.DetPhase.PhaseGeometry.rep_even` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.PhaseGeometry.rep_odd` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.PhaseGeometry.window` | K3Atoms.DetPhase | cf. `lem:det-R`, l. 8977 |  |
+| `K3Atoms.DetPhase.PhaseGeometry.window_closure_disjoint` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.PhaseGeometry.window_iff` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `lem:det-R`, l. 8977 |  |
+| `K3Atoms.DetPhase.Q0_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.RegionChart.gap_of_connected` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.SectorialExpansion.unrot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `thm:det-lg-b`, l. 9033 |  |
+| `K3Atoms.DetPhase.arg_lt_of_near_ray` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.borelSeries_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.disc_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.expansion_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `thm:det-lg-b`, l. 9033 |  |
+| `K3Atoms.DetPhase.gap_of_connected` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.leading_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.mem_rayLaplaceDomain_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.quadDiff_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `def:det-R`, l. 8950 |  |
+| `K3Atoms.DetPhase.rayLaplace_rotB` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.rot_add` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.rot_five_pi` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.rot_pi` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.term_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097 |  |
+| `K3Atoms.DetPhase.vertex_add_int_pi` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `def:det-R`, l. 8950 |  |
+| `K3Atoms.DetPhase.vertex_rot` | K3Atoms.DetPhase | cf. `prop:det-borel-b`, l. 9097; `def:det-R`, l. 8950 |  |
+| `K3Atoms.DetPositivityExact.Bq_eq_betaRed` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858 |  |
+| `K3Atoms.DetPositivityExact.Bq_term` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858 |  |
+| `K3Atoms.DetPositivityExact.Gk` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858 |  |
+| `K3Atoms.DetPositivityExact.Pk` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetPositivityExact.S` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetPositivityExact.S_even_eq_sum` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetPositivityExact.aSum_of_loops` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858; `lem:sr-input`, l. 7959 | (R1), (R2), (S) for the loop periods, the substitution and the linearity of the period are hypotheses. |
+| `K3Atoms.DetPositivityExact.a_pos_of_loops` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858 | (R1), (R2), (S) for the loop periods, the substitution and the linearity of the period are hypotheses. |
+| `K3Atoms.DetPositivityExact.betaSum` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858 |  |
+| `K3Atoms.DetPositivityExact.betaSum_eq_qOf` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858 |  |
+| `K3Atoms.DetPositivityExact.betaSum_pos` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858 |  |
+| `K3Atoms.DetPositivityExact.ev` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetPositivityExact.ev_Pk_succ` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetPositivityExact.pk` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetPositivityExact.pk_rec` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetPositivityExact.poch_gamma` | K3Atoms.DetPositivityExact | cf. `rem:lt-positivity`, l. 8858 |  |
+| `K3Atoms.DetPositivityExact.riccati_S` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
+| `K3Atoms.DetPositivityExact.riccati_unique` | K3Atoms.DetPositivityExact | cf. `lem:det-lg-coeff`, l. 7144 |  |
 | `K3Atoms.DetTSystem.StokesJump` | K3Atoms.DetStokesJump | cf. `thm:det-stokes`, l. 8056; `eq:sr-jump`, l. 8084 |  |
 | `K3Atoms.DetTSystem.StokesJump.X_real` | K3Atoms.DetStokesJump | cf. `cor:sr-median`, l. 8313 |  |
 | `K3Atoms.DetTSystem.StokesJump.exp_jump_eq_conj_form` | K3Atoms.DetStokesJump | cf. `conj:jumps`, l. 6302; `eq:sr-jump`, l. 8084 |  |
@@ -823,6 +932,99 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetTSystem.StokesJump.re_minus` | K3Atoms.DetStokesJump | cf. `cor:sr-median`, l. 8313 |  |
 | `K3Atoms.DetTSystem.StokesJump.re_plus` | K3Atoms.DetStokesJump | cf. `cor:sr-median`, l. 8313 |  |
 | `K3Atoms.DetTSystem.StokesJump.sr_median` | K3Atoms.DetStokesJump | cf. `cor:sr-median`, l. 8313; `thm:det-stokes`, l. 8056 |  |
+| `K3Atoms.DetTSystem.A_sharp` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.cover` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.cover_add_five` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.cover_tsystem` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.d_one_eq_conj_sharp` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `cor:sr-median`, l. 8313 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.d_three_eq_conj_sharp` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `cor:sr-median`, l. 8313 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.d_zero_mul_conj_sharp` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `cor:sr-median`, l. 8313 |  |
+| `K3Atoms.DetTSystem.StokesB.Bq` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.Bq_neg_quarter_neg_half` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.Bq_quarter_half` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.G4_mul_H4` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.Gamma_quarter_pow_eight_gt` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.betaConst_eq_G4` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.betaIntegral_quarter_half` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cMinus` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cMinus_pos` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cPlus` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.chamber_lengths_pos` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.chamber_lengths_sum` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.chi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.chi_ddp_self` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ch₁` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ch₂` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ch₃` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ch₄` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ch₅` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ch₆` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ch₇` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ch₈` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.clusterVar` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cluster_A2` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cluster_chambers` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cluster_cross_B_add_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cluster_tsystem` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130; `lem:det-tsystem`, l. 7579 |  |
+| `K3Atoms.DetTSystem.StokesB.cover_gaps` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_A` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_A_add_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_A_sub_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_A_sub_three_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_A_sub_two_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_B` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_B_add_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_B_add_three_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_B_add_two_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.cross_B_sub_pi` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ddp` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ddp_minus` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ddp_minus_plus` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ddp_neg_minus` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ddp_neg_plus` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ddp_pentagon` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ddp_plus` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.eps1_deriv` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.eps1_zero` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.g_deriv` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.hasSum_pole_pair` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.m_bounds` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.median_iff` | K3Atoms.DetStokesOffSlice | cf. `cor:sr-median`, l. 8313; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.median_real_iff` | K3Atoms.DetStokesOffSlice | cf. `cor:sr-median`, l. 8313; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.mutA2` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.mutA2_iterate_five` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.overlap_rays` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.pair` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.poleCoef` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.poleCoef_even` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.poleCoef_odd` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ray_mem_persist` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.ray_mem_plus` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.rays_strictMono` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.s2_exact` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.sector_sub` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.theta_bounds` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z0` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z0_mul_conj_z2` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z0_mul_z1` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z0_mul_z2` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z1` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z1_sq` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z2` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z2coef` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.StokesB.z2coef_eq` | K3Atoms.DetStokesOffSlice | cf. `thm:det-stokes`, l. 8056; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.dB_iotaB` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.iotaB` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.iotaB_iotaB` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.iotaB_sig` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.iotaB_sig_iotaB` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.iotaB_sig_repB` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.iotaB_sig_sq` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.repB` | K3Atoms.DetStokesOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.repB_add_two_pi` | K3Atoms.DetStokesOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.repB_fixed_imag` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `cor:sr-median`, l. 8313 |  |
+| `K3Atoms.DetTSystem.repB_fixed_real` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.sig_three_iotaB_sig` | K3Atoms.DetStokesOffSlice | cf. `lem:det-reflection`, l. 5432; `rem:det-b-scope`, l. 9130 |  |
 | `K3Atoms.DetTSystem.Reflection.dn_refl` | K3Atoms.DetTSystem | cf. `lem:det-reflection`, l. 5432 |  |
 | `K3Atoms.DetTSystem.Reflection.dn_rot_real_on_ray` | K3Atoms.DetTSystem | cf. `lem:det-reflection`, l. 5432 |  |
 | `K3Atoms.DetTSystem.SibuyaCauchy` | K3Atoms.DetTSystem | cf. `lem:det-tsystem`, l. 7579; `lem:det-reflection`, l. 5432 |  |
@@ -867,6 +1069,67 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetTSystem.threeterm` | K3Atoms.DetTwoTerm | cf. `thm:det-twoterm`, l. 7622; `lem:det-tsystem`, l. 7579 |  |
 | `K3Atoms.DetTSystem.twoterm` | K3Atoms.DetTwoTerm | cf. `thm:det-twoterm`, l. 7622; `lem:det-tsystem`, l. 7579 |  |
 | `K3Atoms.DetTSystem.twoterm_bounds` | K3Atoms.DetTwoTerm | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.F3_Ahat_lt` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.LGRot` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-lg-b`, l. 9033; `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.LGRot.F1` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.LGRot.F3` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.LGRot.F4` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.Qcub` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.Qcub_neg` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.Qcub_pullback` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.crossRatio` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.d` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.d_add_five` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.dn_tsystem` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130; `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.dz` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.dz_tsystem` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130; `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.eq_zero_iff_F3` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `cor:det-bs`, l. 7785 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.eq_zero_iff_F3_log` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `cor:det-bs`, l. 7785 | the single-strip asymptotics at the two rotated points are hypotheses. |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.rho_lt_one` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `thm:det-lg-b`, l. 9033 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.threeterm_F1` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `thm:det-lg-b`, l. 9033 | the single-strip asymptotics at the two rotated points are hypotheses. |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.tsystem_sig` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.twoterm_F3` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `thm:det-lg-b`, l. 9033 | the single-strip asymptotics at the two rotated points are hypotheses. |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.twoterm_F4` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `thm:det-lg-b`, l. 9033 | the single-strip asymptotics at the two rotated points are hypotheses. |
+| `K3Atoms.DetTSystem.SibuyaCauchyB.twoterm_lead` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `thm:det-lg-b`, l. 9033 | the leading-order asymptotics at the two rotated points are hypotheses. |
+| `K3Atoms.DetTSystem.brk` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.brk_adj` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.brk_diag` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.brk_plucker` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130; `lem:det-tsystem`, l. 7579 |  |
+| `K3Atoms.DetTSystem.brk_zero_three` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.chamber_F1` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.chamber_F3` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.chamber_F4` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.chamber_reindex` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.chamber_zero_F1` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `cor:det-bs`, l. 7785 |  |
+| `K3Atoms.DetTSystem.chamber_zero_F3` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622; `cor:det-bs`, l. 7785 |  |
+| `K3Atoms.DetTSystem.circuit` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 | the symmetry of the companion paper (contour geometry) is a hypothesis. |
+| `K3Atoms.DetTSystem.count_half` | K3Atoms.DetTwoTermOffSlice | cf. `cor:det-bs`, l. 7785 |  |
+| `K3Atoms.DetTSystem.count_half_eq_round` | K3Atoms.DetTwoTermOffSlice | cf. `cor:det-bs`, l. 7785 |  |
+| `K3Atoms.DetTSystem.cover` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.dB` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.dB_tsystem_of` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130; `lem:det-tsystem`, l. 7579 |  |
+| `K3Atoms.DetTSystem.edge_A` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.edge_B` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.edge_failure` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 | the convergence statements along the edge ray are hypotheses. |
+| `K3Atoms.DetTSystem.exp_hbar_rot` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.exp_rot_nu_int` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.exp_two_pi_nu` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.exp_two_pi_nu_one` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.five_pi_div_two_lt` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.inside_F3` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.neg_omega_sq_mul_w` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.not_tendsto_one_add_of_norm` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.offset_even` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.offset_odd` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 | the identity `A₊(−ς) = A₋(ς) + 3π/2` (from the symmetry of the companion paper) is a hypothesis. |
+| `K3Atoms.DetTSystem.sig_iterate` | K3Atoms.DetTwoTermOffSlice | cf. `rem:det-b-scope`, l. 9130 |  |
+| `K3Atoms.DetTSystem.sign_odd_rep` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.slice_F1` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.slice_F3` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.slice_F4` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.slice_single` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.window_F1` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.window_F3` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
+| `K3Atoms.DetTSystem.window_F4` | K3Atoms.DetTwoTermOffSlice | cf. `thm:det-twoterm`, l. 7622 |  |
 | `K3Atoms.DetTSystem.ArgLog` | K3Atoms.DetWinding | cf. `cor:det-golden`, l. 5824 |  |
 | `K3Atoms.DetTSystem.ArgLog.exists_int` | K3Atoms.DetWinding | cf. `cor:det-golden`, l. 5824 |  |
 | `K3Atoms.DetTSystem.ArgLog.exists_of_ne_zero` | K3Atoms.DetWinding | cf. `cor:det-golden`, l. 5824 |  |
@@ -884,6 +1147,8 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.DetTSystem.pi_sub_gt` | K3Atoms.DetWinding | cf. `cor:det-golden`, l. 5824 |  |
 | `K3Atoms.DetTSystem.rpow_twenty_gt` | K3Atoms.DetWinding | cf. `cor:det-golden`, l. 5824 |  |
 | `K3Atoms.DetTSystem.zeta_one_mem_line` | K3Atoms.DetWinding | cf. `eq:det-zeta-real`, l. 5708 |  |
+| `K3Atoms.DetZetaRes.zetaRes_golden` | K3Atoms.DetZetaRes | cf. `eq:det-zeta0`, l. 4994; `prop:det-log2`, l. 5791 | the decomposition of `ζ_D` and the continuation of `ζ_res` are hypotheses. |
+| `K3Atoms.DetZetaRes.zetaRes_zero` | K3Atoms.DetZetaRes | cf. `eq:det-zeta0`, l. 4994; `prop:det-log2`, l. 5791 | the decomposition of `ζ_D` and the continuation of `ζ_res` are hypotheses. |
 | `K3Atoms.DualSlicing.Slicing.dual_PI` | K3Atoms.DualSlicing | cf. l. 3692–3693 |  |
 | `K3Atoms.DualSlicing.Slicing.dual_dual_P` | K3Atoms.DualSlicing | cf. l. 3673–3675 |  |
 | `K3Atoms.DualSlicing.Slicing.dual_dual_Z` | K3Atoms.DualSlicing | cf. l. 3673–3675 |  |
@@ -925,6 +1190,21 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.KrzSelection.toy4_hyps` | K3Atoms.KrzSelection | cf. `prop:krz-selection`, l. 3500 |  |
 | `K3Atoms.KrzSelection.toy4_krz_selection` | K3Atoms.KrzSelection | cf. `prop:krz-selection`, l. 3500 |  |
 | `K3Atoms.KunnethTables.collection_K0_basis` | K3Atoms.KunnethTables | cf. `lem:ext`, l. 1763 | K-theoretic consequence only: fullness (the four objects generate `D^b(ℙ¹ × ℙ¹)` as a triangulated category) is not formalised; `K₀(ℙ¹ × ℙ¹) ≅ ℤ⁴` via these coordinates is the classical input of `P1Classes`. |
+| `K3Atoms.KuzA2Lattice.Psi_cube` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.Psi_eq_refl1_refl2` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.Psi_ne_id` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.chi_Psi` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.chi_self_le` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.chi_self_ne_two` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.chi_skew` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.chi_symm` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.mob_fixed_iff` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.mob_fixed_im_pos_iff` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.no_walls` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.no_walls_blms` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315; l. 2898–2904 |  |
+| `K3Atoms.KuzA2Lattice.no_walls_of_zeta3` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.ratio_comp_Psi` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
+| `K3Atoms.KuzA2Lattice.sq_add_add_one_eq_zero_iff` | K3Atoms.KuzA2Lattice | cf. `rem:coupled-preview`, l. 2315 |  |
 | `K3Atoms.LegendreComplex.F` | K3Atoms.LegendreComplex | cf. `eq:app-symp`, l. 6849 |  |
 | `K3Atoms.LegendreComplex.G` | K3Atoms.LegendreComplex | cf. `eq:app-symp`, l. 6849 |  |
 | `K3Atoms.LegendreComplex.Lfun_eq_two` | K3Atoms.LegendreComplex | cf. `eq:app-symp`, l. 6849 |  |
@@ -1109,6 +1389,22 @@ A label row gives the line of its `\label`; a row `l. N–M` is an unlabelled sp
 | `K3Atoms.SliceBetaPeriods.rotPath` | K3Atoms.SliceBetaPeriods | cf. l. 6774–6782 |  |
 | `K3Atoms.SplittingTaylor.splitting_wrong_cubic` | K3Atoms.SplittingTaylor | cf. l. 6645–6650 |  |
 | `K3Atoms.SplittingTaylor.taylor3v2` | K3Atoms.SplittingTaylor | cf. l. 6645–6650 |  |
+| `K3Atoms.StabilityElementary.FL_phase` | K3Atoms.StabilityElementary | cf. `prop:fourfold-obstruction`, l. 4076 |  |
+| `K3Atoms.StabilityElementary.I0_ne_zero_before_wall` | K3Atoms.StabilityElementary | cf. `lem:prod-path`, l. 1824; `lem:gap-monotone`, l. 1512 |  |
+| `K3Atoms.StabilityElementary.I0_ne_zero_of_gap_lt_two` | K3Atoms.StabilityElementary | cf. `lem:prod-path`, l. 1824; `lem:gap-monotone`, l. 1512 |  |
+| `K3Atoms.StabilityElementary.L_rpow` | K3Atoms.StabilityElementary | cf. `lem:zero-sector`, l. 2765 |  |
+| `K3Atoms.StabilityElementary.R_gt_one` | K3Atoms.StabilityElementary | cf. `prop:twisted-path`, l. 2927; `ques:G4`, l. 6203 |  |
+| `K3Atoms.StabilityElementary.ZLPZ` | K3Atoms.StabilityElementary | cf. `prop:fourfold-obstruction`, l. 4076 |  |
+| `K3Atoms.StabilityElementary.Z_EC` | K3Atoms.StabilityElementary | cf. `prop:fourfold-obstruction`, l. 4076 |  |
+| `K3Atoms.StabilityElementary.Z_PL` | K3Atoms.StabilityElementary | cf. `prop:fourfold-obstruction`, l. 4076 |  |
+| `K3Atoms.StabilityElementary.arg_Z_PL` | K3Atoms.StabilityElementary | cf. `prop:fourfold-obstruction`, l. 4076 |  |
+| `K3Atoms.StabilityElementary.gap_even_of_I0_zero` | K3Atoms.StabilityElementary | cf. `lem:prod-path`, l. 1824; `lem:gap-monotone`, l. 1512 |  |
+| `K3Atoms.StabilityElementary.indicial_roots` | K3Atoms.StabilityElementary | cf. `lem:zero-sector`, l. 2765 |  |
+| `K3Atoms.StabilityElementary.nu_phases_feasible` | K3Atoms.StabilityElementary | cf. `prop:twisted-path`, l. 2927; `ques:G4`, l. 6203 |  |
+| `K3Atoms.StabilityElementary.nu_phases_of_b` | K3Atoms.StabilityElementary | cf. `prop:twisted-path`, l. 2927; `ques:G4`, l. 6203 |  |
+| `K3Atoms.StabilityElementary.tendsto_of_near_discrete` | K3Atoms.StabilityElementary | — |  |
+| `K3Atoms.StabilityElementary.theta_iterate_rpow` | K3Atoms.StabilityElementary | cf. `lem:zero-sector`, l. 2765 |  |
+| `K3Atoms.StabilityElementary.zero_sector_recurrence` | K3Atoms.StabilityElementary | cf. `lem:zero-sector`, l. 2765 |  |
 | `K3Atoms.UniformSplitting.GapNeOne` | K3Atoms.UniformSplitting | cf. l. 1505–1508 |  |
 | `K3Atoms.UniformSplitting.SplitModel` | K3Atoms.UniformSplitting | cf. `lem:P1-extent`, l. 1481; `lem:prod-extent`, l. 2002 |  |
 | `K3Atoms.UniformSplitting.ext1_ne_zero_of_gap_one` | K3Atoms.UniformSplitting | cf. l. 1631–1635 |  |
