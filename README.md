@@ -16,7 +16,7 @@ computer-assisted claims.
 |---|---|---|
 | `K3Atoms/`, `K3Atoms.lean` | the Lean library (on Mathlib and Tau Ceti) | Apache-2.0 (`LICENSE`) |
 | `vendor/quantum-topology/` | two vendored Lean files (library `QTVendor`) | Apache-2.0, their own notices |
-| `papers/k3-atoms-v4.pdf` | the paper, arXiv:2608.12191v4 | (see arXiv) |
+| `papers/k3-atoms-v4.pdf` | the paper, arXiv:2608.12191v4, typeset with upright Re, Im (the text is that of arXiv v4) | (see arXiv) |
 | `numerics/` | the paper's Python scripts, reference outputs, certificates and their checkers (the ancillary files of v4) | BSD 3-Clause (`numerics/LICENSE`) |
 | `docs/` | results maps (`V4-RESULTS-MAP.md`, `V3-RESULTS-MAP.md`) and the GitHub Pages site | Apache-2.0 |
 | `scripts/` | axiom check, results-map generators, generator of the quantum-period data | Apache-2.0 |

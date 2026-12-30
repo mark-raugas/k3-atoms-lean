@@ -9,7 +9,7 @@ This repository holds the Lean 4 formalization for the paper
 > determinant line*, [arXiv:2608.12191](https://arxiv.org/abs/2608.12191) (v4).
 
 Release 4.0.0 accompanies arXiv v4. Besides the Lean, it contains the paper itself
-(`papers/k3-atoms-v4.pdf`) and the scripts and certificates of its numerical and
+(`papers/k3-atoms-v4.pdf`, typeset with upright Re, Im; the text is that of arXiv v4) and the scripts and certificates of its numerical and
 computer-assisted claims (`numerics/`, BSD 3-Clause), the paper's ancillary files.
 
 <!-- ZENODO DOI: version DOI of release 4.0.0 goes here -->
