@@ -222,7 +222,7 @@ cubic oscillator (in preparation) will also have its own repository.
 
 Cite the paper, and for the code this repository.
 Release 4.0.0 is [doi:10.5281/zenodo.25771546](https://doi.org/10.5281/zenodo.25771546).
-<!-- ZENODO DOI: version DOI of release 4.1.0 goes here -->
+Release 4.1.0 is [doi:10.5281/zenodo.25842383](https://doi.org/10.5281/zenodo.25842383).
 All versions are [doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25664021).
 
     @article{Raugas:2608.12191,

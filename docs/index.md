@@ -14,9 +14,9 @@ computer-assisted claims (`numerics/`, BSD 3-Clause), the paper's ancillary file
 Release 4.1.0 has the same content, ported to the Lean module system, with two registrations
 for the [Palomar registry](https://palomar-registry.org/) (`palomar/`).
 
-<!-- ZENODO DOI: version DOI of release 4.1.0 goes here -->
 Archived on Zenodo: release 4.0.0 is
-[doi:10.5281/zenodo.25771546](https://doi.org/10.5281/zenodo.25771546); all versions:
+[doi:10.5281/zenodo.25771546](https://doi.org/10.5281/zenodo.25771546); release 4.1.0 is
+[doi:10.5281/zenodo.25842383](https://doi.org/10.5281/zenodo.25842383); all versions:
 [doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25664021).
 
 The source code is on [GitHub](https://github.com/mark-raugas/k3-atoms-lean).
