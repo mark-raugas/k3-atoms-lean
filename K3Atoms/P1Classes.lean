@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # K-theory classes on ℙ¹ and ℙ¹ × ℙ¹; binding objects on ℙ¹
@@ -34,6 +36,8 @@ Coordinates: `K₀(ℙ¹) ≅ ℤ²` by `(rank, degree)`; on ℙ¹ × ℙ¹ the 
   Lemma `lem:swap`, §5;
 * Okada, for the stability of line bundles in the geometric chamber.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.P1Classes
 

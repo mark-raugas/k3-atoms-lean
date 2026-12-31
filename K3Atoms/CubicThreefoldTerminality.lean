@@ -2,7 +2,9 @@
 Copyright (c) 2026 Mark Raugas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import K3Atoms.CubicKTheory
+module
+
+public import K3Atoms.CubicKTheory
 
 /-!
 # Terminality for the cubic threefold: the lattice `K_num(Ku(Y))`
@@ -32,6 +34,8 @@ nontrivial semiorthogonal decomposition `Ku(Y) = ⟨𝒜, ℬ⟩`.
 * L. Pertusi, P. Stellari, *Categorical Torelli theorems: results and open problems*,
   arXiv:2201.03899, Question 2.13
 -/
+
+@[expose] public section
 
 namespace K3Atoms.CubicThreefoldTerminality
 

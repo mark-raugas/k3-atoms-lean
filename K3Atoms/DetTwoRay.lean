@@ -1,8 +1,10 @@
-import Mathlib
-import K3Atoms.LevinSingleRay
-import K3Atoms.LevinIndicator
-import K3Atoms.LevinProduct
-import K3Atoms.LevinNear
+module
+
+public import Mathlib
+public import K3Atoms.LevinSingleRay
+public import K3Atoms.LevinIndicator
+public import K3Atoms.LevinProduct
+public import K3Atoms.LevinNear
 
 /-!
 # The two-ray indicator of the determinant's canonical product
@@ -64,6 +66,8 @@ Levin's single-ray theorem.
 
 Every printed constant checks out.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetTwoRay
 

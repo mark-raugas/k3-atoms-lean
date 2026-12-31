@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.LoopPeriodsBranch
+module
+
+public import Mathlib
+public import K3Atoms.LoopPeriodsBranch
 
 /-!
 # Periods over lifted loops crossing the cuts
@@ -55,6 +57,8 @@ over the loop the boundary terms telescope.
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LoopPeriods
 

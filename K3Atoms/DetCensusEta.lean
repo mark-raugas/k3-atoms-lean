@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The effective constants `ϱ̄`, `η_n` of the census
@@ -17,6 +19,8 @@ hypothesis:
 * `rhoBar_rho0_lt`: `ϱ̄(ρ₀) < 0.2` at `ρ₀ = (2π/β)^{4/5}`;
 * `rhoBar_antitone`: `ϱ̄` is antitone on `r > 0`.
 -/
+
+@[expose] public section
 
 open Real Set
 

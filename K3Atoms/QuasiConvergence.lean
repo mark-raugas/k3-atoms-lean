@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Topology
-import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Action
+module
+
+public import Mathlib
+public import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Topology
+public import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Action
 
 /-!
 # Quasi-convergent paths of stability conditions (HLJR §2), on Tau Ceti
@@ -71,6 +73,8 @@ paths, and `K3Atoms.QcPerturb` keeps the continuity hypotheses of the lemma as f
 * [HLJR] D. Halpern-Leistner, J. Jiang, A. Robotis, *Quasi-convergence of stability conditions*,
   Selecta Math. 32 (2026), arXiv:2401.00600.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.QuasiConvergence
 

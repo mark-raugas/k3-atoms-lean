@@ -2,7 +2,9 @@
 Copyright (c) 2026 Mark Raugas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import K3Atoms.CubicKTheory
+module
+
+public import K3Atoms.CubicKTheory
 
 /-!
 # The Beilinson-type resolution of `N_x` on a cubic fourfold
@@ -39,6 +41,8 @@ paper. Classes are those of `K3Atoms.CubicKTheory` (`chi4`, `chO4`, `cls5`).
 
 * arXiv:2608.12191v4, Proposition `prop:fourfold-obstruction`, Lemma `lem:Nx-resolution`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.CubicFourfoldBeilinson
 

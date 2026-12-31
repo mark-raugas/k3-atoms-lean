@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.VorosSum
-import K3Atoms.VorosMellin
+module
+
+public import Mathlib
+public import K3Atoms.VorosSum
+public import K3Atoms.VorosMellin
 
 /-!
 # The Voros–Mellin dictionary: `ζ_D(0)`, `ζ_D(1)`, `ζ_D′(0)` from the large-`a` expansion
@@ -49,6 +51,8 @@ Abelian (identity theorem on `voroStrip`, then limits along the real axis).
 * P. Flajolet, X. Gourdon, P. Dumas, *Mellin transforms and asymptotics: harmonic sums*,
   Theoret. Comput. Sci. **144** (1995), §2
 -/
+
+@[expose] public section
 
 namespace K3Atoms.VorosDictionary
 

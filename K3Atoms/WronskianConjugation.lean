@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Linear-algebra core of the conjugation argument
@@ -28,6 +30,8 @@ this module proves the algebraic step, over any field, through Cauchy data at a 
 * arXiv:2608.12191 (v3)
 * Sibuya (the solutions `y_k` and `|W[y_k, y_{k+1}]| = 2`)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.WronskianConjugation
 

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # WKB algebra: the Poisson form of `Z₂`, apparency, and the Painlevé I flow
@@ -22,6 +24,8 @@ the Painlevé I flow.
 * arXiv:2608.12191 (v3), Remark `rem:det-poisson`, eq. `eq:det-Z2`, eq. `eq:det-Z2red`,
   Lemma `lem:apparent`, eq. `eq:PIflow`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.WKBAlgebra
 

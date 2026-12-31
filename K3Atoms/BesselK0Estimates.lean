@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.BesselK0Input
+module
+
+public import Mathlib
+public import K3Atoms.BesselK0Input
 
 /-!
 # The two estimates on `F` printed in the proof of Lemma `lem:gap-monotone`
@@ -42,6 +44,8 @@ for all small `w ≠ 0`, not only in the closed upper half-plane, and for `|F|`,
 * arXiv:2608.12191 (v3), Lemma `lem:gap-monotone`
 * DLMF 10.40.2
 -/
+
+@[expose] public section
 
 namespace K3Atoms.BesselK0Estimates
 

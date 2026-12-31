@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # An enclosure of the period constant `β = B(3/4, 3/2)`
@@ -15,6 +17,8 @@ the enclosure `0 < β ≤ 0.959` (`K3Atoms.DetCensusEta`, `K3Atoms.DetCensusWall
   inequality is checked by `decide` (kernel arithmetic);
 * `betaConst_pos`, `betaConst_le`: `0 < β ≤ 0.959`.
 -/
+
+@[expose] public section
 
 open Real Set
 

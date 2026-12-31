@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Transport of local sections along the unit interval (Mathlib candidate)
@@ -35,6 +37,8 @@ being that of `SL₂(ℤ)`).
 
 * arXiv:2608.12191 (v3), App. `app:det`
 -/
+
+@[expose] public section
 
 open Set Topology unitInterval
 

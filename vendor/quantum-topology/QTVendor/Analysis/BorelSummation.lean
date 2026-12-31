@@ -2,12 +2,14 @@
 /-
 Borel transform, Borel summation and resurgence of formal power series.
 -/
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Analysis.Analytic.OfScalars
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Analytic.OfScalars
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Topology.UnitInterval
 
 /-!
 # Borel summation of formal power series
@@ -32,6 +34,8 @@ The Laplace integral is the limit of the integrals over finite intervals, so abs
 is not asked.  The continuation enters only by its values on the ray, where it is unique by the
 identity theorem, so the sum is unique too.
 -/
+
+@[expose] public section
 
 open Filter
 

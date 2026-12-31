@@ -1,5 +1,7 @@
-import Mathlib
-import TauCeti.Analysis.Complex.Conformal.Rouche
+module
+
+public import Mathlib
+public import TauCeti.Analysis.Complex.Conformal.Rouche
 
 /-!
 # The elementary core of the zero census near the wall
@@ -24,6 +26,8 @@ and the radii `r_n`), the minimum-modulus bound `|1 − e^{−z}| ≥ min(1, 2η
 `lem:det-lg-eff`, and the disjointness of the discs `U_n` (which rests on the numerical values
 of `η_n`, `r_n`).
 -/
+
+@[expose] public section
 
 open Complex Metric Finset
 open scoped Real Nat

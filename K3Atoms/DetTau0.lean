@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetCensusEta
+module
+
+public import Mathlib
+public import K3Atoms.DetCensusEta
 
 /-!
 # The Borel radius: explicit inequalities
@@ -26,6 +28,8 @@ hypothesis). The slice uses `ϱ̄ = DetCensusEta.rhoBar` and `β ≥ 0.9585`.
   at `v = 4`;
 * `slice_principal_log`: `e^{−2.2β}(1 + ϱ̄(2.2^{4/5})) < 0.38` for `β ≥ 0.9585`.
 -/
+
+@[expose] public section
 
 open Real
 

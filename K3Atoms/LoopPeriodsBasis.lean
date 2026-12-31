@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.LoopPeriodsCircle
+module
+
+public import Mathlib
+public import K3Atoms.LoopPeriodsCircle
 
 /-!
 # Periods of lifted loops lie in the lattice of the two pair cycles
@@ -32,6 +34,8 @@ position with respect to one cut system is plane topology and is not formalised.
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LoopPeriods
 

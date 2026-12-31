@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The middle splitting of App. A.6: the `ε³` coefficient
@@ -28,6 +30,8 @@ The main-text eq. `splitting` (v3: eq:splitting, l. 2172) stops at
 
 * arXiv:2608.12191 (v3), App. `app:eps`, eq. `splitting`.
 -/
+
+@[expose] public section
 
 open Complex Asymptotics Filter Topology
 

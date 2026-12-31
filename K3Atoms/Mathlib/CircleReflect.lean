@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Circle integrals under the point reflection `z ↦ 2c − z` (Mathlib candidate)
@@ -27,6 +29,8 @@ needed: both sides are interval integrals over a period of the same periodic int
 
 * arXiv:2608.12191 (v3), App. `app:det`
 -/
+
+@[expose] public section
 
 open Complex Set MeasureTheory intervalIntegral
 open scoped Real

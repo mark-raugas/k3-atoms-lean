@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetCensusWall
+module
+
+public import Mathlib
+public import K3Atoms.DetCensusWall
 
 /-!
 # Every zero near the wall lies in a level disc
@@ -15,6 +17,8 @@ elementary cases: `|z| ≤ 1` (from `|e^{−z} − 1| ≥ 2|z| + 1 − e^{|z|}`)
 (the modulus of `e^{−z}`), and `|Re z| < 1/4 < 1 < |z|` (the real part, with `cos y ≤ 0.578`
 for `0.968 ≤ |y| ≤ π`).
 -/
+
+@[expose] public section
 
 open Complex Metric Set
 open scoped Real

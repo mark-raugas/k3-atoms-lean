@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.VorosDictionary
+module
+
+public import Mathlib
+public import K3Atoms.VorosDictionary
 
 /-!
 # An infinite zero family on the two rays: `λ = (n + 1/2)^{4/5}`
@@ -52,6 +54,8 @@ the Voros files (zero family, `σ₀ < 2`, closed sector).
 * A. Voros, *Spectral functions, special functions and the Selberg zeta function*,
   Comm. Math. Phys. **110** (1987)
 -/
+
+@[expose] public section
 
 open Real Set MeasureTheory Filter Topology Asymptotics ComplexConjugate
 open Complex (arg slitPlane I ofReal_cpow cpow_mul ofReal_log ofReal_mul ofReal_im norm_real

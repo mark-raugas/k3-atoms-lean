@@ -1,9 +1,11 @@
-import Mathlib
-import TauCeti.Analysis.SpecialFunctions.Beta.Complex
-import TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin
-import TauCeti.Analysis.SpecialFunctions.Complex.Arg
-import TauCeti.Analysis.Complex.CanonicalProduct.ElementaryFactor
-import TauCeti.Analysis.Complex.Sector.Bounds
+module
+
+public import Mathlib
+public import TauCeti.Analysis.SpecialFunctions.Beta.Complex
+public import TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin
+public import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+public import TauCeti.Analysis.Complex.CanonicalProduct.ElementaryFactor
+public import TauCeti.Analysis.Complex.Sector.Bounds
 
 /-!
 # The Voros kernel `Log (1 + w) − w` and its Mellin transform along a ray
@@ -55,6 +57,8 @@ A Tau Ceti module.
 * A. Voros, *Spectral functions, special functions and the Selberg zeta function*,
   Comm. Math. Phys. **110** (1987)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.VorosKernel
 

@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.DetCensusLocate
-import K3Atoms.DetCensusEta
-import K3Atoms.DetTwoTerm
+module
+
+public import Mathlib
+public import K3Atoms.DetCensusLocate
+public import K3Atoms.DetCensusEta
+public import K3Atoms.DetTwoTerm
 
 /-!
 # The leading chart `Z₀(γ₊)` near the wall and the census of zeros with `|a| ≥ ρ₀`
@@ -11,6 +13,8 @@ Cor. `cor:det-bs`. The chart is `Φ(a) = κ a^{5/4}` with `κ = β e^{3πi/4}` (
 inverse `Ψ(w) = (w/κ)^{4/5}` (`Psi`); on the wall sector `S = {2π/5 ≤ arg a ≤ 4π/5}` it is
 the leading period `Z₀(γ₊)(a) = Z₁(γ₋)(ω⁻¹a)` when `−i K₀ = κ`.
 -/
+
+@[expose] public section
 
 open Complex Metric Set Filter Topology
 open scoped Real

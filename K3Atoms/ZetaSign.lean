@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The sign in the zeta-normalised determinant (finite model)
@@ -44,6 +46,8 @@ it must equal `ζ(1)`.
 
 * arXiv:2608.12191 (v3), eq. `eq:det-zetanorm`
 -/
+
+@[expose] public section
 
 open Complex Finset
 

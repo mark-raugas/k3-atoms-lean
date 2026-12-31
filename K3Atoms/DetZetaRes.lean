@@ -2,7 +2,9 @@
 Copyright (c) 2026 Mark Raugas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The resonance zeta function at `s = 0`
@@ -21,6 +23,8 @@ continues to a neighbourhood of `0`, then `Re ζ_res(0) = 0` by `eq:det-zeta0`
 The decomposition of `ζ_D` (from the zero census) and the continuation of `ζ_res` are
 hypotheses.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real ComplexConjugate

@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.Analysis.Complex.CanonicalProduct.Convergence
-import K3Atoms.LevinIntegrals
+module
+
+public import Mathlib
+public import TauCeti.Analysis.Complex.CanonicalProduct.Convergence
+public import K3Atoms.LevinIntegrals
 
 /-!
 # Growth indicators and genus-one products with zeros on a ray
@@ -40,6 +42,8 @@ the exceptional set for large `|z|` is made explicit because `Real.log 0 = 0`. A
 
 * B. Ja. Levin, *Distribution of zeros of entire functions*, Ch. I–III.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetTwoRay
 

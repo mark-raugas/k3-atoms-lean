@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetLGUnique
-import K3Atoms.DetLGVolterra
+module
+
+public import Mathlib
+public import K3Atoms.DetLGUnique
+public import K3Atoms.DetLGVolterra
 
 /-!
 # Theorem `thm:det-lg` with its analytic input proved
@@ -17,6 +19,8 @@ the geometric input: the Liouville normal form of `D` (Steps 1, 2, 4, 5, 6), in 
 * `det_log2_golden_of_liouville`: from `LiouvilleNormalForm D`;
 * `det_log2_golden_of_recessive'`: from `RecessiveNormalForm D`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLG
 

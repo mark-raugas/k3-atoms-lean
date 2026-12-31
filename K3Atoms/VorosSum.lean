@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetHadamard
-import K3Atoms.VorosKernel
+module
+
+public import Mathlib
+public import K3Atoms.DetHadamard
+public import K3Atoms.VorosKernel
 
 /-!
 # The logarithm of the canonical product and its Mellin transform
@@ -47,6 +49,8 @@ through the expansion of `log Δ_ζ` is not in this file. A Tau Ceti module.
 * A. Voros, *Spectral functions, special functions and the Selberg zeta function*,
   Comm. Math. Phys. **110** (1987)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.VorosSum
 

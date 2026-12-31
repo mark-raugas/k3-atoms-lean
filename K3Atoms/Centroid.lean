@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The centroid obstruction and the spectra of `c₁ ⋆` for cubic fourfolds and threefolds
@@ -43,6 +45,8 @@ unconditional.
   §`sec:cubic`
 * [SS] (Givental)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.Centroid
 
@@ -312,7 +316,7 @@ variable {K : Type*} [Field K]
 
 /-- Rescaling the root: if `g(c·h) = 0` in `K[X]/(f)` and `f(c⁻¹·h') = 0` in `K[X]/(g)`, then
 `h' ↦ c·h` is an isomorphism `K[X]/(g) ≃ K[X]/(f)`. -/
-noncomputable def rescaleEquiv (f g : K[X]) (c : K) (hc : c ≠ 0)
+@[no_expose] noncomputable def rescaleEquiv (f g : K[X]) (c : K) (hc : c ≠ 0)
     (hg : aeval (algebraMap K (AdjoinRoot f) c * AdjoinRoot.root f) g = 0)
     (hf : aeval (algebraMap K (AdjoinRoot g) c⁻¹ * AdjoinRoot.root g) f = 0) :
     AdjoinRoot g ≃ₐ[K] AdjoinRoot f :=

@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetLeastTermPos
-import K3Atoms.DetBetaContiguous
+module
+
+public import Mathlib
+public import K3Atoms.DetLeastTermPos
+public import K3Atoms.DetBetaContiguous
 
 /-!
 # The exact rationals `q_k` of the ray coefficients `a_k`, and least terms of log-convex sequences
@@ -78,6 +80,8 @@ relations, by exactness, and shrink onto the segment for `λ, μ > −1`) is a h
 `aSum_of_loops`, as are the substitution `ξ = −it` and the linearity of the period. The degree
 bound in (a) and the dispersion argument of the moment proposition are not formalised.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetPositivityExact
 

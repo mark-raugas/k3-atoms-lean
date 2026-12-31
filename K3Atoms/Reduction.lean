@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.Gluing
-import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Topology
-import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Action
+module
+
+public import Mathlib
+public import K3Atoms.Gluing
+public import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Topology
+public import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Action
 
 /-!
 # Serre rotation and the fourfold and threefold reductions, on Tau Ceti
@@ -96,6 +98,8 @@ of the lemma is consistent (`K3Atoms.Gluing.toySerreRotation`).
 * [CP] Collins–Polishchuk, Thm 3.6
 * HLJR, Thm 3.6
 -/
+
+@[expose] public section
 
 namespace K3Atoms.Reduction
 

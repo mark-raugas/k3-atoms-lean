@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.Mathlib.BesselK0Integral
+module
+
+public import Mathlib
+public import K3Atoms.Mathlib.BesselK0Integral
 
 /-!
 # `K₀` on the whole slit plane: no zeros, uniform large-argument asymptotics (Mathlib candidate)
@@ -52,6 +54,8 @@ half-plane the rotated ray `1 + r²(2 + i)²/(2z)` stays at distance `≥ 1/2` f
 
 * DLMF 10.32.8
 -/
+
+@[expose] public section
 
 namespace K3Atoms.BesselK0Uniform
 

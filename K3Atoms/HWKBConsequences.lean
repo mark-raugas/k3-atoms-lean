@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.HWKB
+module
+
+public import Mathlib
+public import K3Atoms.HWKB
 
 /-!
 # Further consequences of `(H_WKB)`, derived from the single structure `HypWKB`
@@ -46,6 +48,8 @@ Not derived here: the `ħ`-expansion of eq. `eq:det-dict2` beyond `ħ = 1` and t
   Cor. `cor:det-golden`, eq. `eq:det-dict2`, §`sec:detline`;
 * Sibuya, for the value of `D(0)`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.HWKB
 

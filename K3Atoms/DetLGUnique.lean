@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetLGSector
+module
+
+public import Mathlib
+public import K3Atoms.DetLGSector
 
 /-!
 # Uniqueness of the recessive solutions on the line
@@ -39,6 +41,8 @@ Consequences:
   `thm:det-lg`)
 * F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 6 §§10–11
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLG
 

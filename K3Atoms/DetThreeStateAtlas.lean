@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetThreeState
+module
+
+public import Mathlib
+public import K3Atoms.DetThreeState
 
 /-!
 # The chamber atlas, the node, the singular points `n t₀` and the sectorial gluing lemma
@@ -52,6 +54,8 @@ level-set computation, the Borel–Laplace analysis of the sectorial gluing lemm
 appear in `SectorialGlueHyp` only through the lateral sums on the rays) and the local form of
 the Borel transform at `n t_j`.
 -/
+
+@[expose] public section
 
 open Complex Finset
 open scoped Real ComplexConjugate

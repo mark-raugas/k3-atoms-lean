@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.LevinGrowth
+module
+
+public import Mathlib
+public import K3Atoms.LevinGrowth
 
 /-!
 # Abel summation for a genus-one product with zeros on one ray
@@ -30,6 +32,8 @@ A Tau Ceti module.
 
 * B. Ja. Levin, *Distribution of zeros of entire functions*, Ch. II §1.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LevinAbel
 

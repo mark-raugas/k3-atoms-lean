@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.Gluing
-import K3Atoms.Sectoriality
+module
+
+public import Mathlib
+public import K3Atoms.Gluing
+public import K3Atoms.Sectoriality
 
 /-!
 # The Sectoriality Lemma in the glued-heart model
@@ -64,6 +66,8 @@ Lean statement is slightly stronger than the paper's. The proof compares `φ(gr_
 * arXiv:2608.12191 (v3), Lemma `lem:sectoriality`, Def. `def:sectorial`, Lemma `lem:orth`,
   Thm `thm:entry`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.SectorialityLemma
 

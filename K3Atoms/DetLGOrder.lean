@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetLGExt
-import K3Atoms.DetLGUnique
+module
+
+public import Mathlib
+public import K3Atoms.DetLGExt
+public import K3Atoms.DetLGUnique
 
 /-!
 # Theorem `thm:det-lg`(ii) at every order, from Dunster's theorem as a hypothesis
@@ -71,6 +73,8 @@ period of `s_{2k+2}` over `γ₋`), and the geometric input of `LiouvilleNormalF
   modified Bessel functions, Proc. Roy. Soc. Edinburgh Sect. A 150 (2020), Thm. 1.1
 * F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 6 §§10–11
 -/
+
+@[expose] public section
 
 open Complex Filter Topology K3Atoms.SpecialValues
 open scoped Real

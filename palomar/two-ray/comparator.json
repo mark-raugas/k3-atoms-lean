@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.TwoRay.Challenge",
+  "solution_module": "Palomar.TwoRay.Solution",
+  "theorem_names": [
+    "Palomar.TwoRay.isCRG_mul",
+    "Palomar.TwoRay.single_ray",
+    "Palomar.TwoRay.det_tworay",
+    "Palomar.TwoRay.det_tworay_values"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

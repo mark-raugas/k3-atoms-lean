@@ -2,7 +2,9 @@
 Copyright (c) 2026 Mark Raugas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import K3Atoms.QuasiConvergence
+module
+
+public import K3Atoms.QuasiConvergence
 
 /-!
 # A single mass scale on a factor of a quasi-convergent path
@@ -42,6 +44,8 @@ lattices. The categorical inputs enter as hypotheses, named in the docstrings.
 * arXiv:2608.12191v4, Propositions `prop:terminality`, `prop:threefold-terminality`
 * [HLJR], Lemma 2.5, Defs 2.6, 2.17, Thm. 2.30
 -/
+
+@[expose] public section
 
 namespace K3Atoms.SingleMassScale
 

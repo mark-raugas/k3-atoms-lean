@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.PhaseAlignment
+module
+
+public import Mathlib
+public import K3Atoms.PhaseAlignment
 
 /-!
 # Sectoriality and split sectoriality: the order-theoretic core
@@ -45,6 +47,8 @@ and Jordan–Hölder factors, subject only to the axioms used.
 
 * arXiv:2608.12191 (v3), Def. `def:sectorial`; Lemmas `lem:orth`, `lem:swap`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.Sectoriality
 

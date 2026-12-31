@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.SpecialValues
-import K3Atoms.ZetaReflection
+module
+
+public import Mathlib
+public import K3Atoms.SpecialValues
+public import K3Atoms.ZetaReflection
 
 /-!
 # The `A₂` `T`-system of the spectral determinant and its consequences on the Stokes ray
@@ -63,6 +65,8 @@ Wronskian, real-normalisation of `y₀`). The identification of `d(ω⁻¹a)` wi
 Voros symbol `e^{X}` (Theorem `thm:det-stokes`) is not formalized; `re_log_sub_on_ray_exp`
 takes `d(ω⁻¹a) = e^X` as a hypothesis.
 -/
+
+@[expose] public section
 
 open Complex ComplexConjugate K3Atoms.SpecialValues Finset
 open scoped Real

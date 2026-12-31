@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Phase alignment of shifted objects: an integer, not an even, condition
@@ -20,6 +22,8 @@ model of sectoriality that uses this is `K3Atoms.Sectoriality`.
 
 * arXiv:2608.12191 (v3), Prop. `prop:not-a-wall`; App. `app:eps`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.PhaseAlignment
 

@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.QuantumPeriods
-import K3Atoms.Periods
+module
+
+public import Mathlib
+public import K3Atoms.QuantumPeriods
+public import K3Atoms.Periods
 
 /-!
 # Quantum periods of the cubic oscillator on the symmetric slice: `Z₆, …, Z₁₆`
@@ -66,6 +68,8 @@ not need it.
 
 * arXiv:2608.12191 (v3), §`subsec:det-qp`, §`subsec:det-numerics`
 -/
+
+@[expose] public section
 
 open Polynomial
 

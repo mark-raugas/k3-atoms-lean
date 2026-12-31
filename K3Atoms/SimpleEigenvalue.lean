@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A simple eigenvalue of the quantum connection: the exact parts
@@ -28,6 +30,8 @@ The pairing is an arbitrary symmetric bilinear form `B` (the Poincaré pairing o
 * `re_tie_sign_change`: if `w ≠ 0` and `Re(w e^{-iθ}) = 0`, then `Re(w e^{-iφ})` takes both
   signs for `φ` arbitrarily close to `θ`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.SimpleEigenvalue
 

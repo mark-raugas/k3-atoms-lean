@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetTwoTerm
-import K3Atoms.DetLGVolterra
+module
+
+public import Mathlib
+public import K3Atoms.DetTwoTerm
+public import K3Atoms.DetLGVolterra
 
 /-!
 # The sector input `LGExt` from Theorem `thm:det-lg`(ii) and the reflection
@@ -34,6 +36,8 @@ Cor. `cor:det-bs`(a) rest on the paper's inputs: `twoterm_of_order`, `threeterm_
   the paper) is not formalized.
 * `Reflection D` and continuity of `D` (`D` is entire).
 -/
+
+@[expose] public section
 
 open Complex ComplexConjugate K3Atoms.SpecialValues Finset Filter Topology
 open scoped Real

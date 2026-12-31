@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Complete elliptic integrals and Legendre's relation (Mathlib candidate)
@@ -42,6 +44,8 @@ from it.
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 * Physlib, `Physlib/Mathematics/SpecialFunctions/EllipticIntegral.lean` (A. Agarwal)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.EllipticLegendre
 

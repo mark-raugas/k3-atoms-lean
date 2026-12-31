@@ -3,8 +3,10 @@ Copyright (c) 2026 Mark Raugas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Raugas
 -/
-import Mathlib
-import K3Atoms.Mathlib.BesselI
+module
+
+public import Mathlib
+public import K3Atoms.Mathlib.BesselI
 
 /-!
 # The modified Bessel functions `I₀` and `K₀`
@@ -46,6 +48,8 @@ of two identities in `w`:
 
 * DLMF 10.31.2.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.P1Classes
-import K3Atoms.BesselK0Gap
+module
+
+public import Mathlib
+public import K3Atoms.P1Classes
+public import K3Atoms.BesselK0Gap
 
 /-!
 # The quantum central charge of `ℙ¹` under `θ ↦ −θ`; the gap on the degenerate rays
@@ -33,6 +35,8 @@ it is defined on the whole slit plane, so also along rays with `sin θ > 0`, whe
 
 * arXiv:2608.12191v4, Convention `conv:P1`, Lemma `lem:gap-monotone`, Remark `rem:stokes-rays`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.P1Duality
 

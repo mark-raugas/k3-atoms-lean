@@ -1,9 +1,11 @@
-import Mathlib
-import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
-import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
-import TauCeti.Analysis.MellinTransform.HandelsmanLew
-import K3Atoms.VorosExample
-import K3Atoms.VorosContinuation
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
+public import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
+public import TauCeti.Analysis.MellinTransform.HandelsmanLew
+public import K3Atoms.VorosExample
+public import K3Atoms.VorosContinuation
 
 /-!
 # The large-`a` expansion for the example by a line shift (the converse dictionary)
@@ -55,6 +57,8 @@ Mellin inversion (`mellinInv_mellin_eq`) and the functional equation of `ζ`. A 
 * P. Flajolet, X. Gourdon, P. Dumas, *Mellin transforms and asymptotics: harmonic sums*,
   Theoret. Comput. Sci. **144** (1995)
 -/
+
+@[expose] public section
 
 open Real Set MeasureTheory Filter Topology Asymptotics
 open Complex (I)

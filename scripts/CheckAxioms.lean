@@ -1,17 +1,26 @@
-import K3Atoms
+module
+
+meta import Lean
 
 /-!
 Axiom check for the `K3Atoms` library: prints `#print axioms`-style output for every
 declaration defined in a `K3Atoms.*` module, then `OK` or the offending declarations
 (those using `sorryAx` or any axiom beyond `propext`, `Classical.choice`, `Quot.sound`).
 
-Run from the project root:  lake env lean scripts/CheckAxioms.lean
+Run from the project root, after `lake build K3Atoms`:  lake env lean scripts/CheckAxioms.lean
+
+The library is not imported by this file: under the module system an importing module does not
+load the proofs of imported theorems. The check instead loads `K3Atoms` with all private data
+(`importModules … (level := .private)`, as `lake collect-axioms` does) and walks that
+environment.
 
 The axioms are collected with one cache shared by all declarations (`SharedAxioms.collect`
 below). Lean's `collectAxioms` computes the same sets but starts from an empty cache on every
 call, so since Lean v4.38 each call walks the whole Mathlib dependency closure again (about
 0.25 s per declaration, ten minutes for the library).
 -/
+
+meta section
 
 open Lean Elab Command
 
@@ -37,8 +46,8 @@ cached when the walk returns to the first constant of the cycle. This is the alg
 `Lean.CollectAxioms.collect` (Lean v4.38), with the cache kept across declarations.
 
 An imported declaration whose body is not loaded is represented as an axiom; it is then reported
-under its own name and fails the check, so nothing can be silently left out. (This file is not a
-`module`, so the bodies of everything it imports are loaded.) -/
+under its own name and fails the check, so nothing can be silently left out. (The environment
+walked is loaded at the private level, so the bodies of all its declarations are present.) -/
 partial def collect (env : Environment) (c : Name) : StateM State Unit := do
   let s ← get
   if let some r := s.seen.find? c then
@@ -79,7 +88,7 @@ partial def collect (env : Environment) (c : Name) : StateM State Unit := do
 end SharedAxioms
 
 #eval show CommandElabM Unit from do
-  let env ← getEnv
+  let env ← importModules #[{ module := `K3Atoms }] {} (level := .private)
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let mut bad : Array (Name × Array Name) := #[]
   let mut count : Nat := 0
@@ -114,3 +123,5 @@ end SharedAxioms
     logInfo m!"checked {count} declarations in K3Atoms.*: FAILED"
     for (n, axs) in bad do
       logInfo m!"  {n} uses {axs.toList}"
+
+end

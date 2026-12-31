@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.LoopPeriodsRotation
-import K3Atoms.LegendreMonodromy
+module
+
+public import Mathlib
+public import K3Atoms.LoopPeriodsRotation
+public import K3Atoms.LegendreMonodromy
 
 /-!
 # The circles around pairs of roots as lifted loops
@@ -33,6 +35,8 @@ angle into two arcs, each arc crosses the ray of one root of the pair once, tran
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LoopPeriods
 

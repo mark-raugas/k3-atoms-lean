@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Mirror Landau–Ginzburg models of `ℙ¹` and `ℙ¹ × ℙ¹`: the algebraic facts
@@ -33,6 +35,8 @@ Supports, in arXiv:2608.12191 (v3):
 * arXiv:2608.12191 (v3), §§`sec:P1`, `sec:product`, eqs. `eq:sdef`, `eq:gap`, `eq:krz-path`,
   Thm `thm:entry`, App. `app:eps`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.MirrorModels
 

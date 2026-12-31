@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Phragmén–Lindelöf in a sector with a `ρ`-trigonometric majorant
@@ -30,6 +32,8 @@ candidate.
 
 * B. Ja. Levin, *Distribution of zeros of entire functions*, Ch. I §§14–16.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LevinSector
 

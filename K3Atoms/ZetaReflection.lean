@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.SpecialValues
+module
+
+public import Mathlib
+public import K3Atoms.SpecialValues
 
 /-!
 # The reflection `ζ_D(s) = ω^s conj ζ_D(s̄)` from the reflection-invariant divisor
@@ -44,6 +46,8 @@ and the branch condition is the location of the zeros) and the existence of an a
 continuation of `ζ_D` (`ZetaContinuation`). The continuation hypothesis is weaker and more
 standard than the reflection itself, which is proved here from it.
 -/
+
+@[expose] public section
 
 open Complex Set Filter Topology ComplexConjugate K3Atoms.SpecialValues
 open scoped Real

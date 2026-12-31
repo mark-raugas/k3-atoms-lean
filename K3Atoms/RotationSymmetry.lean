@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Rotation symmetry of the quantum central charge of a cubic
@@ -53,6 +55,8 @@ cubic case is `n ∈ {3, 4}`, `r = n − 1`.
 
 * arXiv:2608.12191 (v3), Lemma `lem:z3-symmetry`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.RotationSymmetry
 

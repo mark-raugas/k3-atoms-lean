@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.Gluing
-import K3Atoms.Centroid
+module
+
+public import Mathlib
+public import K3Atoms.Gluing
+public import K3Atoms.Centroid
 
 /-!
 # What the centroid obstruction excludes: Prop. `prop:krz-selection`
@@ -79,6 +81,8 @@ The key step of Lemma `lem:serre-rotation` (Serre rotation) is
 * arXiv:2608.12191 (v3), Prop. `prop:krz-selection`; Remark `rem:centroid`; Lemmas `lem:orth`,
   `lem:centroid`, `lem:serre-rotation`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.KrzSelection
 

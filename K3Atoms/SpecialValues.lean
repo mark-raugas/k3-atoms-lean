@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Special values at `a = b = 0` and the golden-ratio algebra
@@ -42,6 +44,8 @@ module proves exactly the algebra that turns the cited inputs into the stated va
   `eq:det-zeta-real`, Cor. `cor:det-golden`, Prop. `prop:det-elem`
 * Sibuya, the connection coefficient `C₀(0,0)`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.SpecialValues
 

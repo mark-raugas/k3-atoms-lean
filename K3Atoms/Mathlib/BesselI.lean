@@ -3,7 +3,9 @@ Copyright (c) 2026 Weiyi Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Weiyi Wang
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The modified Bessel function of the first kind `I_a(x)` (from an open Mathlib PR)
@@ -24,6 +26,8 @@ Lemmas `Complex.besselI_eq_mul_besselJ_of_arg_le` and `Complex.besselI_eq_mul_be
 provide conversion between `Complex.besselI` and `Complex.besselJ` on two overlapping domains. For
 integer `a`, they unify into `Complex.besselI_int_eq_mul_besselJ`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

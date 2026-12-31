@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetTau0
+module
+
+public import Mathlib
+public import K3Atoms.DetTau0
 
 /-!
 # Explicit constants beyond leading order: exact and rational parts
@@ -30,6 +32,8 @@ enter as hypotheses.  Throughout `U = |a|^{5/4}` and `t = U⁻¹`.
 * `le_goldenRatio_of_sq_le`: `y ≥ 0`, `y² ≤ 1 + y` give `y ≤ φ` (the bound `Y ≤ φ`);
 * `ratio_lt_one`: the term-ratio inequality behind `k* ≥ Λ/3`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetEffConst
 

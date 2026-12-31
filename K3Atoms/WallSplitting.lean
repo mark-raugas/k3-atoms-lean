@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Orders of the wall splitting (App. `app:eps`)
@@ -31,6 +33,8 @@ gap `g(τ, ψ)` at the transversal crossing), and the nonvanishing of the separa
 
 * arXiv:2608.12191 (v3), App. `app:eps`, Prop. `prop:prod-entry`, Lemma `lem:gap-monotone`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.WallSplitting
 

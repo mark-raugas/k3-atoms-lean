@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The least-term remainder on the Stokes ray: the elementary parts
@@ -23,6 +25,8 @@ Theorem `thm:lt-ray`(i)–(iii)) are hypotheses.
 * `leastTerm_bounds`: with (iii) in the form `R/e^X = (ρ − 1/6 + E)/√(2πΛ)`, `|E| ≤ ε`, this
   gives `(1/3 − ε)/√(2πΛ) < R/e^X ≤ (7/3 + 3/(8Λ) + ε)/√(2πΛ)`.
 -/
+
+@[expose] public section
 
 open Complex Finset
 open scoped Real

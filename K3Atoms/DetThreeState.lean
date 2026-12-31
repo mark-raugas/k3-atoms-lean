@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetStokesOffSlice
+module
+
+public import Mathlib
+public import K3Atoms.DetStokesOffSlice
 
 /-!
 # The three-state chamber, the wall and the pentagon: the exact and combinatorial parts
@@ -80,6 +82,8 @@ sums and lateral sums and the continuation of the Borel transforms. In P6 the id
 cluster variables and is the
 definition here.
 -/
+
+@[expose] public section
 
 open Finset
 open scoped Real

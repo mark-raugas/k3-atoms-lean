@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The dual stability condition `σ^∨` (Prop. `prop:dual-geometric`)
@@ -53,6 +55,8 @@ of a smooth projective variety has the listed properties.
 
 * arXiv:2608.12191 (v3), Prop. `prop:dual-geometric`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DualSlicing
 

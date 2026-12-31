@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetCensusCore
-import K3Atoms.DetWinding
+module
+
+public import Mathlib
+public import K3Atoms.DetCensusCore
+public import K3Atoms.DetWinding
 
 /-!
 # One simple zero per Bohr–Sommerfeld level near the wall, and disjoint discs
@@ -32,6 +34,8 @@ are `c_n = −(2n+1)πi` (`wallCentre`).
 The certified inputs (the bound `ϱ̄` of Lemma `lem:det-lg-eff`, `η_n ≤ η₁ < 0.212`, and the
 remainder bound `|ϱ₁| ≤ η_n/2` on the circle) are hypotheses.
 -/
+
+@[expose] public section
 
 open Complex Metric Set
 open scoped Real

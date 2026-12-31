@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.P1Classes
+module
+
+public import Mathlib
+public import K3Atoms.P1Classes
 
 /-!
 # The Künneth tables of `ℙ¹ × ℙ¹` (App. `app:kunneth`)
@@ -36,6 +38,8 @@ of coherent sheaves.
 
 * arXiv:2608.12191 (v3), App. `app:kunneth`, Lemma `lem:ext`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.KunnethTables
 

@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.LevinAbel
+module
+
+public import Mathlib
+public import K3Atoms.LevinAbel
 
 /-!
 # Levin's single-ray theorem off the zero ray
@@ -42,6 +44,8 @@ near it outside an exceptional `C₀`-set (layers L1, L5); these are `K3Atoms.Le
 
 * B. Ja. Levin, *Distribution of zeros of entire functions*, Ch. II.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LevinSingleRay
 

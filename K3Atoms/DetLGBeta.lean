@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.SliceBetaPeriods
+module
+
+public import Mathlib
+public import K3Atoms.SliceBetaPeriods
 
 /-!
 # The constant `C` as a Beta period (Step 5 of Theorem `thm:det-lg`)
@@ -26,6 +28,8 @@ integral `2∫₀¹ √(t(1 − t²)) dt = B(3/4, 3/2)` (eq. `eq:beta-period`;
 * arXiv:2608.12191 (v3), eqs. `eq:beta-period`, `eq:det-singlecycle`; App. `app:det-lg` (Theorem
   `thm:det-lg`, Step 5)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLG
 

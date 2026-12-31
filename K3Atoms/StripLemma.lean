@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Lemma `lem:det-strip`: the arithmetic core of the proof
@@ -34,6 +36,8 @@ of the configuration that is not part of this library.
 
 * arXiv:2608.12191 (v3), Lemma `lem:det-strip`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.StripLemma
 

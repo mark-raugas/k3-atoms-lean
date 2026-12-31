@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.ConjJumps
-import K3Atoms.LegendreMonodromy
-import K3Atoms.SliceBetaPeriods
+module
+
+public import Mathlib
+public import K3Atoms.ConjJumps
+public import K3Atoms.LegendreMonodromy
+public import K3Atoms.SliceBetaPeriods
 
 /-!
 # One central charge: the `A₂` BPS structure realised by the periods of `y² = x³ + ax + b`
@@ -86,6 +88,8 @@ hypothesis, in `twoState`, `threeState`); the identification of the chamber of a
 * arXiv:2608.12191 (v3), §`subsec:A2bps`, eq. `eq:periods`, App. `app:det`, eq. `eq:app-symp`,
   §`subsec:det-wallmap`, Conjecture `conj:jumps`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.CentralCharge
 

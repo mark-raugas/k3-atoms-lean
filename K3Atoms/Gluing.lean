@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.MirrorModels
+module
+
+public import Mathlib
+public import K3Atoms.MirrorModels
 
 /-!
 # Orthogonal gluing and the entry criterion: the order-theoretic core
@@ -66,6 +68,8 @@ The heart shifts are `k_j = 1 − ⌈φ(E_j)⌉` (`MirrorModels.heartShift`).
 * arXiv:2608.12191 (v3), Lemma `lem:orth`, Prop. `prop:entry-criterion`, Thm `thm:entry`,
   Prop. `prop:krz-selection`, Lemma `lem:serre-rotation`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.Gluing
 

@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.RealPeriods
+module
+
+public import Mathlib
+public import K3Atoms.RealPeriods
 
 /-!
 # The explicit cycles and the periods `A`, `B`, `Z₀` of arXiv:2608.12191
@@ -57,6 +59,8 @@ of the cycle.
 * arXiv:2608.12191 (v3), §`subsec:det-qp`, eq. `eq:det-Z2red`, Remark `rem:det-poisson`,
   eq. `eq:det-Z2`, eq. `eq:app-symp`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.PeriodLink
 

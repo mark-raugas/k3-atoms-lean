@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.QuantumPeriods
+module
+
+public import Mathlib
+public import K3Atoms.QuantumPeriods
 
 /-!
 # Periods: exact forms integrate to zero, and the `Z₂`, `Z₄` reductions over closed paths
@@ -44,6 +46,8 @@ homology of the elliptic curve (that the two cycles form a basis).
 
 * arXiv:2608.12191 (v3), §`subsec:det-qp`, eq. `eq:det-Z2red`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.Periods
 

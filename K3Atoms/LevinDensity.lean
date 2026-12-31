@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetTwoRay
+module
+
+public import Mathlib
+public import K3Atoms.DetTwoRay
 
 /-!
 # Regular density from Bohr–Sommerfeld quantization
@@ -22,6 +24,8 @@ density, and so the lemma applies to them.
 * `regularDensity_quantized`: the exactly quantized moduli `t_k = ((k + μ) / c)^{1/ρ}`;
 * `det_tworay_of_bohrSommerfeld`: Lemma `lem:det-tworay` for two Bohr–Sommerfeld families.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetTwoRay
 

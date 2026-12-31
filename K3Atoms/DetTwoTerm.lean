@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetTSystem
+module
+
+public import Mathlib
+public import K3Atoms.DetTSystem
 
 /-!
 # The two-term formula and the Bohr–Sommerfeld rule from the `T`-system
@@ -40,6 +42,8 @@ the quantisation condition, is proved.
 comparison, the continuity of `r_N` and the Rouché/argument-principle parts of
 Cor. `cor:det-bs` are not formalized here).
 -/
+
+@[expose] public section
 
 open Complex ComplexConjugate K3Atoms.SpecialValues Finset
 open scoped Real

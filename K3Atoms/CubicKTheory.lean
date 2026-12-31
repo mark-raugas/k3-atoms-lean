@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.KrzSelection
+module
+
+public import Mathlib
+public import K3Atoms.KrzSelection
 
 /-!
 # The K-theory tables of §`sec:cubic` (cubic fourfold and threefold)
@@ -67,6 +69,8 @@ of `Z_α`, which are quoted.
 * [BLMS, Prop. and Def. 9.5]
 * LPZ (the charge of `P_L`)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.CubicKTheory
 

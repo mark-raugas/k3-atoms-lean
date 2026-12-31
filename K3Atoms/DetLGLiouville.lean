@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetLG
+module
+
+public import Mathlib
+public import K3Atoms.DetLG
 
 /-!
 # Scaling and the Liouville transformation (Steps 1 and 2 of Theorem `thm:det-lg`)
@@ -34,6 +36,8 @@ App. `app:det-lg`), for `y'' = (x³ + ax)y`, `u = a^{5/4}` (principal), `f(ξ) =
   `thm:det-lg`)
 * F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 6 §1, Ch. 10
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLG
 

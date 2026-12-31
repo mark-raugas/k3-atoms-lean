@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The exact entry time on `ℙ¹` and the single wall of `ℙ¹ × ℙ¹` at resonance
@@ -37,6 +39,8 @@ From the fields of `GapHyp`:
 
 * arXiv:2608.12191 (v3), Props. `prop:P1-entry`, `prop:prod-entry`, Lemma `lem:prod-path`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.EntryTime
 

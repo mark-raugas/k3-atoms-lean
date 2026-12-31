@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Uniqueness of lifts of central-charge paths
@@ -36,6 +38,8 @@ lifts agree is clopen.
 * arXiv:2608.12191 (v3), §`subsec:paths`, Lemmas `lem:prod-path`(4) and `lem:swap`(2)
 * [Bri07, Thm. 1.2]
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LiftUniqueness
 

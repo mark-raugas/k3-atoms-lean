@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.LevinSector
-import K3Atoms.LevinSingleRay
+module
+
+public import Mathlib
+public import K3Atoms.LevinSector
+public import K3Atoms.LevinSingleRay
 
 /-!
 # `ρ`-trigonometric convexity of the growth indicator, and the indicator on the zero ray
@@ -46,6 +48,8 @@ sectors of opening `< π/2` about the ray, where the indicator is known off the 
 
 * B. Ja. Levin, *Distribution of zeros of entire functions*, Ch. I §§15–16.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LevinIndicator
 

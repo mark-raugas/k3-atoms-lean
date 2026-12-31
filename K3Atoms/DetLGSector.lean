@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetLG
+module
+
+public import Mathlib
+public import K3Atoms.DetLG
 
 /-!
 # The sector condition on the zeros from the Liouville–Green argument
@@ -33,6 +35,8 @@ So the sector hypothesis disappears from the golden-ratio theorem
 * arXiv:2608.12191 (v3), Prop. `prop:det-log2`, Cor. `cor:det-golden`; App. `app:det-lg` (Theorem
   `thm:det-lg`, Lemma `lem:det-mellin`)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLG
 

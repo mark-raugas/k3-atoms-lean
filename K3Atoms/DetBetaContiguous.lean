@@ -2,9 +2,11 @@
 Copyright (c) 2026 Mark Raugas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import K3Atoms.DetStokesOffSlice
-import K3Atoms.Mathlib.BetaMellin
+module
+
+public import Mathlib
+public import K3Atoms.DetStokesOffSlice
+public import K3Atoms.Mathlib.BetaMellin
 
 /-!
 # Loop periods of monomial differentials on `η² = t(1 − t²)` as Beta values
@@ -40,6 +42,8 @@ quotient `B((λ + 1)/2, μ + 1)` on all of `(½ + ℤ)²`; this is proved here. 
 That the actual loop periods satisfy (R1), (R2) and (S): the curve, its cycle, the branch, and
 the contour deformation of Step 5 of the proof of `thm:det-lg`.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

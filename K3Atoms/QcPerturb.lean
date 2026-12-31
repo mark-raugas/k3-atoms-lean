@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.QuasiConvergence
+module
+
+public import Mathlib
+public import K3Atoms.QuasiConvergence
 
 /-!
 # Perturbed gluing paths are quasi-convergent (Lemma `lem:qc-perturb`), on Tau Ceti
@@ -84,6 +86,8 @@ masses), which is how HLJR state it (`P = ⋃ ιᵢ(Qᵢ)`).
 * [HLJR] Halpern-Leistner–Jiang–Robotis
 * Collins–Polishchuk (gluing)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.QcPerturb
 

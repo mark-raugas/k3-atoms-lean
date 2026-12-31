@@ -27,21 +27,23 @@ The files built on v4.37.1, and again on v4.38.0-rc2 / Mathlib `3b556f81` (2026-
 any change to their Lean content: no Mathlib name had moved
 for these declarations, and no vendored declaration name clashes with a Mathlib declaration
 (the build would fail on a clash). No definition was renamed or altered. The complete list of
-changes, checked by `diff` against the upstream files at the commit above:
+changes, checked by `diff` against the upstream files at the commit above (item 3, the
+conversion to Lean modules, was made on 2026-12-31 for the Palomar registry, whose rules require
+every Lean source file to use the module system):
 
 1. `QTVendor/Analysis/BorelSummation.lean`: one line inserted before line 1, the comment
    `-- Vendored from github.com/formal-math-library/quantum-topology @ 4934c65b, library/Canon/Analysis/BorelSummation.lean (Apache-2.0, see ../../LICENSE, ../../NOTICE); MODIFIED by ResearchLean, see VENDORED.md.`
-   The rest of the file is byte-identical to upstream.
+   The rest of the file is byte-identical to upstream, apart from item 3.
 2. `QTVendor/KnotResurgence/Stokes.lean`:
    - one line inserted before line 1, the analogous comment naming
      `library/Canon/KnotResurgence/Stokes.lean`;
    - upstream line 4, `import Canon.Analysis.BorelSummation`, now reads
      `import QTVendor.Analysis.BorelSummation` (module path renamed with the directory).
-   The rest of the file is byte-identical to upstream.
-
-Lean (v4.37.1 and v4.38.0-rc2) prints its generic notice "imports ... from package `mathlib`, which is designed
-for use with the module system; consider adding `module`" for both files; it is not an error,
-and the files are left without `module`.
+   The rest of the file is byte-identical to upstream, apart from item 3.
+3. Both files: converted to Lean modules, following Mathlib's convention. The line `module` and a
+   blank line are inserted before the first `import`; every `import` reads `public import`; and
+   the line `@[expose] public section`, set off by blank lines, is inserted after the module
+   docstring (`/-! … -/`). No declaration, statement, definition body or docstring is changed.
 
 ## Notes
 
@@ -53,5 +55,6 @@ and the files are left without `module`.
 - The vendored files contain only definitions (no theorems). The uniqueness of Borel sums and the
   passage from the sector form (`HasUpperLateralBorelSum`) to the limit form (`HasLateralLimit`)
   used by `K3Atoms.ConjJumps` are proved there, in `K3Atoms`, not in the vendored files.
-- To update: copy the two files from a newer upstream commit, reapply the changes above, rebuild
+- To update: copy the two files from a newer upstream commit, reapply the changes above (all
+  three items), rebuild
   `lake build QTVendor`, and update this file.

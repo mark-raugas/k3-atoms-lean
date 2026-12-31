@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.HWKBConsequences
-import K3Atoms.VorosDictionary
+module
+
+public import Mathlib
+public import K3Atoms.HWKBConsequences
+public import K3Atoms.VorosDictionary
 
 /-!
 # The Voros fields of the determinant data, derived: Theorem B and the faithful constructors
@@ -73,6 +75,8 @@ family `log D` has a `log a` term, and for the empty family `|D(0)| = 2` contrad
   Comm. Math. Phys. **110** (1987)
 * F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 6 and Ch. 10 (for `WKBLead`)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.HWKB
 

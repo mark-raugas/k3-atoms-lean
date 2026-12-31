@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.QuantumPeriodsHigher
-import K3Atoms.LemniscaticPeriods
+module
+
+public import Mathlib
+public import K3Atoms.QuantumPeriodsHigher
+public import K3Atoms.LemniscaticPeriods
 
 /-!
 # The slice periods on `γ₋` as Beta values, and the exact constants `K₂, …, K₁₆`
@@ -65,6 +67,8 @@ That `γ₋` and `γ₊` form a basis of `H₁` is classical and not formalized 
 
 * arXiv:2608.12191 (v3), §`subsec:det-qp`, §`subsec:det-numerics`, App. `app:det`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.SliceBetaPeriods
 

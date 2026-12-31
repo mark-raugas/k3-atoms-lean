@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetLG
+module
+
+public import Mathlib
+public import K3Atoms.DetLG
 
 /-!
 # The Liouville–Green theorem on a line (Volterra equation and Olver's bounds)
@@ -39,6 +41,8 @@ For `ψ : ℝ → ℂ` continuous and integrable and `Re u > 0`, the equation
 * F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 6, Thm. 2.1, §§10–11
 * arXiv:2608.12191 (v3), Prop. `prop:det-log2`; App. `app:det-lg`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLG
 

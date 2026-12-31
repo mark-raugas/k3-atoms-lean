@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetTSystem
-import K3Atoms.ConjJumps
+module
+
+public import Mathlib
+public import K3Atoms.DetTSystem
+public import K3Atoms.ConjJumps
 
 /-!
 # The Stokes jump on the ray `arg a = π/5` and the weight `½`
@@ -37,6 +39,8 @@ Mathlib or Tau Ceti; see `K3Atoms.ConjJumps` for the vendored Borel-sum predicat
   `ConjJumpsExpAt` itself is not instantiated: it asks for the vendored `HasUpper/LowerLateralBorelSum`
   of the `ħ`-series, which would need the Borel-summability theorem to identify with `S_±`.
 -/
+
+@[expose] public section
 
 open Complex ComplexConjugate K3Atoms.SpecialValues Finset
 open scoped Real

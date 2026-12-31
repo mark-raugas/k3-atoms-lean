@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.NaturalSOD
+module
+
+public import Mathlib
+public import K3Atoms.NaturalSOD
 
 /-!
 # The `A₂` lattice of the Kuznetsov component: the minimal coupled model
@@ -65,6 +67,8 @@ the quantum central charge); `comp_Psi_eq_smul_iff` is the lattice half of its r
   `rem:coupled-preview` (the paragraph on the `A₂` lattice)
 * [BLMS, Prop. and Def. 9.5, (25), Prop. 9.10]
 -/
+
+@[expose] public section
 
 namespace K3Atoms.KuzA2Lattice
 

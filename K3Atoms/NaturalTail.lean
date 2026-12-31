@@ -1,9 +1,11 @@
-import Mathlib
-import K3Atoms.QcPerturb
-import K3Atoms.NaturalSOD
-import K3Atoms.Gluing
-import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GL2PlusCover
-import K3Atoms.TauCeti.GL2PlusAction
+module
+
+public import Mathlib
+public import K3Atoms.QcPerturb
+public import K3Atoms.NaturalSOD
+public import K3Atoms.Gluing
+public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GL2PlusCover
+public import K3Atoms.TauCeti.GL2PlusAction
 
 /-!
 # The natural tail (Prop. `prop:natural-tail`), on Tau Ceti
@@ -89,6 +91,8 @@ unconditional real analysis.
 * [CP, Thm 4.3]
 * Bridgeland, Lemma 8.2 (the action)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.NaturalTail
 

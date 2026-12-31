@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.LoopPeriods
+module
+
+public import Mathlib
+public import K3Atoms.LoopPeriods
 
 /-!
 # Lifted loops for a general cut direction
@@ -31,6 +33,8 @@ the period of the rotated loop for `g(w) = (κ/μ) h(w/μ)`.
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LoopPeriods
 

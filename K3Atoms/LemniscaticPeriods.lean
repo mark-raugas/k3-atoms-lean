@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.LegendrePeriods
-import K3Atoms.Mathlib.BetaMellin
-import K3Atoms.GammaValues
+module
+
+public import Mathlib
+public import K3Atoms.LegendrePeriods
+public import K3Atoms.Mathlib.BetaMellin
+public import K3Atoms.GammaValues
 
 /-!
 # The periods at the lemniscatic point `b = 0` as Beta values
@@ -31,6 +33,8 @@ point". The paper says the period evaluations are not machine-checked; here they
 
 * arXiv:2608.12191 (v3), App. `app:det`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LemniscaticPeriods
 

@@ -2,10 +2,12 @@
 /-
 Stokes constants and Stokes matrices of finite families of exponential series.
 -/
-import QTVendor.Analysis.BorelSummation
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.BigOperators.Finprod
+module
+
+public import QTVendor.Analysis.BorelSummation
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Algebra.BigOperators.Finprod
 
 /-!
 # Stokes constants of a family of exponential series with a lattice of singularities
@@ -29,6 +31,8 @@ The rays accumulate at the imaginary axis, so lateral sums are limits here.
 * `Resurgence.ExponentialFamily.HasUpperHalfPlaneJump`, `HasLowerHalfPlaneJump`: the connection
   formulas across the two half-planes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

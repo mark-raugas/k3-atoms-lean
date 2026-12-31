@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.HWKB
-import K3Atoms.HWKBVorosNoCont
+module
+
+public import Mathlib
+public import K3Atoms.HWKB
+public import K3Atoms.HWKBVorosNoCont
 
 /-!
 # Leading-order Liouville–Green asymptotics of the lateral determinant
@@ -73,6 +75,8 @@ the other hypotheses.
 * T. M. Dunster, Liouville–Green expansions of exponential form, Proc. Roy. Soc. Edinburgh
   Sect. A 150 (2020), Thm. 1.1
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLG
 

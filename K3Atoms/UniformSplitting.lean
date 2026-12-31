@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.Sectoriality
-import K3Atoms.ExtExceptional
+module
+
+public import Mathlib
+public import K3Atoms.Sectoriality
+public import K3Atoms.ExtExceptional
 
 /-!
 # The uniform splitting lemma
@@ -62,6 +64,8 @@ off the alignments, from Lemma `lem:sectoriality` or Lemma `lem:orth`), which is
 * arXiv:2608.12191 (v3), Lemmas `lem:P1-extent`, `lem:prod-extent`, `lem:sectoriality`,
   `lem:orth`, `lem:ext`; Prop. `prop:not-a-wall`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.UniformSplitting
 

@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.PeriodLink
-import K3Atoms.Mathlib.EllipticLegendre
+module
+
+public import Mathlib
+public import K3Atoms.PeriodLink
+public import K3Atoms.Mathlib.EllipticLegendre
 
 /-!
 # The Legendre relation for the periods of `y² = Q` (eq. `eq:app-symp`)
@@ -49,6 +51,8 @@ Complex roots (every `(a, b)` with `Δ ≠ 0`): `K3Atoms.LegendreComplex` (`lege
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LegendrePeriods
 

@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.LevinSingleRay
+module
+
+public import Mathlib
+public import K3Atoms.LevinSingleRay
 
 /-!
 # The Boutroux–Cartan lemma and `C₀`-sets
@@ -50,6 +52,8 @@ The diagonal union removes the quantifier obstacle in that input (the `C₀`-set
 * H. Cartan, *Sur les systèmes de fonctions holomorphes à variétés linéaires lacunaires et leurs
   applications*, Ann. Sci. ÉNS **45** (1928).
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LevinCartan
 

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The tails of the trajectory `ℓ_c`: explicit inequalities
@@ -32,6 +34,8 @@ Here `c` stands for `χ^{1/2}` (so `χ = c²`), and at the `S₂` end `ζ = e^{2
 The continuity argument that keeps the trajectory in the tail region is elementary and is proved
 in the paper, not here.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLGTail
 

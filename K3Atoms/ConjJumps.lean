@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.Pentagon
-import QTVendor.Analysis.BorelSummation
-import QTVendor.KnotResurgence.Stokes
+module
+
+public import Mathlib
+public import K3Atoms.Pentagon
+public import QTVendor.Analysis.BorelSummation
+public import QTVendor.KnotResurgence.Stokes
 
 /-!
 # Conjecture `conj:jumps`: the nonperturbative jumps of the determinant line (a statement)
@@ -136,6 +138,8 @@ exponentiated form.
   `subsec:BM`, `subsec:det-qp`–`subsec:det-flat`
 * Vendored Borel summation: github.com/formal-math-library/quantum-topology
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetJumps
 
@@ -1108,7 +1112,7 @@ private noncomputable def jumpA : ℂ :=
 series is `A ∑_{n odd} n! ħⁿ`.
 
 v3: beyond (cf. conj:jumps, l. 6302) -/
-noncomputable def jumpToy : DetJumpData where
+@[no_expose] noncomputable def jumpToy : DetJumpData where
   ħ := 1
   ħ_pos := one_pos
   Z := toyZ

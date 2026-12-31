@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Beta and Mellin integrals (Mathlib candidates)
@@ -37,6 +39,8 @@ power-substitution form of the Beta integral.
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.BetaMellin
 

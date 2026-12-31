@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.Periods
+module
+
+public import Mathlib
+public import K3Atoms.Periods
 
 /-!
 # Explicit cycles and branches on the real locus: `eq:det-Z2red` without hypotheses
@@ -41,6 +43,8 @@ factorisation `Q = (z − e₁)(z − e₂)(z − e₃)`.
 
 * arXiv:2608.12191 (v3), §`subsec:det-qp`; eq. `eq:det-Z2red`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.RealPeriods
 

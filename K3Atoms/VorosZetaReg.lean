@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.VorosDictionary
+module
+
+public import Mathlib
+public import K3Atoms.VorosDictionary
 
 /-!
 # The zeta-regularised form of Voros's product: the second equality of eq. `eq:det-zetanorm`
@@ -43,6 +45,8 @@ positive axis) is treated; complex `a` would need the branch identity off the ax
 * A. Voros, *Spectral functions, special functions and the Selberg zeta function*,
   Comm. Math. Phys. **110** (1987)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.VorosZetaReg
 

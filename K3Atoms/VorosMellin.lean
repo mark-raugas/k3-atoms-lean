@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.HWKB
+module
+
+public import Mathlib
+public import K3Atoms.HWKB
 
 /-!
 # The canonical Mellin continuation through a large-`a` expansion, and its Abelian limits
@@ -56,6 +58,8 @@ continuation at `+∞` to logarithmic terms).
 * A. Voros, *Spectral functions, special functions and the Selberg zeta function*,
   Comm. Math. Phys. **110** (1987)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.VorosMellin
 

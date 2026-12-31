@@ -2,7 +2,9 @@
 Copyright (c) 2026 Mark Raugas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Elementary steps of the stability-condition arguments (arXiv v4)
@@ -31,6 +33,8 @@ several proofs in §`sec:cubic` and the Outlook, proved outright.
   `x = ∞` vanishes exactly at `s = 1/3, 2/3`, and
   `(3h − 3d + 2)(3h − 3d + 1)(3h − 3d) = −27(d − h − 2/3)(d − h − 1/3)(d − h)`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set
 open scoped Real

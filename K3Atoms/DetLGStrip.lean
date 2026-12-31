@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.DetLGLiouville
-import K3Atoms.DetLGBeta
-import K3Atoms.DetLGMain
+module
+
+public import Mathlib
+public import K3Atoms.DetLGLiouville
+public import K3Atoms.DetLGBeta
+public import K3Atoms.DetLGMain
 
 /-!
 # The geometric input of Theorem `thm:det-lg`, reduced
@@ -53,6 +55,8 @@ coefficient of eq. `eq:det-singlecycle`.
   polynomial coefficient*, Thm. 6.1
 * F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 6, Ch. 10
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetLG
 

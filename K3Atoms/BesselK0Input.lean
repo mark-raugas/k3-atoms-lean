@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.Mathlib.BesselK0Uniform
-import K3Atoms.GapMonotone
+module
+
+public import Mathlib
+public import K3Atoms.Mathlib.BesselK0Uniform
+public import K3Atoms.GapMonotone
 
 /-!
 # The `K₀` input of Lemma `lem:gap-monotone` from the actual Bessel function
@@ -36,6 +38,8 @@ of the lemma extended to the closed upper half-plane by its boundary values (`ga
 
 * arXiv:2608.12191 (v3), Lemma `lem:gap-monotone`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.BesselK0Input
 

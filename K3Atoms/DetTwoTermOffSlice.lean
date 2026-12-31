@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetOffSlice
-import K3Atoms.DetTwoTerm
+module
+
+public import Mathlib
+public import K3Atoms.DetOffSlice
+public import K3Atoms.DetTwoTerm
 
 /-!
 # The two-term formula off the symmetric slice: the exact, finite parts
@@ -51,6 +53,8 @@ the equations `d_j = exp(Z_j + r_j)` or `d_j = e^{Z_j}(1 + ϱ_j)`; the window me
 formalized, only their real-inequality and phase parts. In C8 the convergence statements along
 the edge rays are hypotheses.
 -/
+
+@[expose] public section
 
 open Complex Finset Filter Topology K3Atoms.SpecialValues
 open scoped Real
@@ -754,7 +758,8 @@ theorem edge_failure {z εm εp : ℕ → ℂ}
     (hm : Tendsto εm atTop (𝓝 0)) (hp : Tendsto εp atTop (𝓝 0))
     (hz : Tendsto (fun n ↦ ‖exp (z n)‖) atTop (𝓝 1)) : False := by
   have hem : Tendsto (fun n ↦ exp (-εm n)) atTop (𝓝 1) := by
-    have := (Complex.continuous_exp.tendsto 0).comp hm.neg
+    have := (Complex.continuous_exp.tendsto 0).comp
+      (by simpa using hm.neg : Tendsto (fun n ↦ -εm n) atTop (𝓝 0))
     simpa [Function.comp_def] using this
   have h1 : Tendsto (fun n ↦ 1 + exp (z n + εp n)) atTop (𝓝 1) := by
     have := hem.mul hw

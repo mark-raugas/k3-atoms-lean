@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.Analysis.LaplaceTransform.Ray
-import K3Atoms.DetThreeStateAtlas
+module
+
+public import Mathlib
+public import TauCeti.Analysis.LaplaceTransform.Ray
+public import K3Atoms.DetThreeStateAtlas
 
 /-!
 # The Borel–Laplace step of Theorem `thm:det-stokes`: Borel sums in every direction of a
@@ -72,6 +74,8 @@ hypothesis; it is proved from Sibuya's Cauchy data in `K3Atoms.DetTSystem` and
 * J.-P. Ramis, Y. Sibuya, Hukuhara domains and fundamental existence and uniqueness theorems for
   asymptotic solutions of Gevrey type, Asymptotic Anal. 2 (1989).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set Asymptotics TauCeti
 open scoped Real

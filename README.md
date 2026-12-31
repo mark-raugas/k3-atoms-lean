@@ -1,6 +1,5 @@
 # K3Atoms: Lean 4 formalization for arXiv:2608.12191v4
 
-<!-- ZENODO DOI: badge of the version DOI of release 4.0.0 goes here -->
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25664021.svg)](https://doi.org/10.5281/zenodo.25664021)
 
 This repository accompanies
@@ -10,7 +9,9 @@ This repository accompanies
 
 Release 4.0.0 is the version for arXiv v4. It holds the Lean 4 checks of the paper's exact
 statements, the paper itself, and the scripts and certificates of its numerical and
-computer-assisted claims.
+computer-assisted claims. Release 4.1.0 has the same mathematical content, ported to the Lean
+module system, and adds two registrations for the [Palomar registry](https://palomar-registry.org/)
+(see "Palomar registrations" below).
 
 | Folder | Contents | Licence |
 |---|---|---|
@@ -20,6 +21,7 @@ computer-assisted claims.
 | `numerics/` | the paper's Python scripts, reference outputs, certificates and their checkers (the ancillary files of v4) | BSD 3-Clause (`numerics/LICENSE`) |
 | `docs/` | results maps (`V4-RESULTS-MAP.md`, `V3-RESULTS-MAP.md`) and the GitHub Pages site | Apache-2.0 |
 | `scripts/` | axiom check, results-map generators, generator of the quantum-period data | Apache-2.0 |
+| `palomar/` | two Palomar registrations: Challenge and Solution files, Comparator configurations and `formalization.yaml` | Apache-2.0 |
 
 Every theorem is checked by Lean's kernel. There is no `sorry`, and no axiom beyond Lean's
 standard three (`propext`, `Classical.choice`, `Quot.sound`).
@@ -87,7 +89,18 @@ A few modules that v4's modules import (`DetTwoTermOffSlice`, `DetStokesOffSlice
 `DetThreeState`, `DetThreeStateAtlas`) also support the companion paper on the cubic oscillator,
 which is in preparation; their docstrings say so.
 
-## Changes since release 3.1.0
+## Changes in release 4.1.0
+
+* Every Lean file, including the two vendored files, uses the Lean module system (`module`,
+  `public import`, `@[expose] public section`), as the Palomar registry requires. No statement
+  changed: a comparison of the declaration signatures with 4.0.0 finds no difference, and three
+  proofs were adjusted for the module system.
+* Mathlib is required by its Git URL, and Tau Ceti by the commit that the snapshot tag
+  `main-2026-12-25` names; both pins are the same commits as in 4.0.0.
+* New folder `palomar/` with two registrations (see "Palomar registrations").
+* The GitHub Actions workflow is removed; the checks are run locally (see "Checking").
+
+## Changes in release 4.0.0 (since release 3.1.0)
 
 * Anchored to v4. The docstrings name the results of v4 by their labels; the `v3:` tags and the
   v3 results map are unchanged.
@@ -154,13 +167,33 @@ tar archives) and extract their `main.tex`; their SHA-256 are
 The first checks that every `v3:` tag names a label on the stated line (or a nonblank span of
 lines) of v3; both regenerate the results maps.
 
-The continuous-integration workflow (`.github/workflows/ci.yml`) fetches both caches, builds the
-library and runs the axiom check.
+There is no continuous integration: the build, the axiom check and the Palomar checks are run
+locally before each release.
 
 **Generated data.** The polynomial data of `K3Atoms/QuantumPeriods.lean` were produced by
 `scripts/gen_qp_data.py` (sympy) and filled into `scripts/QuantumPeriods.lean.in` by
 `scripts/fill_qp_template.py`; the instructions are at the top of `gen_qp_data.py`. Nothing
 computed by sympy is trusted: Lean proves every identity.
+
+## Palomar registrations
+
+`palomar/` holds two registrations for the [Palomar registry](https://palomar-registry.org/). In
+each, `Challenge.lean` states the results with definitions that use Mathlib only (its `sorry`s
+are by design: it is the statement file), `Solution.lean` repeats those definitions verbatim and
+proves the statements from `K3Atoms`, and `formalization.yaml` describes the registration.
+
+| Folder | Results | Comparator configuration |
+|---|---|---|
+| `palomar/entry-time/` | Lemma 4.3 of v4: the exact entry time for `ℙ¹`, from the phase gap of `K₀(−w)/K₀(w)` along rays | `palomar/entry-time/comparator.json` |
+| `palomar/two-ray/` | Lemma 9.8 of v4 (the two-ray indicator, eq. (9.15)), with Levin's single-ray theorem for `1 < ρ < 2` and his product theorem for completely regular growth | `palomar/two-ray/comparator.json` |
+
+To check a registration, install [Comparator](https://github.com/leanprover/comparator) and its
+checkers as its documentation describes, build, and run, for example,
+
+    lake build
+    lake comparator --config palomar/two-ray/comparator.json --paranoid
+
+which ends with `Your solution is okay!`.
 
 ## Numerics
 
@@ -188,7 +221,8 @@ cubic oscillator (in preparation) will also have its own repository.
 ## Citation
 
 Cite the paper, and for the code this repository.
-<!-- ZENODO DOI: version DOI of release 4.0.0 goes here -->
+Release 4.0.0 is [doi:10.5281/zenodo.25771546](https://doi.org/10.5281/zenodo.25771546).
+<!-- ZENODO DOI: version DOI of release 4.1.0 goes here -->
 All versions are [doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25664021).
 
     @article{Raugas:2608.12191,
@@ -203,15 +237,15 @@ All versions are [doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25
     @software{K3AtomsLean,
       author    = {Mark Raugas},
       title     = {K3Atoms: Lean 4 formalization of arXiv:2608.12191v4},
-      version   = {4.0.0},
+      version   = {4.1.0},
       year      = {2026},
       publisher = {Zenodo},
       doi       = {10.5281/zenodo.25664021},
       url       = {https://github.com/mark-raugas/k3-atoms-lean}
     }
 
-(The `doi` field above is the all-versions DOI; replace it with the version DOI of 4.0.0 to cite
-this release.)
+(The `doi` field above is the all-versions DOI; replace it with the version DOI of a release to
+cite that release.)
 
 ## License
 

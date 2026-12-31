@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.CubicKTheory
+module
+
+public import Mathlib
+public import K3Atoms.CubicKTheory
 
 /-!
 # The natural decomposition of the cubic fourfold (Prop. `prop:natural-sod`)
@@ -71,6 +73,8 @@ semiorthogonal decomposition to the front by the Serre functor gives one (all ci
 * [GGI]
 * [SS, Lemma 3.5]
 -/
+
+@[expose] public section
 
 namespace K3Atoms.NaturalSOD
 

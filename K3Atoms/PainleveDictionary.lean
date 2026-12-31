@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.SpecialValues
+module
+
+public import Mathlib
+public import K3Atoms.SpecialValues
 
 /-!
 # The Painlevé I dictionary: poles of `q″ = 6q² + t` and cubic oscillators
@@ -50,6 +52,8 @@ Conventions: `q″ = 6q² + t` (Kapaev's normalisation), `H = q′²/2 − 2q³ 
 and the fields `kapaev` (Kapaev, nlin/0404026, (2.8′); Masoero Lemma 2(ii)) and `exists_sol`
 (Masoero Lemma 3, converse part) of `PoleOscillatorCorrespondence` are hypotheses.
 -/
+
+@[expose] public section
 
 noncomputable section
 

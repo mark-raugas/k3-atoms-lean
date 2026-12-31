@@ -1,7 +1,8 @@
 name = "K3Atoms"
-version = "4.0.0"
+version = "4.1.0"
 keywords = ["math"]
-defaultTargets = ["K3Atoms"]
+defaultTargets = ["K3Atoms", "PalomarEntryTimeChallenge", "PalomarEntryTimeSolution",
+  "PalomarTwoRayChallenge", "PalomarTwoRaySolution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,14 +15,15 @@ maxSynthPendingDepth = 3
 # caches apply: `lake exe cache get` (Mathlib) and `lake cache get --package=TauCeti`.
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
 rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
 
-# Tau Ceti (Apache-2.0), a snapshot tag with a published prebuilt cache.
+# Tau Ceti (Apache-2.0), the snapshot tag `main-2026-12-25` (which has a published prebuilt
+# cache), pinned to the commit the tag names.
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "main-2026-12-25"
+rev = "f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b"
 
 [[lean_lib]]
 name = "K3Atoms"
@@ -32,3 +34,28 @@ name = "K3Atoms"
 name = "QTVendor"
 srcDir = "vendor/quantum-topology"
 roots = ["QTVendor.Analysis.BorelSummation", "QTVendor.KnotResurgence.Stokes"]
+
+# Palomar registration "entry time" (Lemma 4.3 of arXiv:2608.12191v4): the Challenge imports
+# Mathlib only; the Solution proves it from K3Atoms. Config: palomar/entry-time/comparator.json.
+[[lean_lib]]
+name = "PalomarEntryTimeChallenge"
+srcDir = "palomar/entry-time"
+roots = ["Palomar.EntryTime.Challenge"]
+
+[[lean_lib]]
+name = "PalomarEntryTimeSolution"
+srcDir = "palomar/entry-time"
+roots = ["Palomar.EntryTime.Solution"]
+
+# Palomar registration "two-ray indicator" (Lemma 9.8 of arXiv:2608.12191v4, with Levin's
+# single-ray and product theorems): the Challenge imports Mathlib only; the Solution proves it
+# from K3Atoms. Config: palomar/two-ray/comparator.json.
+[[lean_lib]]
+name = "PalomarTwoRayChallenge"
+srcDir = "palomar/two-ray"
+roots = ["Palomar.TwoRay.Challenge"]
+
+[[lean_lib]]
+name = "PalomarTwoRaySolution"
+srcDir = "palomar/two-ray"
+roots = ["Palomar.TwoRay.Solution"]

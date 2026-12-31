@@ -3,8 +3,10 @@ Copyright (c) 2026 Mark Raugas. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Raugas
 -/
-import Mathlib
-import K3Atoms.Mathlib.BesselK0
+module
+
+public import Mathlib
+public import K3Atoms.Mathlib.BesselK0
 
 /-!
 # The integral representation of the modified Bessel function `K₀`
@@ -52,6 +54,8 @@ substitution `v = (x / 2) * exp t` is the exponential integral `∫ v in Ioi (x 
 * DLMF 10.25.3, 10.30.3, 10.31.2, 10.32.9, 10.40.2
 * Watson, *Treatise*, §15.7
 -/
+
+@[expose] public section
 
 noncomputable section
 

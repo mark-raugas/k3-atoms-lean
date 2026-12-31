@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Primitives on plane domains cut along vertical rays
@@ -31,6 +33,8 @@ wedge integral from `w` (Cauchy's theorem for one rectangle,
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LoopPeriods
 

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Quantum periods of the cubic oscillator: the Z₂ and Z₄ reductions
@@ -73,6 +75,8 @@ re-proved here.
 * arXiv:2608.12191 (v3), §`subsec:det-qp`, eq. `eq:det-Z2red`
 * Ito–Mariño–Shu, (A.21)
 -/
+
+@[expose] public section
 
 open Polynomial
 

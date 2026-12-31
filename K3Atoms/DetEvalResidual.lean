@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The exact residual of the evaluator's seed
@@ -34,6 +36,8 @@ recomputed with FLINT and compared with the data of the evaluator. For real `x >
 derivatives are those of the restrictions, as
 `δ` and `ℓ` are holomorphic near `x`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetEvalResidual
 

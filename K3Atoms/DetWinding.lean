@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetTSystem
+module
+
+public import Mathlib
+public import K3Atoms.DetTSystem
 
 /-!
 # The winding number `n` of Cor. `cor:det-golden` and the special values at `a = 0`
@@ -38,6 +40,8 @@ criterion (W).
 * `zeta_one_mem_line`: `ζ_D(1) ∈ e^{iπ/5} ℝ` from the reflection of the zeta function
   (eq. `eq:det-zeta-real`).
 -/
+
+@[expose] public section
 
 open Complex Set ComplexConjugate K3Atoms.SpecialValues K3Atoms.ZetaReflection
 open scoped Real

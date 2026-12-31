@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.LegendrePeriods
+module
+
+public import Mathlib
+public import K3Atoms.LegendrePeriods
 
 /-!
 # The Legendre relation and eq. `eq:app-symp` for complex roots
@@ -61,6 +63,8 @@ continuous transport of a period basis along paths of roots, with the combinatio
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LegendreComplex
 

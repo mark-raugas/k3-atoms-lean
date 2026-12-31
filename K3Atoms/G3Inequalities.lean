@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.CubicKTheory
+module
+
+public import Mathlib
+public import K3Atoms.CubicKTheory
 
 /-!
 # The inequalities of Theorem `thm:G3` (Steps 1–3)
@@ -46,6 +48,8 @@ class `c₀ + c₁h + c₂h² + c₃h³` on `Y` these are `(c₀, c₁, c₂)`. 
 * [MS20, Lemma 2.4];
 * [BBFHMRS].
 -/
+
+@[expose] public section
 
 namespace K3Atoms.G3Inequalities
 

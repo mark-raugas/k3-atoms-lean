@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetBorelStep
-import K3Atoms.DetOffSlice
+module
+
+public import Mathlib
+public import K3Atoms.DetBorelStep
+public import K3Atoms.DetOffSlice
 
 /-!
 # Rotation of the phase and Borel summability off the slice: the elementary parts
@@ -78,6 +80,8 @@ inverse Laplace transform (`lem:sr-laplace`), Lerch's theorem, the scaling
 `s_k[λ²Q] = λ^{1−k}s_k[Q]` of the WKB forms, and parts (iv) and (v) of `prop:det-borel-b`
 beyond the covering geometry of (iv) (the compactness of the bounded part is not formalized).
 -/
+
+@[expose] public section
 
 open Complex Set Filter Topology TauCeti K3Atoms.DetBorelStep
 open scoped Real

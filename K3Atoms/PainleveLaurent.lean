@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The Laurent expansion of a Painlevé I solution at a pole
@@ -30,6 +32,8 @@ With `τ = t − t*`:
 
 * arXiv:2608.12191 (v3), §`subsec:det-divisor`, eq. `eq:det-dict-PI`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.PainleveLaurent
 

@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetLGExt
+module
+
+public import Mathlib
+public import K3Atoms.DetLGExt
 
 /-!
 # Corollary `cor:det-bs`: the action, the location of the zeros and the Bohr–Sommerfeld rule
@@ -31,6 +33,8 @@ Simplicity of the zeros and "every large `m` occurs exactly once" (Rouché on `|
 a Cauchy estimate for `g′`), the count eq. `eq:lg-count` (argument principle on `|a| = R`), the
 asymptotic Maslov expansion eq. `eq:lg-maslov` with its `O(·)` terms, and the indicator (d).
 -/
+
+@[expose] public section
 
 open Complex ComplexConjugate K3Atoms.SpecialValues Finset
 open scoped Real

@@ -1,0 +1,256 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Palomar registration "two-ray indicator": Lemma 9.8 of arXiv:2608.12191v4, with Levin's
+# single-ray theorem (for 1 < rho < 2) and product theorem for completely regular growth.
+# Comparator config: palomar/two-ray/comparator.json.
+version: "v0.4"
+
+project:
+  name: "Levin's single-ray theorem for completely regular growth (1 < rho < 2), the product theorem, and the two-ray indicator (Lemma 9.8 of arXiv:2608.12191v4)"
+  description: >-
+    A Lean 4 / Mathlib formalization of part of B. Ja. Levin's theory of entire functions of
+    completely regular growth (the Levin–Pfluger theory), and of the two-ray indicator lemma it serves. Completely regular
+    growth of order rho (with the order function r^rho) means that log|f(z)|/|z|^rho converges
+    to the indicator h_f(arg z) as |z| -> infinity outside a C_0-set (a union of discs of zero
+    linear density), uniformly in arg z. The formalization defines the indicator, C_0-sets,
+    completely regular growth, regular density of zeros on a ray, genus-one canonical products
+    and the indicators involved (none of these are in Mathlib), and proves three results.
+    (1) Levin's product theorem (elementary from the definition, needed for Lemma 9.8): if f and g have completely regular growth of the same order
+    with indicators h_1 and h_2, then fg has completely regular growth with indicator h_1 + h_2.
+    (2) Levin's single-ray theorem in the genus-one range 1 < rho < 2 (Levin states it for every
+    non-integer rho): if the zeros on the ray arg a = psi have counting function
+    n(r) = c r^rho (1 + o(1)), the genus-one canonical product is entire and has completely
+    regular growth with indicator (pi c / sin(pi rho)) cos(rho (theta - psi - pi)) on
+    psi <= theta <= psi + 2 pi; the proof covers the indicator off, on and near the zero ray
+    (Abel summation and a Mellin integral off the ray, rho-trigonometric convexity on it,
+    Boutroux-Cartan discs near it). (3) Lemma 9.8 of arXiv:2608.12191v4 (two-ray indicator):
+    for rho = 5/4, the genus-one canonical product with zeros on the rays arg a = pi and
+    arg a = 3 pi / 5, each family with counting function c r^{5/4} (1 + o(1)), is entire and
+    has completely regular growth with the three-arc indicator h = A on [0, 3 pi/5], A + C on
+    [3 pi/5, pi], C on [pi, 2 pi], where A(theta) = beta cos(5 theta/4 - 3 pi/4),
+    C(theta) = beta cos(5 theta/4 - 5 pi/4) and beta = 2 pi c; in particular
+    h(0) = -beta/sqrt(2) and h(pi) = beta. In the paper this product models the spectral
+    determinant D(a) of the cubic oscillator, an entire function of order 5/4 (Sibuya) whose
+    zeros of large modulus lie near these two rays, the second family being the mirror image of
+    the first under the reflection symmetry of D; that application, and the location and
+    counting of the zeros of D, are not part of this formalization. Audience: researchers in
+    exact WKB analysis and the ODE/IM correspondence who study spectral determinants of
+    polynomial oscillators, where the growth indicator of the determinant along each direction
+    is read off from the distribution of its zeros and compared with WKB periods; and
+    specialists in entire functions, for whom it formalizes the indicator, C_0-sets and
+    completely regular growth, which are not in Mathlib and of which we know no earlier
+    formalization, together with Levin's single-ray theorem (in the genus-one range) and
+    product theorem.
+  authors:
+    - "Mark Raugas"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mark Raugas"
+
+classification:
+  arxiv: ["math.CV", "math-ph"]
+  msc2020: ["30D15", "30D20", "34M60"]
+
+sources:
+  - title: "K3 atoms of the cubic fourfold and the BPS structure of the Painlevé I determinant line"
+    authors:
+      - "Mark Raugas"
+    id: "arXiv:2608.12191v4"
+    type: "paper"
+    location: "Section 9, Lemma 9.8 (Two-ray indicator) with the three-arc indicator (9.15) and its proof"
+    relationship: "formalizes"
+    note: >-
+      Also posted at https://hexagonmath.org/abs/2612.13430. The lemma is formalized as stated
+      (rho = 5/4, the same c on both rays, beta = 2 pi c); the two results of Levin that its
+      proof cites are formalized as separate theorems (see the next source).
+  - title: "Distribution of zeros of entire functions"
+    authors:
+      - "B. Ja. Levin"
+    type: "book"
+    location: >-
+      Revised edition, Transl. Math. Monogr. 5, Amer. Math. Soc., 1980. The paper cites Ch. II for
+      the single-ray indicator (proof of Lemma 9.8) and the book without a locator for the
+      single-ray theorem, with the indicator on and near the zero ray, and the product theorem.
+    relationship: "formalizes"
+    note: >-
+      Classical results, formalized here for the first time to the author's knowledge. The
+      product theorem is formalized in full (for arbitrary functions). The single-ray theorem is
+      formalized only for 1 < rho < 2 (genus-one canonical products), not for every non-integer
+      rho as in Levin. Completely regular growth is taken with the order function r^rho
+      (proximate order rho(r) = rho); the definition states explicitly that h is the indicator on
+      every ray and that f(z) != 0 off the exceptional set, so it is at least as strong as
+      Levin's (see fidelity.divergences).
+  - title: "Global theory of a second order linear ordinary differential equation with a polynomial coefficient"
+    authors:
+      - "Yasutaka Sibuya"
+    type: "book"
+    location: "North-Holland, 1975; cited in Section 9 for the order 5/4 of D and (Sections 23, 29) for the zeros of Stokes multipliers"
+    relationship: "background"
+    note: >-
+      The spectral determinant of the cubic oscillator is entire of order 5/4; this is why the
+      lemma takes rho = 5/4. Not formalized.
+  - title: "On the simpleness of zeros of Stokes multipliers"
+    authors:
+      - "Duc Tai Trinh"
+    id: "doi:10.1016/j.jde.2005.07.020"
+    type: "paper"
+    location: "J. Differential Equations 223 (2006), no. 2, 351-366, Prop. 3; arXiv:math/0503159"
+    relationship: "background"
+    note: >-
+      The reflection symmetry of the determinant (Lemma 9.7 of the paper) that carries the zeros
+      on the ray arg a = pi to the ray arg a = 3 pi/5 with the same counting function, the reason
+      for the two-ray configuration. Not formalized.
+  - title: "A note on zero free regions of the Stokes multipliers for second order ordinary differential equations with cubic polynomial coefficients"
+    authors:
+      - "Tatsuo Nishitani"
+    id: "doi:10.1619/fesi.54.473"
+    type: "paper"
+    location: "Funkcial. Ekvac. 54 (2011), 473-483, Prop. 3.1 and Lemma 5.2"
+    relationship: "background"
+    note: "The two sectors containing the zeros of D on b = 0, and the reflection symmetry; cited in Section 9 before Lemma 9.8. Not formalized."
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25771546"
+    relationship: "builds-on"
+    note: >-
+      Archived release 4.0.0 of K3Atoms, the Lean development that accompanies
+      arXiv:2608.12191v4 and contains the proofs used here (K3Atoms.LevinGrowth,
+      K3Atoms.LevinSingleRay, K3Atoms.LevinIndicator, K3Atoms.LevinNear, K3Atoms.LevinCartan,
+      K3Atoms.LevinProduct, K3Atoms.DetTwoRay). This registration is that development, ported
+      to the Lean module system, plus a Mathlib-only Challenge and a Solution that derives the
+      Challenge statements from it.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "other"
+    note: >-
+      Tau Ceti's genus-one canonical products (Complex.weierstrassFactor and their convergence)
+      are used by the proof. The Challenge does not depend on Tau Ceti: it defines the primary
+      factor (1 - z) e^z itself.
+
+status:
+  scope: >-
+    Formalized: the definitions of the growth indicator, C_0-sets, completely regular growth,
+    regular density on a ray and genus-one canonical products; Levin's product theorem for
+    completely regular growth; Levin's single-ray theorem for 1 < rho < 2, including
+    convergence of the product to an entire function; and Lemma 9.8 of arXiv:2608.12191v4 in
+    full (the two-ray product is entire, has completely regular growth, and its indicator is the
+    three-arc formula (9.15), with h(0) = -beta/sqrt(2) and h(pi) = beta). Not formalized: the
+    single-ray theorem for non-integer rho outside (1, 2); general proximate orders; and the
+    application of the lemma to the spectral determinant D of the paper (Sibuya's order 5/4,
+    the reflection symmetry, and the location and counting of the zeros of D).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Palomar.TwoRay.det_tworay"
+      file: "palomar/two-ray/Palomar/TwoRay/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/two-ray/comparator.json"
+    - declaration: "Palomar.TwoRay.det_tworay_values"
+      file: "palomar/two-ray/Palomar/TwoRay/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/two-ray/comparator.json"
+    - declaration: "Palomar.TwoRay.single_ray"
+      file: "palomar/two-ray/Palomar/TwoRay/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/two-ray/comparator.json"
+    - declaration: "Palomar.TwoRay.isCRG_mul"
+      file: "palomar/two-ray/Palomar/TwoRay/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/two-ray/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: the Lean code was written with Claude agents in Claude Code (Lean toolchain,
+        lake, Mathlib) under the author's direction.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Written with AI assistance (Claude, Anthropic, via Claude Code) under the author's
+    direction. Kernel checking (Lean's kernel and the bundled independent checkers via
+    lake comparator) is the correctness guarantee for the proofs; the fidelity of the
+    statements to the paper and to Levin rests on review.
+
+fidelity:
+  divergences: >-
+    (1) Completely regular growth (IsCRG) is taken with respect to the order function r^rho,
+    i.e. Levin's proximate order rho(r) = rho, which is the case needed (counting functions
+    c r^rho (1 + o(1))). (2) IsCRG states explicitly that h is the indicator on every ray (so the
+    indicator is finite everywhere) and that f(z) != 0 for large |z| off the exceptional C_0-set
+    (needed because Real.log 0 = 0; with Levin's log 0 = -infinity it follows from the
+    convergence); it is defined for every function f : C -> C, not only entire functions of
+    order rho. It is therefore at least as strong as Levin's definition (which asks for the
+    convergence of log|f(z)|/|z|^rho to the indicator h_f off a C_0-set, uniformly in arg z),
+    and for entire functions of positive finite type with respect to r^rho (c > 0 in the
+    theorems) it is Levin's notion. (3) The product theorem
+    is stated for arbitrary functions with IsCRG, more generally than Levin's entire functions.
+    (4) The single-ray theorem is stated and proved only for 1 < rho < 2 (canonical products of
+    genus one), not for every non-integer rho; this is the range used by the paper (rho = 5/4).
+    (5) Regular density on a ray (RegularDensity) asks for moduli t_k > 0, nondecreasing (zeros
+    counted with multiplicity), tending to infinity, with n(r)/r^rho -> c; for c > 0 this is
+    n(r) = c r^rho (1 + o(1)) as printed, and c = 0 (n(r) = o(r^rho)) is also allowed. Both
+    rays carry the same c, as in the lemma. (6) Canonical products are Mathlib unconditional
+    products (tprod), which return 1 when the product does not converge; under the hypotheses
+    they converge, and the theorems also state that the products are entire. The primary factor
+    is written (1 - z) e^z. (7) The three-arc indicator is defined on [0, 2 pi) with the arcs
+    [0, 3 pi/5], (3 pi/5, pi], (pi, 2 pi) and extended 2 pi-periodically; it is continuous at the
+    seams, so this agrees with the paper's closed arcs. (8) h(0) and h(pi) are stated as values
+    of the indicator (in EReal) of the two-ray product. (9) The single-ray indicator is
+    (pi c / sin(pi rho)) cos(rho (theta - psi - pi)) on [psi, psi + 2 pi), extended
+    2 pi-periodically. (10) Each ray carries infinitely many zeros (an N-indexed sequence of
+    moduli tending to infinity); for c > 0 this is automatic, and the case of finitely many
+    zeros (possible only for c = 0) is not covered. (11) The theorems also state that the
+    products are entire (Differentiable), which the paper leaves implicit. (12) The indicator is
+    a limsup in EReal with the convention log 0 = -infinity. (13) Levin's proximate-order
+    framework assumes positive finite type; for c = 0 (type zero) the Lean statements go beyond
+    Levin's notion.
+
+review:
+  status: "author-verified"
+  reviewers: []
+  notes: >-
+    The author, Mark Raugas, read the Challenge statements and definitions against Lemma 9.8,
+    eq. (9.15) and its proof in arXiv:2608.12191v4 and against Levin's definitions, and
+    confirmed them (2026-12-31). Before that, an independent AI-agent review (Claude Opus 5.5,
+    in a session separate from the one that wrote the files) checked statement alignment and
+    definition fidelity, including the constants h(0) = -beta/sqrt(2), h(pi) = beta and the
+    seams of the three-arc indicator. lake comparator accepts the Solution with Lean's kernel
+    and the bundled independent checkers.
+
+alignment:
+  namespace: "Palomar.TwoRay"
+  statements:
+    - source: "Levin, Distribution of zeros of entire functions (product theorem; cited in arXiv:2608.12191v4 without a locator)"
+      lean: "Palomar.TwoRay.isCRG_mul"
+      module: "Palomar.TwoRay.Challenge"
+      status: "proved"
+      note: "Completely regular growth is preserved under products and the indicators add; cited in the proof of Lemma 9.8."
+    - source: "Levin, Distribution of zeros of entire functions (single-ray theorem; cited in arXiv:2608.12191v4 as Ch. II)"
+      lean: "Palomar.TwoRay.single_ray"
+      module: "Palomar.TwoRay.Challenge"
+      status: "proved"
+      note: "Only for 1 < rho < 2 (genus one); also states that the canonical product is entire."
+    - source: "arXiv:2608.12191v4, Lemma 9.8 and eq. (9.15)"
+      lean: "Palomar.TwoRay.det_tworay"
+      module: "Palomar.TwoRay.Challenge"
+      status: "proved"
+      note: "The two-ray product is entire and has completely regular growth with the three-arc indicator, beta = 2 pi c."
+    - source: "arXiv:2608.12191v4, Lemma 9.8, last sentence"
+      lean: "Palomar.TwoRay.det_tworay_values"
+      module: "Palomar.TwoRay.Challenge"
+      status: "proved"
+      note: "h(0) = -beta/sqrt(2) and h(pi) = beta."
+
+acknowledgements: >-
+  Mathlib; Tau Ceti (genus-one canonical products, used by the proof); Lean FRO's lake
+  comparator and the bundled kernels.

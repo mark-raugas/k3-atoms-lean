@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetTwoTermOffSlice
-import K3Atoms.DetBetaBound
+module
+
+public import Mathlib
+public import K3Atoms.DetTwoTermOffSlice
+public import K3Atoms.DetBetaBound
 
 /-!
 # The Stokes data off the symmetric slice: the exact, finite parts
@@ -57,6 +59,8 @@ identification of the loop integrals `z_n` with the Beta values (finite parts), 
 the lateral sums and the jumps are analytic and are not formalized: S2 is the algebra of the
 substitutions, S8 the algebra of the Gamma values.
 -/
+
+@[expose] public section
 
 open Complex Finset Filter Topology ComplexConjugate K3Atoms.SpecialValues
 open scoped Real

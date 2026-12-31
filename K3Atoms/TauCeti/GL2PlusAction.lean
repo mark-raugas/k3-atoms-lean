@@ -1,7 +1,9 @@
-import Mathlib
-import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Action
-import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Topology
-import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GL2PlusCover
+module
+
+public import Mathlib
+public import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Action
+public import TauCeti.CategoryTheory.Triangulated.StabilityCondition.Topology
+public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GL2PlusCover
 
 /-!
 # Continuity of the action of the universal cover of `GL⁺(2, ℝ)` on stability conditions
@@ -51,6 +53,8 @@ l. 3183)), for `h̃_t · τ₀ → h̃_∞ · τ₀`, through `K3Atoms.NaturalTa
 * Tom Bridgeland, *Stability conditions on triangulated categories*, Ann. of Math. 166 (2007),
   Lemma 6.1, and Lemma 8.2 (the action, without a statement of continuity).
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits Topology Filter Set
 open scoped TauCeti.PointwiseTopology ENNReal NNReal

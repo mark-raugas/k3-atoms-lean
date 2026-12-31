@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.Analysis.SpecialFunctions.Beta.Complex
-import TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin
-import TauCeti.Analysis.Complex.CanonicalProduct.ElementaryFactor
-import TauCeti.Analysis.Complex.SlitPlane
+module
+
+public import Mathlib
+public import TauCeti.Analysis.SpecialFunctions.Beta.Complex
+public import TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin
+public import TauCeti.Analysis.Complex.CanonicalProduct.ElementaryFactor
+public import TauCeti.Analysis.Complex.SlitPlane
 
 /-!
 # The Mellin integral behind Levin's single-ray indicator
@@ -29,6 +31,8 @@ Uses Tau Ceti's genus-one factor `Complex.weierstrassFactor 1`, its complex Stie
 `Complex.integral_cpow_neg_mul_inv_add` and integrability `TauCeti.integrableOn_rpow_div_add`,
 and the slit-plane bound `TauCeti.exists_pos_mul_one_add_le_norm_ofReal_add`. A Tau Ceti module.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LevinIntegrals
 

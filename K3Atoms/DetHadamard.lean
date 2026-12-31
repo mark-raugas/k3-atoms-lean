@@ -1,8 +1,11 @@
-import Mathlib
-import TauCeti.Analysis.Complex.CanonicalProduct.LogDeriv
-import TauCeti.Analysis.Complex.GrowthOrder.Logarithmic
-import K3Atoms.DetAmbiguity
-import K3Atoms.ZetaReflection
+module
+
+public import Mathlib
+public import TauCeti.Analysis.Complex.CanonicalProduct.LogDeriv
+public import TauCeti.Analysis.Complex.GrowthOrder.Logarithmic
+public import K3Atoms.DetAmbiguity
+public import K3Atoms.ZetaReflection
+public import TauCeti.Analysis.Normed.Ring.InfiniteProd.Basic
 
 /-!
 # Hadamard factorisation of the determinant: `D(a) = e^{κ₀ + κ₁a} Δ_ζ(a)`
@@ -52,6 +55,8 @@ zeta-regularised form), are not formalized. In the paper the convergence exponen
 * A. Voros, *Spectral functions, special functions and the Selberg zeta function*,
   Comm. Math. Phys. **110** (1987)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetHadamard
 

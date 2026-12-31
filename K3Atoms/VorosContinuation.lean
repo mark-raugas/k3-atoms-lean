@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.VorosDictionary
+module
+
+public import Mathlib
+public import K3Atoms.VorosDictionary
 
 /-!
 # The continuation of `ζ_D` as an output of the large-`a` expansion (Theorem C)
@@ -51,6 +53,8 @@ expansion to higher order, which is not used. The application to `(H_WKB)` is in
 * A. Voros, *Spectral functions, special functions and the Selberg zeta function*,
   Comm. Math. Phys. **110** (1987)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.VorosContinuation
 

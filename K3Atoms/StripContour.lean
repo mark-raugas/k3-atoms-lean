@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.StripLemma
-import K3Atoms.Mathlib.BetaMellin
+module
+
+public import Mathlib
+public import K3Atoms.StripLemma
+public import K3Atoms.Mathlib.BetaMellin
 
 /-!
 # Lemma `lem:det-strip`: the contour computations
@@ -63,6 +65,8 @@ The printed constants, signs and branch of v3 agree with these computations.
 
 * arXiv:2608.12191 (v3), Lemma `lem:det-strip`, eq. `eq:beta-period`, App. `app:det`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.StripContour
 

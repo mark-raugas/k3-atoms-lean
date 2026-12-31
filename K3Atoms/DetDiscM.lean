@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetStokesOffSlice
-import K3Atoms.DetBetaContiguous
+module
+
+public import Mathlib
+public import K3Atoms.DetStokesOffSlice
+public import K3Atoms.DetBetaContiguous
 
 /-!
 # The disc lemma for the set `𝓜`: exact parts
@@ -58,6 +60,8 @@ That the actual loop periods satisfy the contiguous relations and the shrinking 
 (hypotheses of `zn_eq_loop`), the ball arithmetic on the circle, and the maximum principle for
 the harmonic functions `A₊ − A₋`, `Im ε₁`, `Re g` (a hypothesis of `disc_harmonic_step`).
 -/
+
+@[expose] public section
 
 open Complex Finset
 open scoped Real

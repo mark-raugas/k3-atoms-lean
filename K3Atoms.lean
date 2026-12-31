@@ -1,145 +1,147 @@
-import K3Atoms.BesselK0Estimates
-import K3Atoms.BesselK0Gap
-import K3Atoms.BesselK0Input
-import K3Atoms.CYIndec
-import K3Atoms.CentralCharge
-import K3Atoms.Centroid
-import K3Atoms.ConjJumps
-import K3Atoms.CubicFourfoldBeilinson
-import K3Atoms.CubicKTheory
-import K3Atoms.CubicThreefoldTerminality
-import K3Atoms.DetAmbiguity
-import K3Atoms.DetBetaBound
-import K3Atoms.DetBetaContiguous
-import K3Atoms.DetBohrSommerfeld
-import K3Atoms.DetBorelStep
-import K3Atoms.DetCensusBeta
-import K3Atoms.DetCensusChart
-import K3Atoms.DetCensusCore
-import K3Atoms.DetCensusEta
-import K3Atoms.DetCensusLocate
-import K3Atoms.DetCensusWall
-import K3Atoms.DetDiscM
-import K3Atoms.DetEffConst
-import K3Atoms.DetEvalResidual
-import K3Atoms.DetHadamard
-import K3Atoms.DetLG
-import K3Atoms.DetLGBeta
-import K3Atoms.DetLGExt
-import K3Atoms.DetLGLiouville
-import K3Atoms.DetLGMain
-import K3Atoms.DetLGOrder
-import K3Atoms.DetLGSector
-import K3Atoms.DetLGStrip
-import K3Atoms.DetLGTail
-import K3Atoms.DetLGUnique
-import K3Atoms.DetLGVolterra
-import K3Atoms.DetLeastTerm
-import K3Atoms.DetLeastTermPos
-import K3Atoms.DetOffSlice
-import K3Atoms.DetPhase
-import K3Atoms.DetPositivityExact
-import K3Atoms.DetStokesJump
-import K3Atoms.DetStokesOffSlice
-import K3Atoms.DetTSystem
-import K3Atoms.DetTau0
-import K3Atoms.DetThreeState
-import K3Atoms.DetThreeStateAtlas
-import K3Atoms.DetTwoRay
-import K3Atoms.DetTwoTerm
-import K3Atoms.DetTwoTermOffSlice
-import K3Atoms.DetWinding
-import K3Atoms.DetZetaRes
-import K3Atoms.DualSlicing
-import K3Atoms.EntryTime
-import K3Atoms.ExtExceptional
-import K3Atoms.G3Inequalities
-import K3Atoms.GammaValues
-import K3Atoms.GapMonotone
-import K3Atoms.GluedGeometric
-import K3Atoms.Gluing
-import K3Atoms.HWKB
-import K3Atoms.HWKBConsequences
-import K3Atoms.HWKBVoros
-import K3Atoms.HWKBVorosNoCont
-import K3Atoms.KrzSelection
-import K3Atoms.KunnethTables
-import K3Atoms.KuzA2Lattice
-import K3Atoms.LegendreComplex
-import K3Atoms.LegendreMonodromy
-import K3Atoms.LegendrePeriods
-import K3Atoms.LemniscaticPeriods
-import K3Atoms.LevinAbel
-import K3Atoms.LevinCartan
-import K3Atoms.LevinDensity
-import K3Atoms.LevinGrowth
-import K3Atoms.LevinIndicator
-import K3Atoms.LevinIntegrals
-import K3Atoms.LevinNear
-import K3Atoms.LevinProduct
-import K3Atoms.LevinSector
-import K3Atoms.LevinSingleRay
-import K3Atoms.LiftUniqueness
-import K3Atoms.LoopPeriods
-import K3Atoms.LoopPeriodsBasis
-import K3Atoms.LoopPeriodsBranch
-import K3Atoms.LoopPeriodsCircle
-import K3Atoms.LoopPeriodsPrimitive
-import K3Atoms.LoopPeriodsRotation
-import K3Atoms.Mathlib.BesselI
-import K3Atoms.Mathlib.BesselK0
-import K3Atoms.Mathlib.BesselK0Integral
-import K3Atoms.Mathlib.BesselK0Uniform
-import K3Atoms.Mathlib.BetaMellin
-import K3Atoms.Mathlib.CircleReflect
-import K3Atoms.Mathlib.EllipticLegendre
-import K3Atoms.Mathlib.PathTransport
-import K3Atoms.MirrorModels
-import K3Atoms.NaturalSOD
-import K3Atoms.NaturalSODModel
-import K3Atoms.NaturalTail
-import K3Atoms.P1Classes
-import K3Atoms.P1Duality
-import K3Atoms.PainleveDictionary
-import K3Atoms.PainleveLaurent
-import K3Atoms.Pentagon
-import K3Atoms.PeriodLink
-import K3Atoms.Periods
-import K3Atoms.PhaseAlignment
-import K3Atoms.ProdResonance
-import K3Atoms.QcPerturb
-import K3Atoms.QuantumPeriods
-import K3Atoms.QuantumPeriodsHigher
-import K3Atoms.QuasiConvergence
-import K3Atoms.RealPeriods
-import K3Atoms.Reduction
-import K3Atoms.RotationSymmetry
-import K3Atoms.Sectoriality
-import K3Atoms.SectorialityLemma
-import K3Atoms.SimpleEigenvalue
-import K3Atoms.SingleMassScale
-import K3Atoms.SliceBetaPeriods
-import K3Atoms.SpecialValues
-import K3Atoms.SplittingTaylor
-import K3Atoms.StabilityElementary
-import K3Atoms.StripContour
-import K3Atoms.StripLemma
-import K3Atoms.TauCeti.GL2PlusAction
-import K3Atoms.UniformSplitting
-import K3Atoms.VorosContinuation
-import K3Atoms.VorosDictionary
-import K3Atoms.VorosExample
-import K3Atoms.VorosExampleShift
-import K3Atoms.VorosExampleWKB
-import K3Atoms.VorosKernel
-import K3Atoms.VorosMellin
-import K3Atoms.VorosSum
-import K3Atoms.VorosZetaReg
-import K3Atoms.WKBAlgebra
-import K3Atoms.WallSplitting
-import K3Atoms.WronskianConjugation
-import K3Atoms.ZetaReflection
-import K3Atoms.ZetaSign
+module
+
+public import K3Atoms.BesselK0Estimates
+public import K3Atoms.BesselK0Gap
+public import K3Atoms.BesselK0Input
+public import K3Atoms.CYIndec
+public import K3Atoms.CentralCharge
+public import K3Atoms.Centroid
+public import K3Atoms.ConjJumps
+public import K3Atoms.CubicFourfoldBeilinson
+public import K3Atoms.CubicKTheory
+public import K3Atoms.CubicThreefoldTerminality
+public import K3Atoms.DetAmbiguity
+public import K3Atoms.DetBetaBound
+public import K3Atoms.DetBetaContiguous
+public import K3Atoms.DetBohrSommerfeld
+public import K3Atoms.DetBorelStep
+public import K3Atoms.DetCensusBeta
+public import K3Atoms.DetCensusChart
+public import K3Atoms.DetCensusCore
+public import K3Atoms.DetCensusEta
+public import K3Atoms.DetCensusLocate
+public import K3Atoms.DetCensusWall
+public import K3Atoms.DetDiscM
+public import K3Atoms.DetEffConst
+public import K3Atoms.DetEvalResidual
+public import K3Atoms.DetHadamard
+public import K3Atoms.DetLG
+public import K3Atoms.DetLGBeta
+public import K3Atoms.DetLGExt
+public import K3Atoms.DetLGLiouville
+public import K3Atoms.DetLGMain
+public import K3Atoms.DetLGOrder
+public import K3Atoms.DetLGSector
+public import K3Atoms.DetLGStrip
+public import K3Atoms.DetLGTail
+public import K3Atoms.DetLGUnique
+public import K3Atoms.DetLGVolterra
+public import K3Atoms.DetLeastTerm
+public import K3Atoms.DetLeastTermPos
+public import K3Atoms.DetOffSlice
+public import K3Atoms.DetPhase
+public import K3Atoms.DetPositivityExact
+public import K3Atoms.DetStokesJump
+public import K3Atoms.DetStokesOffSlice
+public import K3Atoms.DetTSystem
+public import K3Atoms.DetTau0
+public import K3Atoms.DetThreeState
+public import K3Atoms.DetThreeStateAtlas
+public import K3Atoms.DetTwoRay
+public import K3Atoms.DetTwoTerm
+public import K3Atoms.DetTwoTermOffSlice
+public import K3Atoms.DetWinding
+public import K3Atoms.DetZetaRes
+public import K3Atoms.DualSlicing
+public import K3Atoms.EntryTime
+public import K3Atoms.ExtExceptional
+public import K3Atoms.G3Inequalities
+public import K3Atoms.GammaValues
+public import K3Atoms.GapMonotone
+public import K3Atoms.GluedGeometric
+public import K3Atoms.Gluing
+public import K3Atoms.HWKB
+public import K3Atoms.HWKBConsequences
+public import K3Atoms.HWKBVoros
+public import K3Atoms.HWKBVorosNoCont
+public import K3Atoms.KrzSelection
+public import K3Atoms.KunnethTables
+public import K3Atoms.KuzA2Lattice
+public import K3Atoms.LegendreComplex
+public import K3Atoms.LegendreMonodromy
+public import K3Atoms.LegendrePeriods
+public import K3Atoms.LemniscaticPeriods
+public import K3Atoms.LevinAbel
+public import K3Atoms.LevinCartan
+public import K3Atoms.LevinDensity
+public import K3Atoms.LevinGrowth
+public import K3Atoms.LevinIndicator
+public import K3Atoms.LevinIntegrals
+public import K3Atoms.LevinNear
+public import K3Atoms.LevinProduct
+public import K3Atoms.LevinSector
+public import K3Atoms.LevinSingleRay
+public import K3Atoms.LiftUniqueness
+public import K3Atoms.LoopPeriods
+public import K3Atoms.LoopPeriodsBasis
+public import K3Atoms.LoopPeriodsBranch
+public import K3Atoms.LoopPeriodsCircle
+public import K3Atoms.LoopPeriodsPrimitive
+public import K3Atoms.LoopPeriodsRotation
+public import K3Atoms.Mathlib.BesselI
+public import K3Atoms.Mathlib.BesselK0
+public import K3Atoms.Mathlib.BesselK0Integral
+public import K3Atoms.Mathlib.BesselK0Uniform
+public import K3Atoms.Mathlib.BetaMellin
+public import K3Atoms.Mathlib.CircleReflect
+public import K3Atoms.Mathlib.EllipticLegendre
+public import K3Atoms.Mathlib.PathTransport
+public import K3Atoms.MirrorModels
+public import K3Atoms.NaturalSOD
+public import K3Atoms.NaturalSODModel
+public import K3Atoms.NaturalTail
+public import K3Atoms.P1Classes
+public import K3Atoms.P1Duality
+public import K3Atoms.PainleveDictionary
+public import K3Atoms.PainleveLaurent
+public import K3Atoms.Pentagon
+public import K3Atoms.PeriodLink
+public import K3Atoms.Periods
+public import K3Atoms.PhaseAlignment
+public import K3Atoms.ProdResonance
+public import K3Atoms.QcPerturb
+public import K3Atoms.QuantumPeriods
+public import K3Atoms.QuantumPeriodsHigher
+public import K3Atoms.QuasiConvergence
+public import K3Atoms.RealPeriods
+public import K3Atoms.Reduction
+public import K3Atoms.RotationSymmetry
+public import K3Atoms.Sectoriality
+public import K3Atoms.SectorialityLemma
+public import K3Atoms.SimpleEigenvalue
+public import K3Atoms.SingleMassScale
+public import K3Atoms.SliceBetaPeriods
+public import K3Atoms.SpecialValues
+public import K3Atoms.SplittingTaylor
+public import K3Atoms.StabilityElementary
+public import K3Atoms.StripContour
+public import K3Atoms.StripLemma
+public import K3Atoms.TauCeti.GL2PlusAction
+public import K3Atoms.UniformSplitting
+public import K3Atoms.VorosContinuation
+public import K3Atoms.VorosDictionary
+public import K3Atoms.VorosExample
+public import K3Atoms.VorosExampleShift
+public import K3Atoms.VorosExampleWKB
+public import K3Atoms.VorosKernel
+public import K3Atoms.VorosMellin
+public import K3Atoms.VorosSum
+public import K3Atoms.VorosZetaReg
+public import K3Atoms.WKBAlgebra
+public import K3Atoms.WallSplitting
+public import K3Atoms.WronskianConjugation
+public import K3Atoms.ZetaReflection
+public import K3Atoms.ZetaSign
 
 /-!
 # K3Atoms: Lean 4 formalization for arXiv:2608.12191v4
@@ -155,3 +157,5 @@ which. Paper-facing declarations carry `v3:` tags (label and line of the v3 sour
 `docs/V4-RESULTS-MAP.md` lists them by the labels and sections of v4, and
 `docs/V3-RESULTS-MAP.md` by the lines of v3.
 -/
+
+@[expose] public section

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Lemma `lem:glued-geometric`: stability of an object of a two-block glued heart
@@ -57,6 +59,8 @@ explicit: `ρQ` is a *proper* quotient of `ρF` because `ρG ≠ 0`.
   Question `ques:G4`
 * [CP, Lemma 2.1]
 -/
+
+@[expose] public section
 
 namespace K3Atoms.GluedGeometric
 

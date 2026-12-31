@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.EntryTime
+module
+
+public import Mathlib
+public import K3Atoms.EntryTime
 
 /-!
 # The minimum-principle step of Lemma `lem:gap-monotone`
@@ -85,6 +87,8 @@ selection-region bookkeeping of `prop:prod-entry`(2)–(3) is formalised; part (
   Lemma `lem:prod-path`
 * DLMF 10.25, 10.28.2, 10.30.3, 10.34.2, 10.40.2, 10.42
 -/
+
+@[expose] public section
 
 namespace K3Atoms.GapMonotone
 

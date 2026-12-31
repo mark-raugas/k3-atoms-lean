@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.MirrorModels
+module
+
+public import Mathlib
+public import K3Atoms.MirrorModels
 
 /-!
 # Ext-exceptional shifts: the "gap" bookkeeping
@@ -50,6 +52,8 @@ input and is taken as the definition `GluedFromShifts`.
 * Macrì, Lemmas 3.14, 3.16;
 * Collins–Polishchuk, Prop. 2.2.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.ExtExceptional
 

@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.SpecialValues
-import K3Atoms.ZetaReflection
-import K3Atoms.DetHadamard
+module
+
+public import Mathlib
+public import K3Atoms.SpecialValues
+public import K3Atoms.ZetaReflection
+public import K3Atoms.DetHadamard
 
 /-!
 # Results conditional on the hypothesis `(H_WKB)`
@@ -117,6 +119,8 @@ model of the actual determinant).
 * F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 6 §11 and Ch. 10 (for `WKBLead`)
 * Sibuya, Hadamard, Voros (the classical facts that enter as fields)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.HWKB
 
@@ -469,7 +473,7 @@ noncomputable def toyDetData : DetData where
   zetanorm_zero := by
     rw [neg_neg, ← ofReal_exp, Real.exp_log Real.goldenRatio_pos]
   zeta_refl := Eventually.of_forall toyZeta_refl
-  zeta_refl_one := toyZeta_refl 1
+  zeta_refl_one := by simpa only [map_one] using toyZeta_refl 1
   expansion_kappa := ⟨rfl, by ring, by ring⟩
   voros_log := by simp [toyZeta]
   voros_canonical _ := ⟨rfl, rfl⟩
@@ -1216,7 +1220,7 @@ noncomputable def toyDetAsymp : DetAsymp where
   zetanorm_zero := by
     rw [neg_neg, ← ofReal_exp, Real.exp_log Real.goldenRatio_pos]; simp [toyΔ]
   zeta_refl := Eventually.of_forall toyZeta_refl
-  zeta_refl_one := toyZeta_refl 1
+  zeta_refl_one := by simpa only [map_one] using toyZeta_refl 1
   LΔ := toyLΔ
   LΔ_cont := toyLΔ_continuous.continuousOn
   exp_LΔ a _ := exp_toyLΔ a

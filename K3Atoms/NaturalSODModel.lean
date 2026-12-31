@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.NaturalSOD
+module
+
+public import Mathlib
+public import K3Atoms.NaturalSOD
 
 /-!
 # Consistency of the hypotheses of `NaturalSOD` (Prop. `prop:natural-sod`(2))
@@ -50,6 +52,8 @@ In `FourfoldData.model`:
 
 * arXiv:2608.12191 (v3), Prop. `prop:natural-sod`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.NaturalSOD
 

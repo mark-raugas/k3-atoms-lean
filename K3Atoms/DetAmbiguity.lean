@@ -1,5 +1,10 @@
-import Mathlib
-import TauCeti.Analysis.Complex.Hadamard.FiniteOrder
+module
+
+public import Mathlib
+public import TauCeti.Analysis.Complex.Hadamard.FiniteOrder
+public import TauCeti.Analysis.Complex.GrowthOrder.Zero.Summability
+public import TauCeti.Analysis.Normed.Group.SummableNormInvRpow
+public import TauCeti.Analysis.Complex.CanonicalProduct.PrimaryProduct
 
 /-!
 # The ambiguity of the determinant: `F / G = exp (c₀ + c₁ a)`
@@ -52,6 +57,8 @@ Also, `F` need not be assumed holomorphic or `≢ 0` (it is `H * G`), and in the
 * arXiv:2608.12191 (v3), Lemma `lem:det-ambiguity`
 * Grauert–Fritzsche, *From Holomorphic Functions to Complex Manifolds*, Ch. III
 -/
+
+@[expose] public section
 
 namespace K3Atoms.DetAmbiguity
 

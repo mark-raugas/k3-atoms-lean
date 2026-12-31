@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.EntryTime
-import K3Atoms.GapMonotone
+module
+
+public import Mathlib
+public import K3Atoms.EntryTime
+public import K3Atoms.GapMonotone
 
 /-!
 # The factorisation `γ₁ = g₁`, `γ₂ = g₂` and the single wall at resonance, derived
@@ -57,6 +59,8 @@ phases (Lemma `lem:prod-path`(4)); both enter as the fields of `ProdPhaseData`.
 * arXiv:2608.12191 (v3), Lemma `lem:prod-path`, Prop. `prop:prod-entry`, Lemma `lem:swap`,
   eqs. `eq:prodZ`, `eq:gap`, `eq:locking`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.ProdResonance
 

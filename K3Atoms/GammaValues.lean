@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.SpecialValues
+module
+
+public import Mathlib
+public import K3Atoms.SpecialValues
 
 /-!
 # Beta and Gamma special values
@@ -35,6 +37,8 @@ solution `y₀ ∝ x^{1/2} K_{1/5}(2x^{5/2}/5)`); they enter as the definitions 
   `subsec:det-zeta`; `app:det`
 * Sibuya (the subdominant solution `y₀`)
 -/
+
+@[expose] public section
 
 namespace K3Atoms.GammaValues
 

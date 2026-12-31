@@ -11,9 +11,12 @@ This repository holds the Lean 4 formalization for the paper
 Release 4.0.0 accompanies arXiv v4. Besides the Lean, it contains the paper itself
 (`papers/k3-atoms-v4.pdf`, typeset with upright Re, Im; the text is that of arXiv v4) and the scripts and certificates of its numerical and
 computer-assisted claims (`numerics/`, BSD 3-Clause), the paper's ancillary files.
+Release 4.1.0 has the same content, ported to the Lean module system, with two registrations
+for the [Palomar registry](https://palomar-registry.org/) (`palomar/`).
 
-<!-- ZENODO DOI: version DOI of release 4.0.0 goes here -->
-Archived on Zenodo; all versions:
+<!-- ZENODO DOI: version DOI of release 4.1.0 goes here -->
+Archived on Zenodo: release 4.0.0 is
+[doi:10.5281/zenodo.25771546](https://doi.org/10.5281/zenodo.25771546); all versions:
 [doi:10.5281/zenodo.25664021](https://doi.org/10.5281/zenodo.25664021).
 
 The source code is on [GitHub](https://github.com/mark-raugas/k3-atoms-lean).

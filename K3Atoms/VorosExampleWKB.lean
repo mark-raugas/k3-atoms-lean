@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.VorosExampleShift
-import K3Atoms.HWKBVoros
+module
+
+public import Mathlib
+public import K3Atoms.VorosExampleShift
+public import K3Atoms.HWKBVoros
 
 /-!
 # The example and the `(H_WKB)` route: everything but Sibuya's value
@@ -38,6 +40,8 @@ Nothing.
 
 * arXiv:2608.12191 (v3), eq:det-zetanorm, prop:det-log2, cor:det-golden
 -/
+
+@[expose] public section
 
 open Real Set Filter Topology Asymptotics
 open Complex (I)

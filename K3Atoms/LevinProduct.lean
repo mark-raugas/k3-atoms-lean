@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.LevinCartan
-import K3Atoms.LevinIndicator
+module
+
+public import Mathlib
+public import K3Atoms.LevinCartan
+public import K3Atoms.LevinIndicator
 
 /-!
 # The product theorem for completely regular growth
@@ -32,6 +34,8 @@ convergence outside a `C₀`-set) the convergence for `f * g` holds outside the 
 exceptional sets, and the indicator identity follows from subadditivity (`≤`) and circle
 avoidance (`≥`); neither `0 < ρ` nor differentiability is needed for the product theorem itself.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LevinProduct
 

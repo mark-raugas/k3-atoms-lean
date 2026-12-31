@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.EntryTime.Challenge",
+  "solution_module": "Palomar.EntryTime.Solution",
+  "theorem_names": [
+    "Palomar.EntryTime.gap_exists_unique",
+    "Palomar.EntryTime.gap_monotone",
+    "Palomar.EntryTime.gap_reflect",
+    "Palomar.EntryTime.re_inv_besselK₀_mul_pos"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

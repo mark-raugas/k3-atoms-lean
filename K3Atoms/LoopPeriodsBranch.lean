@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.RealPeriods
-import K3Atoms.LoopPeriodsPrimitive
+module
+
+public import Mathlib
+public import K3Atoms.RealPeriods
+public import K3Atoms.LoopPeriodsPrimitive
 
 /-!
 # A branch of `√Q` on the plane cut along three parallel rays, and its primitives
@@ -39,6 +41,8 @@ wedge integrals (`LoopPeriodsPrimitive`); the constancy uses connectedness of th
 
 * arXiv:2608.12191 (v3), App. `app:det`, eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LoopPeriods
 

@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Palomar registration "entry time": Lemma 4.3 of arXiv:2608.12191v4.
+# Comparator config: palomar/entry-time/comparator.json.
+version: "v0.4"
+
+project:
+  name: "Phase gap of K_0(-w)/K_0(w) along rays: the exact entry time for P^1 (Lemma 4.3 of arXiv:2608.12191v4)"
+  description: >-
+    A Lean 4 / Mathlib formalization, for the actual modified Bessel functions I_0 and K_0
+    (principal branch, defined by their DLMF series), of the exact entry-time lemma for the
+    projective line. Along the central charge path given by quantum cohomology of P^1, the
+    phase gap of the line bundles O and O(1) is g = (1/pi) arg(K_0(w e^{-i pi})/K_0(w)) on the
+    ray w = tau e^{i psi}, 0 < psi < pi, continued from tau -> 0+ where it tends to 0. The
+    formalization proves that this gap exists and is unique, that every such gap is
+    real-analytic, positive and strictly increasing in tau = |w|, that
+    g(tau) = (2/pi) tau sin(psi) + 1/2 + O(1/tau) as tau -> infinity, that it therefore crosses
+    1 exactly once and transversally, and that the crossing radius satisfies
+    tau_0(pi - psi) = tau_0(psi). It also proves the inequality behind the monotonicity,
+    Re 1/(K_0(w) K_0(-w)) > 0 on the open upper half-plane. In the paper the crossing is the
+    moment the path enters the algebraic chamber of the exceptional pair (O, O(1)) in Okada's
+    description of Stab(P^1), sharpening Halpern-Leistner's result that the path eventually
+    enters this chamber. That identification (the Gamma-integral matching of g with the phase
+    difference, and the chamber structure) is taken from the paper and is not formalized: the
+    Lean statements concern the Bessel-function quantity g only. The proof combines
+    the Wronskian of I_0 and K_0, a minimum principle for Re 1/(K_0(w) K_0(-w)) on the upper
+    half-plane, and Cauchy's theorem on an annular sector with the uniform first-order
+    asymptotics of K_0 for the constant 1/2. Audience: researchers on Bridgeland stability
+    conditions along quantum cohomology, in particular the noncommutative minimal model programme
+    of Halpern-Leistner and of Karube, Robotis and Zuliani, where whether and when the quantum
+    central charge path enters the chamber of an exceptional collection is the central question
+    and P^1 is the first test case; and specialists in modified Bessel functions, for whom the
+    statement is a monotonicity and asymptotic result for the argument of K_0(-w)/K_0(w), resting
+    on the positivity of Re 1/(K_0(w) K_0(-w)) on the upper half-plane.
+  authors:
+    - "Mark Raugas"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mark Raugas"
+
+classification:
+  arxiv: ["math.CA", "math.AG"]
+  msc2020: ["33C10", "14N35", "14F08"]
+
+sources:
+  - title: "K3 atoms of the cubic fourfold and the BPS structure of the Painlevé I determinant line"
+    authors:
+      - "Mark Raugas"
+    id: "arXiv:2608.12191v4"
+    type: "paper"
+    location: "Lemma 4.3 (Exact entry time), with the definition (4.3) of the gap and Convention 4.1"
+    relationship: "formalizes"
+    note: >-
+      Also posted at https://hexagonmath.org/abs/2612.13430. The statement is formalized in the
+      variable tau = |w| = 2mt on the ray of angle psi = -theta; the paper's linear term st
+      equals (2/pi) tau sin(psi).
+  - title: "NIST Digital Library of Mathematical Functions, Chapter 10 (Bessel functions)"
+    id: "https://dlmf.nist.gov/10"
+    type: "other"
+    location: "10.25.2 (series for I_0), 10.31.2 (series for K_0)"
+    relationship: "background"
+    note: "Source of the series used to define I_0 and K_0 in the Challenge."
+  - title: "The noncommutative minimal model program"
+    authors:
+      - "Daniel Halpern-Leistner"
+    id: "arXiv:2301.13168"
+    type: "paper"
+    location: "Section 3.1, Proposition 25 and Lemma 27"
+    relationship: "background"
+    note: >-
+      Parametrises Stab(P^1)/G_a by Bessel functions (Prop. 25, the same central charges up to a
+      factor 2) and shows that the lifted quantum central charge path eventually enters the region
+      of an exceptional pair; Lemma 27 is a closely related inequality proved by a maximum
+      principle. Lemma 4.3 sharpens the eventual entry to a unique, transversal crossing with an
+      explicit asymptote; the formalization covers only the Bessel-function statement.
+  - title: "Stability manifold of P^1"
+    authors:
+      - "So Okada"
+    id: "doi:10.1090/S1056-3911-06-00432-2"
+    type: "paper"
+    location: "J. Algebraic Geom. 15 (2006), no. 3, 487-505; arXiv:math/0411220"
+    relationship: "background"
+    note: "Description of Stab(P^1) used to interpret the crossing g = 1 as entry into an algebraic chamber; not formalized."
+  - title: "Toward the noncommutative minimal model program for Fano varieties"
+    authors:
+      - "Tomohiro Karube"
+      - "Antonios-Alexandros Robotis"
+      - "Vanja Zuliani"
+    id: "arXiv:2601.20739"
+    type: "paper"
+    relationship: "background"
+    note: "Context: quantum central charge paths and exceptional-collection chambers for Fano varieties; P^1 discussed in the introduction."
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25771546"
+    relationship: "builds-on"
+    note: >-
+      Archived release 4.0.0 of K3Atoms, the Lean development that accompanies
+      arXiv:2608.12191v4 and contains the proof used here (K3Atoms.BesselK0Gap,
+      K3Atoms.BesselK0Input, K3Atoms.GapMonotone). This registration is that development,
+      ported to the Lean module system, plus a Mathlib-only Challenge and a Solution that derives
+      the Challenge statements from it.
+  - id: "https://github.com/leanprover-community/mathlib4/pull/46596"
+    relationship: "other"
+    note: >-
+      Open Mathlib pull request by Weiyi Wang adding Complex.besselI; vendored in
+      K3Atoms/Mathlib/BesselI.lean and used by the proof. The Challenge does not depend on it.
+
+status:
+  scope: >-
+    Formalized: all conclusions of Lemma 4.3 for the actual K_0 and I_0 on every ray
+    0 < psi < pi: existence and uniqueness of the gap on (0, infinity); real-analyticity, strict
+    monotonicity and positivity of every gap; the asymptote (2/pi) tau sin(psi) + 1/2 with an
+    O(1/tau) error; a unique crossing of 1 with positive derivative there; and equality of the
+    gaps on the rays psi and pi - psi, hence of the crossing radii; and the positivity of
+    Re 1/(K_0(w) K_0(-w)) on the open upper half-plane. Not formalized: the
+    identification (4.3) of this function with the phase difference of O(1) and O in the
+    stability conditions of the central charge path (Gamma-integral matching, Okada's
+    description of Stab(P^1)), which the Challenge takes as the definition of g; and the
+    sharper estimates of F at 0 and infinity used only in the paper's first argument for the
+    constant 1/2 (the formal proof follows the paper's second, Cauchy-theorem argument).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Palomar.EntryTime.gap_monotone"
+      file: "palomar/entry-time/Palomar/EntryTime/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/entry-time/comparator.json"
+    - declaration: "Palomar.EntryTime.gap_exists_unique"
+      file: "palomar/entry-time/Palomar/EntryTime/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/entry-time/comparator.json"
+    - declaration: "Palomar.EntryTime.gap_reflect"
+      file: "palomar/entry-time/Palomar/EntryTime/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/entry-time/comparator.json"
+    - declaration: "Palomar.EntryTime.re_inv_besselK₀_mul_pos"
+      file: "palomar/entry-time/Palomar/EntryTime/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/entry-time/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: the Lean code was written with Claude agents in Claude Code (Lean toolchain,
+        lake, Mathlib) under the author's direction.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Written with AI assistance (Claude, Anthropic, via Claude Code) under the author's
+    direction. Kernel checking (Lean's kernel and the bundled independent checkers via
+    lake comparator) is the correctness guarantee for the proofs; the fidelity of the
+    statements to the paper rests on review.
+
+fidelity:
+  divergences: >-
+    (1) Variable: the gap is a function of tau = |w| = 2mt on the ray of angle psi = -theta,
+    not of t; the paper's st is (2/pi) tau sin(psi). (2) K_0(w e^{-i pi}) is written as the
+    principal-branch value K_0(-w), which it equals for 0 < psi < pi. (3) The gap is
+    characterised as a continuous function g on (0, infinity) with g -> 0 at 0+ and
+    K_0(-w)/K_0(w) = |K_0(-w)/K_0(w)| e^{i pi g}; existence and uniqueness are proved, and the
+    lemma is stated for every such g. (4) "g -> 0+" is stated as g -> 0 together with g > 0.
+    (5) O(1/tau) is Mathlib's IsBigO at infinity. (6) tau_0(pi - psi) = tau_0(psi) is stated as
+    equality of the two gaps on (0, infinity) and of their level sets {g = 1}. (7) Transversality
+    is stated as deriv g tau_0 > 0 (g is real-analytic, so this is the derivative). (8) Existence
+    and uniqueness of the gap (gap_exists_unique) are not stated in the paper's lemma; they make
+    "the gap g of (4.3)" well defined. (9) Values of g at tau <= 0, and the value of the K_0
+    series at 0, are unconstrained junk values and never used. (10) The positivity
+    Re 1/(K_0(w) K_0(-w)) > 0 (re_inv_besselK₀_mul_pos) is a step of the paper's proof (Re F > 0,
+    F = 1/(K_0(w) K_0(w e^{-i pi}))), stated here as a theorem with K_0(-w) for K_0(w e^{-i pi}).
+
+review:
+  status: "author-verified"
+  reviewers: []
+  notes: >-
+    The author, Mark Raugas, read the Challenge statements and definitions against Lemma 4.3,
+    eq. (4.3) and Convention 4.1 of arXiv:2608.12191v4 and confirmed them (2026-12-31). Before
+    that, an independent AI-agent review (Claude Opus 5.5, in a session separate from the one
+    that wrote the files) checked statement alignment and definition fidelity, including the
+    K_0 series term by term against DLMF 10.31.2; its findings were applied. lake comparator
+    accepts the Solution with Lean's kernel and the bundled independent checker.
+
+alignment:
+  namespace: "Palomar.EntryTime"
+  statements:
+    - source: "arXiv:2608.12191v4, eq. (4.3) (definition of the gap g)"
+      lean: "Palomar.EntryTime.gap_exists_unique"
+      module: "Palomar.EntryTime.Challenge"
+      status: "proved"
+      note: "The gap defined by (4.3) exists and is unique on (0, infinity) for every psi in (0, pi)."
+    - source: "arXiv:2608.12191v4, Lemma 4.3"
+      lean: "Palomar.EntryTime.gap_monotone"
+      module: "Palomar.EntryTime.Challenge"
+      status: "proved"
+      note: >-
+        Real-analytic, strictly increasing, positive, asymptote (2/pi) tau sin(psi) + 1/2 +
+        O(1/tau), unique transversal crossing of 1; for every gap.
+    - source: "arXiv:2608.12191v4, Lemma 4.3, last clause"
+      lean: "Palomar.EntryTime.gap_reflect"
+      module: "Palomar.EntryTime.Challenge"
+      status: "proved"
+      note: "tau_0(pi - psi) = tau_0(psi), via equality of the gaps on the two rays."
+    - source: "arXiv:2608.12191v4, proof of Lemma 4.3 (Re F > 0 on the open upper half-plane)"
+      lean: "Palomar.EntryTime.re_inv_besselK₀_mul_pos"
+      module: "Palomar.EntryTime.Challenge"
+      status: "proved"
+      note: "Re 1/(K_0(w) K_0(-w)) > 0 for Im w > 0, the minimum-principle step of the proof."
+
+acknowledgements: >-
+  Mathlib; Tau Ceti (dependency of the K3Atoms development); Weiyi Wang's Mathlib pull request
+  #46596 (Complex.besselI); Lean FRO's lake comparator and the bundled kernels.

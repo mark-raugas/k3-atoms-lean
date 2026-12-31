@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.LevinCartan
-import K3Atoms.LevinIndicator
+module
+
+public import Mathlib
+public import K3Atoms.LevinCartan
+public import K3Atoms.LevinIndicator
 
 /-!
 # Levin's single-ray theorem near the zero ray
@@ -51,6 +53,8 @@ The general lemmas carry no paper tag; this module does not import `K3Atoms.DetT
 
 * B. Ja. Levin, *Distribution of zeros of entire functions*, Ch. I §7, Ch. II §1, Ch. III.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LevinNear
 

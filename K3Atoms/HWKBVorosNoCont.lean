@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.HWKBVoros
-import K3Atoms.VorosContinuation
+module
+
+public import Mathlib
+public import K3Atoms.HWKBVoros
+public import K3Atoms.VorosContinuation
 
 /-!
 # Prop. `prop:det-log2` and Cor. `cor:det-golden` with the continuation of `ζ_D` as an output
@@ -47,6 +49,8 @@ infinite zero family with a genuine WKB expansion (see `K3Atoms.HWKBVoros`).
   Comm. Math. Phys. **110** (1987)
 * F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 6 and Ch. 10
 -/
+
+@[expose] public section
 
 namespace K3Atoms.HWKB
 

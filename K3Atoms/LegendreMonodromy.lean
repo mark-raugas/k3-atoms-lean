@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.LegendreComplex
-import K3Atoms.Mathlib.CircleReflect
-import K3Atoms.Mathlib.PathTransport
+module
+
+public import Mathlib
+public import K3Atoms.LegendreComplex
+public import K3Atoms.Mathlib.CircleReflect
+public import K3Atoms.Mathlib.PathTransport
 
 /-!
 # Legendre's relation: relabelling, the triangle relation and transport along paths
@@ -67,6 +69,8 @@ stated.
 
 * arXiv:2608.12191 (v3), App. `app:det`, "The symplectic constant"; eq. `eq:app-symp`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.LegendreMonodromy
 

@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.BesselK0Input
+module
+
+public import Mathlib
+public import K3Atoms.BesselK0Input
 
 /-!
 # Lemma `lem:gap-monotone` for the actual `K₀`, unconditionally; the constant `1/2`
@@ -52,6 +54,8 @@ Together: `g(R) = 1/2 + (2/π) R sin ψ + (1/π) arg S(Re^{iψ})` for large `R`,
 
 * arXiv:2608.12191 (v3), Lemma `lem:gap-monotone`.
 -/
+
+@[expose] public section
 
 namespace K3Atoms.BesselK0Gap
 

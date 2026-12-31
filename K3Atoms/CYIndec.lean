@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Lemma `lem:CY-indec`: no semiorthogonal decomposition of a CY category with `HH⁰ = ℂ`
@@ -53,6 +55,8 @@ the proof and is not a field.
 * arXiv:2608.12191 (v3), Lemma `lem:CY-indec`, Prop. `prop:terminality`
 * [KuzCY]
 -/
+
+@[expose] public section
 
 namespace K3Atoms.CYIndec
 

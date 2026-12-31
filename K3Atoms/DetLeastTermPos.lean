@@ -1,7 +1,9 @@
-import Mathlib
-import K3Atoms.SliceBetaPeriods
-import K3Atoms.DetTwoTerm
-import K3Atoms.DetLGExt
+module
+
+public import Mathlib
+public import K3Atoms.SliceBetaPeriods
+public import K3Atoms.DetTwoTerm
+public import K3Atoms.DetLGExt
 
 /-!
 # Positivity of the ray coefficients `a_k` for `k ≤ 8`
@@ -14,6 +16,8 @@ coefficient of `a^{ν_k}` there (`Kslice_spec`), and `a_pos`: `a_k` is a positiv
 for `1 ≤ k ≤ 8`, namely `|r_k| B(1/4, 1/2)` (odd `k`) and `|r_k| B(3/4, 1/2)` (even `k`);
 e.g. `a₁ = B(1/4,1/2)/16`, `a₂ = (1617/5120) B(3/4,1/2)`.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

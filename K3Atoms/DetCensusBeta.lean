@@ -1,6 +1,8 @@
-import Mathlib
-import K3Atoms.DetCensusChart
-import K3Atoms.DetBetaBound
+module
+
+public import Mathlib
+public import K3Atoms.DetCensusChart
+public import K3Atoms.DetBetaBound
 
 /-!
 # The census with the actual period constant `β = B(3/4, 3/2)`
@@ -13,6 +15,8 @@ inputs are the `T`-system, the reflection, entireness, the leading coefficient
 `−iK₀ = βe^{3iπ/4}`, the effective bound `EffBound` (Lemma `lem:det-lg-eff`) and the
 small-`|a|` certificate.
 -/
+
+@[expose] public section
 
 open Complex Metric Set
 open scoped Real

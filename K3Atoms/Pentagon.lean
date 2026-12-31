@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The pentagon identity on the twisted torus
@@ -34,6 +36,8 @@ determined by the point map `P_φ : (x₁, x₂) ↦ (φ x₁, φ x₂)`, and `�
 
 * arXiv:2608.12191 (v3), eq. `eq:pentagon`, §`subsec:wkb`, eq. `eq:jump`
 -/
+
+@[expose] public section
 
 namespace K3Atoms.Pentagon
 

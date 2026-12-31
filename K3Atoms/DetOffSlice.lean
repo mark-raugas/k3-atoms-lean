@@ -1,5 +1,7 @@
-import Mathlib
-import K3Atoms.DetLGExt
+module
+
+public import Mathlib
+public import K3Atoms.DetLGExt
 
 /-!
 # Off the symmetric slice: the `T`-system for all `b`, the LG input, the region's rotation
@@ -20,6 +22,8 @@ Supports, in arXiv:2608.12191 (v3), §`subsec:lg-offslice`:
   Theorem `thm:det-lg-b` (Steps 6–7): `e^{3iπ/5}/i = e^{iπ/10}` and
   `e^{−iθ₀}·2u(1+ϱ) = 2ħ⁻¹(1+ϱ)` for `u = e^{iθ₀}/ħ`, so `κ₀ = log 2 + iπ/10` for every `b`.
 -/
+
+@[expose] public section
 
 open Complex Finset ComplexConjugate K3Atoms.SpecialValues
 open scoped Real
